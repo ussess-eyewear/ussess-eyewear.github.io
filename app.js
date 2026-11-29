@@ -93,7 +93,7 @@ var PRODUCTS = [
       { c: "Black / Grey",  img: "p/tokyowide-black.jpg", gallery: ["p/tokyowide-black.jpg", "p/tokyowide-black-45.jpg"], stock: 1, sw: ["#141414", "#3a3a3a"] },
       { c: "Black / Brown", img: "p/tokyowide-brown.jpg", gallery: ["p/tokyowide-brown.jpg", "p/tokyowide-brown-45.jpg"], stock: 1, sw: ["#141414", "#9a5a2a"] } ] },
   { id: "brixton-main",   name: "Brixton Main",   price: 29.90, colors: [
-      { c: "Black", img: "p/brixtonmain-black.jpg", gallery: ["p/brixtonmain-black.jpg", "p/brixtonmain-black-45.jpg"], stock: 1, sw: ["#111111", "#3a3a3a"] },
+      { c: "Black", img: "p/brixtonmain-black.jpg", gallery: ["p/brixtonmain-black.jpg", "p/brixtonmain-black-45.jpg"], stock: 3, sw: ["#111111", "#3a3a3a"] },
       { c: "Brown", img: "p/brixtonmain-brown.jpg", gallery: ["p/brixtonmain-brown.jpg", "p/brixtonmain-brown-45.jpg"], stock: 1, sw: ["#5e5250", "#a0703e"] } ] },
   { id: "venice-x",       name: "Venice X",       price: 29.90, colors: [
       { c: "Black / Yellow Lens", img: "p/venicex-yellow.jpg",       stock: 3, sw: ["#111111", "#f2b53a"] },
@@ -102,10 +102,10 @@ var PRODUCTS = [
       { c: "Black / Light Lens",  img: "p/venicex-light.jpg",        stock: 2, sw: ["#111111", "#c08c62"] },
       { c: "Maculate",            img: "p/venicex-maculate.jpg",     stock: 1, sw: ["#6b3a14", "#c46a22"] },
       { c: "Dark Maculate",       img: "p/venicex-darkmaculate.jpg", stock: 3, sw: ["#2a1608", "#7a4214"] } ] },
-  { id: "wien",           name: "Wien",           price: 29.90, colors: [
-      { c: "Black",         img: "p/wien-black.jpg",  gallery: ["p/wien-black.jpg", "p/wien-black-45.jpg"],   stock: 1, sw: ["#141414", "#3a3d44"] },
+  { id: "wien",           name: "Wien",           price: 32.90, colors: [
+      { c: "Black",         img: "p/wien-black.jpg",  gallery: ["p/wien-black.jpg", "p/wien-black-45.jpg"],   stock: 2, sw: ["#141414", "#3a3d44"] },
       { c: "Purple / Pink", img: "p/wien-purple.jpg", gallery: ["p/wien-purple.jpg", "p/wien-purple-45.jpg"], stock: 1, sw: ["#b49ae6", "#f4a6d0"] },
-      { c: "Grey / Clear",  img: "p/wien-clear.jpg",  gallery: ["p/wien-clear.jpg", "p/wien-clear-45.jpg"],   stock: 1, sw: ["#6b6d70", "#e8e8e4"] } ] },
+      { c: "Grey / Clear",  img: "p/wien-clear.jpg",  gallery: ["p/wien-clear.jpg", "p/wien-clear-45.jpg"],   stock: 4, sw: ["#6b6d70", "#e8e8e4"] } ] },
   { id: "virginia-x",     name: "Virginia X",     price: 33.90, colors: [
       { c: "Silver / Clear", img: "p/virginiax-clear.jpg", stock: 1, sw: ["#c9c9c6", "#eef0f0"] },
       { c: "Silver / Pink",  img: "p/virginiax-pink.jpg",  stock: 0, sw: ["#c9c9c6", "#f2b8c6"] } ] },
