@@ -351,7 +351,7 @@ function famOf(p, v){
   if (!v.c) return TONE[p.id] || null;
   var n = v.c.split("/")[0].toLowerCase();
   if (/black/.test(n)) return "black"; if (/silver|grey|gray|gunmetal/.test(n)) return "silver";
-  if (/brown|tortoise|caramel|coffee|maculate/.test(n)) return "brown"; if (/blue/.test(n)) return "blue";
+  if (/brown|tortoise|caramel|coffee|maculate|wood/.test(n)) return "brown"; if (/blue/.test(n)) return "blue";
   if (/green|olive|aqua/.test(n)) return "green"; if (/gold/.test(n)) return "gold"; if (/red/.test(n)) return "red";
   if (/orange/.test(n)) return "orange"; if (/pink|purple|lilac/.test(n)) return "pink"; if (/cream|sand|white|beige/.test(n)) return "cream";
   return null;
