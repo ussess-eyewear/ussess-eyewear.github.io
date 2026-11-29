@@ -59,7 +59,7 @@ var PRODUCTS = [
       { c: "Silver", img: "p/berlin-mask-silver.jpg", gallery: ["p/berlin-mask-silver.jpg", "p/berlin-mask-silver-45.jpg"], stock: 1, sw: ["#d8dadc", "#a9adb1"] },
       { c: "Brown",  img: "p/berlin-mask-brown.jpg", gallery: ["p/berlin-mask-brown.jpg", "p/berlin-mask-brown-45.jpg"],  stock: 0, sw: ["#7a4a24", "#8a5a2b"] } ] },
   { id: "square-milan",   name: "Square Milan",   price: 33.90, colors: [
-      { c: "Black",    img: "p/square-milan-black.jpg", gallery: ["p/square-milan-black.jpg", "p/square-milan-black-45.jpg"],    stock: 1, sw: ["#111111", "#3a3a3a"] },
+      { c: "Black",    img: "p/square-milan-black.jpg?v=2", gallery: ["p/square-milan-black.jpg?v=2", "p/square-milan-black-45.jpg"],    stock: 1, sw: ["#111111", "#3a3a3a"] },
       { c: "Tortoise", img: "p/square-milan-tortoise.jpg", gallery: ["p/square-milan-tortoise.jpg", "p/square-milan-tortoise-45.jpg"], stock: 0, sw: ["#5a2a12", "#7a4a2a"] },
       { c: "Brown",    img: "p/square-milan-brown.jpg?v=2", gallery: ["p/square-milan-brown.jpg?v=2", "p/square-milan-brown-45.jpg?v=2"],    stock: 0, sw: ["#8e3a18", "#3a3a3a"] } ] },
   { id: "jewi-square",    name: "Jewi Square",    price: 33.90, colors: [
