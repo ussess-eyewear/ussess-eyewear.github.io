@@ -115,7 +115,9 @@ function load(url){
       if (al > 0) { a[i] = 255*(r-(1-al))/al; a[i+1] = 255*(gg-(1-al))/al; a[i+2] = 255*(b-(1-al))/al;
         const p = i/4, x = p % c.width, y = (p / c.width) | 0;
         if (al > 0.25) { if (x<x0)x0=x; if (x>x1)x1=x; if (y<y0)y0=y; if (y>y1)y1=y; } }
-      a[i+3] = Math.min(255, al*255*1.15);
+      // montatura scura piena, lenti semitrasparenti
+      const lum = 0.299*r + 0.587*gg + 0.114*b, k = lum < 0.18 ? 1 : (lum < 0.3 ? 0.9 : 0.72);
+      a[i+3] = Math.min(255, al*255*1.1*k);
     }
     g.putImageData(d, 0, 0);
     const o = document.createElement("canvas"); o.width = x1-x0+1; o.height = y1-y0+1;
@@ -140,10 +142,10 @@ function drawGlasses(pts, W, H){
   const L = P_(234), R = P_(454), eL = P_(33), eR = P_(263), br = P_(168);
   const ang = Math.atan2(eR.y - eL.y, eR.x - eL.x);
   const faceW = Math.hypot(R.x - L.x, R.y - L.y);
-  const w = faceW * 1.06 * (+$("rs").value / 100), h = w * glasses.height / glasses.width;
+  const w = faceW * 1.2 * (+$("rs").value / 100), h = w * glasses.height / glasses.width;
   const cx = (eL.x + eR.x) / 2 * 0.5 + br.x * 0.5, cy = (eL.y + eR.y) / 2 + h * (+$("ry").value / 100);
   ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
-  ctx.drawImage(glasses, -w/2, -h * 0.42, w, h); ctx.restore();
+  ctx.drawImage(glasses, -w/2, -h * 0.55, w, h); ctx.restore();
 }
 
 function fit(w, h){ if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } }
