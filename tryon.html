@@ -139,7 +139,8 @@ async function initLM(m){
 function drawGlasses(pts, W, H){
   if (!glasses || !pts) return;
   const P_ = i => ({ x: pts[i].x * W, y: pts[i].y * H });
-  const L = P_(234), R = P_(454), eL = P_(33), eR = P_(263), br = P_(168);
+  let L = P_(234), R = P_(454), eL = P_(33), eR = P_(263); const br = P_(168);
+  if (eL.x > eR.x) { [eL, eR] = [eR, eL]; [L, R] = [R, L]; } // con la fotocamera specchiata destra e sinistra si invertono
   const ang = Math.atan2(eR.y - eL.y, eR.x - eL.x);
   const faceW = Math.hypot(R.x - L.x, R.y - L.y);
   const w = faceW * 1.2 * (+$("rs").value / 100), h = w * glasses.height / glasses.width;
