@@ -624,7 +624,6 @@ var TAGS = {
   "05": [{ id: "square-milan", ci: 1, x: 78, y: 80 }],
   "06": [{ id: "square-milan", ci: 1, x: 70, y: 24 }],
   "07": [{ id: "virginia-x",   ci: 0, x: 24, y: 84 }],
-  "09": [{ id: "square-milan", ci: 1, x: 72, y: 88 }],
   "10": [{ id: "virginia-x",   ci: 0, x: 82, y: 86 }],
   "12": [{ id: "wien",         ci: 0, x: 22, y: 90 }, { id: "virginia-x", ci: 0, x: 80, y: 92 }],
   "13": [{ id: "venice-x",     ci: 0, x: 74, y: 88 }],
