@@ -103,9 +103,9 @@ var PRODUCTS = [
       { c: "Maculate",            img: "p/venicex-maculate.jpg",     stock: 1, sw: ["#6b3a14", "#c46a22"] },
       { c: "Dark Maculate",       img: "p/venicex-darkmaculate.jpg", stock: 3, sw: ["#2a1608", "#7a4214"] } ] },
   { id: "wien",           name: "Wien",           price: 32.90, colors: [
-      { c: "Black",         img: "p/wien-black.jpg",  gallery: ["p/wien-black.jpg", "p/wien-black-45.jpg"],   stock: 2, sw: ["#141414", "#3a3d44"] },
+      { c: "Grey / Clear",  img: "p/wien-clear.jpg",  gallery: ["p/wien-clear.jpg", "p/wien-clear-45.jpg"],   stock: 4, sw: ["#6b6d70", "#e8e8e4"] },
       { c: "Purple / Pink", img: "p/wien-purple.jpg", gallery: ["p/wien-purple.jpg", "p/wien-purple-45.jpg"], stock: 1, sw: ["#b49ae6", "#f4a6d0"] },
-      { c: "Grey / Clear",  img: "p/wien-clear.jpg",  gallery: ["p/wien-clear.jpg", "p/wien-clear-45.jpg"],   stock: 4, sw: ["#6b6d70", "#e8e8e4"] } ] },
+      { c: "Black",         img: "p/wien-black.jpg",  gallery: ["p/wien-black.jpg", "p/wien-black-45.jpg"],   stock: 2, sw: ["#141414", "#3a3d44"] } ] },
   { id: "virginia-x",     name: "Virginia X",     price: 33.90, colors: [
       { c: "Silver / Clear", img: "p/virginiax-clear.jpg", stock: 1, sw: ["#c9c9c6", "#eef0f0"] },
       { c: "Silver / Pink",  img: "p/virginiax-pink.jpg",  stock: 0, sw: ["#c9c9c6", "#f2b8c6"] } ] },
@@ -628,7 +628,7 @@ var TAGS = {
   "08": [{ id: "square-milan", ci: 2, x: 78, y: 22 }],
   "09": [{ id: "square-milan", ci: 2, x: 72, y: 88 }],
   "10": [{ id: "virginia-x",   ci: 0, x: 82, y: 86 }],
-  "12": [{ id: "wien",         ci: 2, x: 22, y: 90 }, { id: "virginia-x", ci: 0, x: 80, y: 92 }],
+  "12": [{ id: "wien",         ci: 0, x: 22, y: 90 }, { id: "virginia-x", ci: 0, x: 80, y: 92 }],
   "13": [{ id: "venice-x",     ci: 0, x: 74, y: 88 }],
   "14": [{ id: "venice-x",     ci: 1, x: 72, y: 90 }],
   "15": [{ id: "venice-x",     ci: 0, x: 86, y: 86 }],
