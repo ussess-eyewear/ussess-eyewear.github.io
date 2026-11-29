@@ -112,9 +112,9 @@ var PRODUCTS = [
   { id: "alien-berlin", name: "Alien Berlin", price: 39.90, colors: [
       { c: "Black / Smoke", img: "p/alien-berlin-black.jpg", gallery: ["p/alien-berlin-black.jpg", "p/alien-berlin-black-45.jpg"], stock: 0, sw: ["#141414", "#3a3a3a"] },
       { c: "Black / Yellow", img: "p/alien-berlin-yellow.jpg", gallery: ["p/alien-berlin-yellow.jpg", "p/alien-berlin-yellow-45.jpg"], stock: 1, sw: ["#141414", "#c9a24a"] },
-      { c: "Mirror Grey", img: "p/alien-berlin-mirror-45.jpg", stock: 3, sw: ["#c9cbce", "#b9bcc0"] },
+      { c: "Mirror Grey", img: "p/alien-berlin-mirror.jpg", gallery: ["p/alien-berlin-mirror.jpg", "p/alien-berlin-mirror-45.jpg"], stock: 3, sw: ["#c9cbce", "#b9bcc0"] },
       { c: "Maculate", img: "p/alien-berlin-maculate-45.jpg", stock: 3, sw: ["#8a7564", "#4fc0a0"] },
-      { c: "White", img: "p/alien-berlin-white-45.jpg", stock: 2, sw: ["#f2f2f2", "#3a3a3a"] },
+      { c: "White", img: "p/alien-berlin-white.jpg", gallery: ["p/alien-berlin-white.jpg", "p/alien-berlin-white-45.jpg"], stock: 2, sw: ["#f2f2f2", "#3a3a3a"] },
       { c: "Black / Brown", img: "p/alien-berlin-brown-45.jpg", stock: 0, sw: ["#141414", "#7a4a24"] } ] },
   { id: "bones-2",        name: "Bones 2",        price: 33.90, colors: [{ c: null, img: "p/bones-2.jpg", stock: 1 }] },
   { id: "bruxelles-base", name: "Bruxelles Base", price: 29.90, colors: [{ c: null, img: "p/bruxelles-base.jpg", stock: 1 }] },
