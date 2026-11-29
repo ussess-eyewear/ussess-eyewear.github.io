@@ -31,7 +31,7 @@ var PRODUCTS = [
   { id: "racing-foam", name: "Racing Foam", price: 34.90, colors: [
       { c: "Black / Smoke", img: "p/racing-foam-black.jpg", gallery: ["p/racing-foam-black.jpg", "p/racing-foam-black-45.jpg"], stock: 0, sw: ["#141414", "#3a3a3a"] },
       { c: "Black / Yellow", img: "p/racing-foam-yellow.jpg", gallery: ["p/racing-foam-yellow.jpg", "p/racing-foam-light-45.jpg"], stock: 2, sw: ["#141414", "#e0c060"] },
-      { c: "Black / Rainbow Mirror", img: "p/racing-foam-rainbow-45.jpg", stock: 1, sw: ["#141414", "#f07a5a"] },
+      { c: "Black / Rainbow Mirror", img: "p/racing-foam-rainbow.jpg", gallery: ["p/racing-foam-rainbow.jpg", "p/racing-foam-rainbow-45.jpg"], stock: 1, sw: ["#141414", "#f07a5a"] },
       { c: "Lime / Rainbow Mirror", img: "p/racing-foam-lime-45.jpg", stock: 2, sw: ["#b5e61e", "#2aa0a0"] } ] },
   { id: "virginia-square", name: "Virginia Square", price: 45.90, preview: true, colors: [
       { c: "Black / Smoke", img: "p/virginia-square-black.jpg", gallery: ["p/virginia-square-black.jpg", "p/virginia-square-black-45.jpg"], stock: 2, sw: ["#141414", "#3a3a3a"] },
