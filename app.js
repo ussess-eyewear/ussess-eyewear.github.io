@@ -107,7 +107,7 @@ var PRODUCTS = [
       { c: "Black",         img: "p/wien-black.jpg",  gallery: ["p/wien-black.jpg", "p/wien-black-45.jpg"],   stock: 2, sw: ["#141414", "#3a3d44"] } ] },
   { id: "virginia-x",     name: "Virginia X",     price: 33.90, colors: [
       { c: "Silver / Clear", img: "p/virginiax-clear.jpg?v=2", stock: 1, sw: ["#c9c9c6", "#eef0f0"] },
-      { c: "Silver / Pink",  img: "p/virginiax-pink.jpg",  stock: 0, sw: ["#c9c9c6", "#f2b8c6"] } ] },
+      { c: "Silver / Pink",  img: "p/virginiax-pink.jpg?v=2",  stock: 0, sw: ["#c9c9c6", "#f2b8c6"] } ] },
   { id: "alien-berlin", name: "Alien Berlin", price: 39.90, colors: [
       { c: "Black / Smoke", img: "p/alien-berlin-black.jpg", gallery: ["p/alien-berlin-black.jpg", "p/alien-berlin-black-45.jpg"], stock: 0, sw: ["#141414", "#3a3a3a"] },
       { c: "Black / Yellow", img: "p/alien-berlin-yellow.jpg?v=3", gallery: ["p/alien-berlin-yellow.jpg?v=3", "p/alien-berlin-yellow-45.jpg"], stock: 1, sw: ["#141414", "#c9a24a"] },
