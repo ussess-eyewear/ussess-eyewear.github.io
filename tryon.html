@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Archivo:ital,wdth,wght@1,125,900&display=swap">
 <style>
-*{box-sizing:border-box;margin:0}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
 body{background:#0c0c0c;color:#f2f0ec;font-family:Inter,system-ui,sans-serif;min-height:100vh}
 header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #222}
 header a{color:#f2f0ec;text-decoration:none;font-size:14px}
@@ -178,12 +178,13 @@ async function startPhoto(url){
   await initLM("IMAGE");
   fit(im.naturalWidth, im.naturalHeight); still = im;
   const r = lm.detect(im);
-  if (!r.faceLandmarks || !r.faceLandmarks[0]) { $("msg").innerHTML = "<div>Non trovo il viso. Prova con una foto frontale e ben illuminata.</div>"; return; }
+  if (!r.faceLandmarks || !r.faceLandmarks[0]) { ctx.drawImage(im, 0, 0, cv.width, cv.height); $("msg").innerHTML = "<div>Non trovo il viso. Prova con una foto frontale e ben illuminata.</div><label class='btn ghost'>Carica un'altra foto<input type='file' accept='image/*' hidden onchange='window.__f(this)'></label>"; return; }
   last = r.faceLandmarks[0]; $("msg").hidden = true; $("bShot").disabled = false; $("bNew").hidden = false; redraw();
 }
 
 $("bCam").onclick = startCam;
 $("file").onchange = e => { const f = e.target.files[0]; if (f) startPhoto(URL.createObjectURL(f)); };
+window.__f = el => { const f = el.files[0]; if (f) startPhoto(URL.createObjectURL(f)); };
 $("rs").oninput = $("ry").oninput = redraw;
 $("bNew").onclick = () => location.reload();
 $("bShot").onclick = () => {
