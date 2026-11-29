@@ -36,7 +36,7 @@ var PRODUCTS = [
   { id: "virginia-square", name: "Virginia Square", price: 45.90, preview: true, colors: [
       { c: "Black / Smoke", img: "p/virginia-square-black.jpg", gallery: ["p/virginia-square-black.jpg", "p/virginia-square-black-45.jpg"], stock: 2, sw: ["#141414", "#3a3a3a"] },
       { c: "Silver / Clear", img: "p/virginia-square-silver.jpg", gallery: ["p/virginia-square-silver.jpg", "p/virginia-square-silver-45.jpg"], stock: 2, sw: ["#c9cbce", "#e6ebd6"] },
-      { c: "Black / Amber", img: "p/virginia-square-amber-45.jpg", stock: 2, sw: ["#141414", "#b07a2a"] } ] },
+      { c: "Black / Amber", img: "p/virginia-square-amber.jpg", gallery: ["p/virginia-square-amber.jpg", "p/virginia-square-amber-45.jpg"], stock: 2, sw: ["#141414", "#b07a2a"] } ] },
   { id: "round-berlin",   name: "Round Berlin",   price: 39.90, colors: [
       { c: "Silver / Silver Mirror", img: "p/round-berlin-silver.jpg",       gallery: ["p/round-berlin-silver.jpg", "p/round-berlin-silver-45.jpg"],             stock: 1, sw: ["#c9cbcd", "#a9adb1"] },
       { c: "Red / Brown",            img: "p/round-berlin-red.jpg",          gallery: ["p/round-berlin-red.jpg", "p/round-berlin-red-45.jpg"],                   stock: 1, sw: ["#8e1c1c", "#d9a88e"] },
