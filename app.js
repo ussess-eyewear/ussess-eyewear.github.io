@@ -26,7 +26,7 @@ var PRODUCTS = [
       { c: "Black / Smoke", img: "p/tokyo-x-black.jpg", gallery: ["p/tokyo-x-black.jpg", "p/tokyo-x-black-45.jpg"], stock: 0, sw: ["#121212", "#3a3a3a"] },
       { c: "Silver / Pink Mirror", img: "p/tokyo-x-pink.jpg", gallery: ["p/tokyo-x-pink.jpg", "p/tokyo-x-pink-45.jpg"], stock: 0, sw: ["#b9b6ae", "#f08ad6"] } ] },
   { id: "nose-26", name: "Nose 26", price: 33.90, colors: [
-      { c: "Black / Smoke", img: "p/nose-26-black.jpg", gallery: ["p/nose-26-black.jpg", "p/nose-26-black-45.jpg"], stock: 2, sw: ["#141414", "#4a4f56"] },
+      { c: "Black / Smoke", img: "p/nose-26-black.jpg", gallery: ["p/nose-26-black.jpg", "p/nose-26-black-45.jpg"], stock: 1, sw: ["#141414", "#4a4f56"] },
       { c: "Brown", img: "p/nose-26-brown.jpg", gallery: ["p/nose-26-brown.jpg", "p/nose-26-brown-45.jpg"], stock: 2, sw: ["#6b3f1f", "#8a5a2b"] } ] },
   { id: "racing-foam", name: "Racing Foam", price: 34.90, colors: [
       { c: "Black / Smoke", img: "p/racing-foam-black.jpg", gallery: ["p/racing-foam-black.jpg", "p/racing-foam-black-45.jpg"], stock: 0, sw: ["#141414", "#3a3a3a"] },
@@ -86,7 +86,7 @@ var PRODUCTS = [
       { c: "Blue",   img: "p/squaremiami-blue.jpg",  gallery: ["p/squaremiami-blue.jpg", "p/squaremiami-blue-45.jpg"],  stock: 1, sw: ["#1f8fe0", "#3d5ea8"] },
       { c: "Silver", img: "p/squaremiami-silver-mirror.jpg", gallery: ["p/squaremiami-silver-mirror.jpg", "p/squaremiami-silver-mirror-45.jpg", "p/squaremiami-silver-mirror-back.jpg"], stock: 1, sw: ["#d4d6d8", "#b9bcc0"] } ] },
   { id: "round-miami",    name: "Round Miami",    price: 33.90, colors: [
-      { c: "Black",  img: "p/roundmiami-black.jpg", gallery: ["p/roundmiami-black.jpg", "p/roundmiami-black-45.jpg", "p/roundmiami-black-back.jpg"], stock: 1, sw: ["#141414", "#3a3a3a"] },
+      { c: "Black",  img: "p/roundmiami-black.jpg", gallery: ["p/roundmiami-black.jpg", "p/roundmiami-black-45.jpg", "p/roundmiami-black-back.jpg"], stock: 0, sw: ["#141414", "#3a3a3a"] },
       { c: "Blue",   img: "p/roundmiami-blue.jpg",  gallery: ["p/roundmiami-blue.jpg", "p/roundmiami-blue-45.jpg"],  stock: 1, sw: ["#1f8fe0", "#3d5ea8"] },
       { c: "Silver", img: "p/roundmiami-silver-mirror.jpg", gallery: ["p/roundmiami-silver-mirror.jpg", "p/roundmiami-silver-mirror-45.jpg"], stock: 1, sw: ["#d4d6d8", "#b9bcc0"] } ] },
   { id: "tokyo-wide",     name: "Tokyo Wide",     price: 39.90, colors: [
