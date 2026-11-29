@@ -129,7 +129,8 @@ function load(url){
 async function initLM(m){
   if (lm && mode === m) return;
   const fs = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
-  lm = await FaceLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task", delegate: "GPU" }, runningMode: m, numFaces: 1 });
+  const opt = d => ({ baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task", delegate: d }, runningMode: m, numFaces: 1 });
+  try { lm = await FaceLandmarker.createFromOptions(fs, opt("GPU")); } catch (e) { lm = await FaceLandmarker.createFromOptions(fs, opt("CPU")); }
   mode = m;
 }
 
@@ -165,11 +166,14 @@ function redraw(){
 
 async function startCam(){
   $("msg").innerHTML = "<div>Avvio fotocamera…</div>";
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $("msg").innerHTML = "<div>Questo browser non permette la fotocamera. Se hai aperto il link da Instagram o WhatsApp, aprilo in Safari o Chrome.</div>"; return; }
+  let s;
+  try { s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false }); }
+  catch (e) { $("msg").innerHTML = "<div>Accesso alla fotocamera negato (" + e.name + "). Consenti la fotocamera per questo sito nelle impostazioni del browser, poi ricarica.</div>"; return; }
   try {
-    const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false });
     vid.srcObject = s; await vid.play(); await initLM("VIDEO");
     $("msg").hidden = true; $("bShot").disabled = false; still = null; frozen = false; loop();
-  } catch (e) { $("msg").innerHTML = "<div>Non riesco ad aprire la fotocamera. Puoi caricare un selfie.</div>"; }
+  } catch (e) { $("msg").innerHTML = "<div>La fotocamera è aperta ma il riconoscimento del viso non è partito (" + (e.message || e.name) + "). Prova a ricaricare.</div>"; }
 }
 
 async function startPhoto(url){
