@@ -10,7 +10,13 @@ var PAYPAL = { clientId: "BAAiBf5ThQSY0YJyS9Ze5pBfLH4M0Hcji7vmgEZtK2K6RVQ5OZHQsB
 // Quando un pezzo viene venduto: abbassa lo stock di quella colorazione (0 = esaurito).
 // gallery = più foto della stessa colorazione, a scorrimento (facoltativa). fit = foto indossata (facoltativa). Per sospendere un modello spostalo tra i SOSPESI.
 var PRODUCTS = [
-  { id: "tokyo-volt", name: "Tokyo Volt", price: 69.90, preview: true, colors: [
+  { id: "tokyo-25", name: "Tokyo 25", price: 29.90, preview: true, colors: [
+      { c: "Black / Smoke", img: "p/tokyo-25-black.jpg", gallery: ["p/tokyo-25-black.jpg", "p/tokyo-25-black-45.jpg"], stock: 0, sw: ["#1c1d1f", "#3a3a3a"] },
+      { c: "Brown / Brown", img: "p/tokyo-25-brown.jpg", gallery: ["p/tokyo-25-brown.jpg", "p/tokyo-25-brown-45.jpg"], stock: 1, sw: ["#8a6a55", "#b07a3a"] },
+      { c: "White / Blue Mirror", img: "p/tokyo-25-white.jpg", gallery: ["p/tokyo-25-white.jpg", "p/tokyo-25-white-45.jpg"], stock: 2, sw: ["#f2f2f2", "#2a7fd6"] },
+      { c: "Black / Gold Mirror", img: "p/tokyo-25-gold.jpg", gallery: ["p/tokyo-25-gold.jpg", "p/tokyo-25-gold-45.jpg"], stock: 1, sw: ["#1c1d1f", "#f0c020"] },
+      { c: "Black / Yellow", img: "p/tokyo-25-yellow.jpg", gallery: ["p/tokyo-25-yellow.jpg", "p/tokyo-25-yellow-45.jpg"], stock: 0, sw: ["#1c1d1f", "#f2d020"] } ] },
+  { id: "tokyo", name: "Tokyo", price: 69.90, preview: true, colors: [
       { c: "Dark Grey / Red Mirror", img: "p/tokyo-volt-darkred.jpg", gallery: ["p/tokyo-volt-darkred.jpg", "p/tokyo-volt-darkred-45.jpg"], stock: 2, sw: ["#5d5f63", "#f0503a"] },
       { c: "Black / Smoke", img: "p/tokyo-volt-black.jpg", gallery: ["p/tokyo-volt-black.jpg", "p/tokyo-volt-black-45.jpg"], stock: 2, sw: ["#3c3d40", "#2e2f31"] },
       { c: "Dark Grey / Chrome Mirror", img: "p/tokyo-volt-chrome.jpg", gallery: ["p/tokyo-volt-chrome.jpg", "p/tokyo-volt-chrome-45.jpg"], stock: 4, sw: ["#5d5f63", "#d6dade"] },
@@ -186,7 +192,7 @@ function readCart(){ try { var v = JSON.parse(localStorage.getItem(KEY) || "[]")
 function cleanCart(v){ return v.filter(function(i){ return i && typeof i.id === "string" && product(i.id); })
   .map(function(i){ return { id: i.id, ci: Math.max(0, parseInt(i.ci, 10) || 0), qty: Math.min(99, Math.max(1, parseInt(i.qty, 10) || 1)) }; }); }
 function writeCart(c){ memCart = c; try { localStorage.setItem(KEY, JSON.stringify(c)); } catch(e){} updateBadge(); }
-function product(id){ if (id==="ow-square-miami") id="square-miami"; for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
+function product(id){ if (id==="ow-square-miami") id="square-miami"; if (id==="tokyo-volt") id="tokyo"; for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
 function color(p, ci){ return p.colors[ci] || null; }
 function eur(n){ return n==null ? "\u2014" : "\u20AC " + (Math.round(n*100)/100).toFixed(2).replace(".", ","); }
 function count(){ return readCart().reduce(function(s,i){ return s+i.qty; }, 0); }
@@ -711,7 +717,8 @@ var SPECS = {
   "nose-26":          { mat: "pu" },
   "racing-foam":      { polar: true, cat: "cycling", acc: "foam" },
   "virginia-square":  { mat: "metal", polar: true },
-  "tokyo-volt":       { mat: "metal", polar: true, cat: "cycling", acc: "volt" },
+  "tokyo-25":         { polar: true, cat: "cycling", size: "small" },
+  "tokyo":            { mat: "metal", polar: true, cat: "cycling", acc: "volt" },
   "tron-26":          { mat: "acetate", fin: "matte" }
 };
 function specHTML(id){
@@ -719,6 +726,7 @@ function specHTML(id){
   if (x.mat) rows.push([T("spec.mat"), T("mat." + x.mat)]);
   if (x.fin) rows.push([T("spec.fin"), T("fin." + x.fin)]);
   rows.push([T("spec.lens"), (x.polar ? T("lens.polar") + " · " : "") + "UV400"]);
+  if (x.size) rows.push([T("spec.size"), T("size." + x.size)]);
   if (x.cat) rows.push([T("spec.cat"), T("cat." + x.cat)]);
   if (x.acc) rows.push([T("spec.acc"), T("acc." + x.acc)]);
   return '<dl class="pd-spec">' + rows.map(function(r){ return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join("") + '</dl>';
