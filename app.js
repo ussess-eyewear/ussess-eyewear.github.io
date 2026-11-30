@@ -10,6 +10,15 @@ var PAYPAL = { clientId: "BAAiBf5ThQSY0YJyS9Ze5pBfLH4M0Hcji7vmgEZtK2K6RVQ5OZHQsB
 // Quando un pezzo viene venduto: abbassa lo stock di quella colorazione (0 = esaurito).
 // gallery = più foto della stessa colorazione, a scorrimento (facoltativa). fit = foto indossata (facoltativa). Per sospendere un modello spostalo tra i SOSPESI.
 var PRODUCTS = [
+  { id: "gotham-slim", name: "Gotham Slim", price: 29.90, preview: true, colors: [
+      { c: "Black / Smoke", img: "p/gotham-slim-black.jpg", gallery: ["p/gotham-slim-black.jpg", "p/gotham-slim-black-45.jpg"], stock: 1, sw: ["#141414", "#3a3a3a"] },
+      { c: "Silver / Silver Mirror", img: "p/gotham-slim-silver.jpg", gallery: ["p/gotham-slim-silver.jpg", "p/gotham-slim-silver-45.jpg"], stock: 2, sw: ["#bdbfc2", "#c9ccd0"] },
+      { c: "Bronze / Silver Mirror", img: "p/gotham-slim-bronze.jpg", gallery: ["p/gotham-slim-bronze.jpg", "p/gotham-slim-bronze-45.jpg"], stock: 3, sw: ["#6e6560", "#c9ccd0"] } ] },
+  { id: "gotham-square", name: "Gotham Square", price: 39.90, preview: true, colors: [
+      { c: "Black / Smoke", img: "p/gotham-square-black-45.jpg", stock: 3, sw: ["#141414", "#3a3a3a"] },
+      { c: "Black / Silver Mirror", img: "p/gotham-square-blackmirror-45.jpg", stock: 1, sw: ["#141414", "#c9ccd0"] },
+      { c: "Silver / Silver Mirror", img: "p/gotham-square-silvermirror-45.jpg", stock: 3, sw: ["#d9dadc", "#c9ccd0"] },
+      { c: "Silver / Smoke", img: "p/gotham-square-silverblack-45.jpg", stock: 2, sw: ["#d9dadc", "#3a3a3a"] } ] },
   { id: "oslo-runner", name: "Oslo Runner", price: 33.90, preview: true, colors: [
       { c: "Red / Rainbow Mirror", img: "p/oslo-runner-red-45.jpg", stock: 2, sw: ["#c8161c", "#e0508a"] },
       { c: "Silver / Pink", img: "p/oslo-runner-silver-45.jpg", stock: 1, sw: ["#e6e6e3", "#f2c4cc"] } ] },
@@ -729,6 +738,8 @@ var SPECS = {
   "virginia-square":  { mat: "metal", polar: true },
   "tokyo-26":         { polar: true, cat: "cycling", size: "small" },
   "oslo-runner":      { polar: true, cat: "cycling", acc: "volt" },
+  "gotham-slim":      { cat: "avant" },
+  "gotham-square":    { cat: "avant" },
   "tokyo":            { mat: "metal", polar: true, cat: "cycling", acc: "volt" },
   "tron-26":          { mat: "acetate", fin: "matte" }
 };
