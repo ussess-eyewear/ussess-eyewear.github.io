@@ -12,9 +12,9 @@ var PAYPAL = { clientId: "BAAiBf5ThQSY0YJyS9Ze5pBfLH4M0Hcji7vmgEZtK2K6RVQ5OZHQsB
 var PRODUCTS = [
   { id: "tokyo-volt", name: "Tokyo Volt", price: 69.90, preview: true, colors: [
       { c: "Black / Smoke", img: "p/tokyo-volt-black.jpg", gallery: ["p/tokyo-volt-black.jpg", "p/tokyo-volt-black-45.jpg"], stock: 2, sw: ["#3c3d40", "#2e2f31"] },
-      { c: "Dark Grey / Chrome Mirror", img: "p/tokyo-volt-chrome-45.jpg", stock: 4, sw: ["#5d5f63", "#d6dade"] },
-      { c: "Dark Grey / Red Mirror", img: "p/tokyo-volt-darkred-45.jpg", stock: 2, sw: ["#5d5f63", "#f0503a"] },
-      { c: "Light Grey / Smoke", img: "p/tokyo-volt-silver-45.jpg", stock: 3, sw: ["#c9c6bd", "#2e2f31"] },
+      { c: "Dark Grey / Chrome Mirror", img: "p/tokyo-volt-chrome.jpg", gallery: ["p/tokyo-volt-chrome.jpg", "p/tokyo-volt-chrome-45.jpg"], stock: 4, sw: ["#5d5f63", "#d6dade"] },
+      { c: "Dark Grey / Red Mirror", img: "p/tokyo-volt-darkred.jpg", gallery: ["p/tokyo-volt-darkred.jpg", "p/tokyo-volt-darkred-45.jpg"], stock: 2, sw: ["#5d5f63", "#f0503a"] },
+      { c: "Light Grey / Smoke", img: "p/tokyo-volt-silver.jpg", gallery: ["p/tokyo-volt-silver.jpg", "p/tokyo-volt-silver-45.jpg"], stock: 3, sw: ["#c9c6bd", "#2e2f31"] },
       { c: "Light Grey / Red Mirror", img: "p/tokyo-volt-silverred.jpg", gallery: ["p/tokyo-volt-silverred.jpg", "p/tokyo-volt-silverred-45.jpg"], stock: 3, sw: ["#c9c6bd", "#f0503a"] } ] },
   { id: "tron-26", name: "Tron 26", price: 33.90, preview: true, colors: [
       { c: "Black / Smoke", img: "p/tron-26-black.jpg", gallery: ["p/tron-26-black.jpg", "p/tron-26-black-45.jpg"], stock: 2, sw: ["#121212", "#3a3a3a"] },
