@@ -10,6 +10,17 @@ var PAYPAL = { clientId: "BAAiBf5ThQSY0YJyS9Ze5pBfLH4M0Hcji7vmgEZtK2K6RVQ5OZHQsB
 // Quando un pezzo viene venduto: abbassa lo stock di quella colorazione (0 = esaurito).
 // gallery = più foto della stessa colorazione, a scorrimento (facoltativa). fit = foto indossata (facoltativa). Per sospendere un modello spostalo tra i SOSPESI.
 var PRODUCTS = [
+  { id: "main-oslo", name: "Main Oslo", price: 32.90, preview: true, colors: [
+      { c: "Black / Smoke", img: "p/main-oslo-black.jpg", gallery: ["p/main-oslo-black.jpg", "p/main-oslo-black-45.jpg"], stock: 1, sw: ["#141414", "#3a3a3a"] },
+      { c: "Brown", img: "p/main-oslo-brown.jpg", gallery: ["p/main-oslo-brown.jpg", "p/main-oslo-brown-45.jpg"], stock: 1, sw: ["#8a6040", "#7a4a24"] },
+      { c: "Black / Yellow", img: "p/main-oslo-yellow.jpg", gallery: ["p/main-oslo-yellow.jpg", "p/main-oslo-yellow-45.jpg"], stock: 2, sw: ["#141414", "#f0b020"] } ] },
+  { id: "oslo-leonore", name: "Oslo Leonore", price: 29.90, preview: true, colors: [
+      { c: "Black / Smoke", img: "p/oslo-leonore-black.jpg", gallery: ["p/oslo-leonore-black.jpg", "p/oslo-leonore-black-45.jpg"], stock: 2, sw: ["#141414", "#3a3a3a"] },
+      { c: "Grey / Brown", img: "p/oslo-leonore-grey.jpg", gallery: ["p/oslo-leonore-grey.jpg", "p/oslo-leonore-grey-45.jpg"], stock: 2, sw: ["#77726c", "#7a4a24"] },
+      { c: "Green / Brown", img: "p/oslo-leonore-green-45.jpg", stock: 2, sw: ["#6f7a5e", "#7a4a24"] },
+      { c: "Black / Orange", img: "p/oslo-leonore-warm.jpg", stock: 2, sw: ["#141414", "#f0a020"] },
+      { c: "Brown", img: "p/oslo-leonore-brown.jpg", stock: 2, sw: ["#9a4e22", "#7a4a24"] },
+      { c: "Beige / Gradient", img: "p/oslo-leonore-beige.jpg", stock: 1, sw: ["#a8998a", "#8a6a50"] } ] },
   { id: "gotham-slim", name: "Gotham Slim", price: 29.90, preview: true, colors: [
       { c: "Black / Smoke", img: "p/gotham-slim-black.jpg", gallery: ["p/gotham-slim-black.jpg", "p/gotham-slim-black-45.jpg"], stock: 1, sw: ["#141414", "#3a3a3a"] },
       { c: "Silver / Silver Mirror", img: "p/gotham-slim-silver.jpg", gallery: ["p/gotham-slim-silver.jpg", "p/gotham-slim-silver-45.jpg"], stock: 2, sw: ["#bdbfc2", "#c9ccd0"] },
