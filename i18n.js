@@ -100,7 +100,7 @@ var STR = {
   }
 };
 
-var MAIL = '<a href="mailto:ussesseyewear@gmail.com" style="text-decoration:underline">ussesseyewear@gmail.com</a>';
+var MAIL = '<a href="mailto:info@ussess.com" style="text-decoration:underline">info@ussess.com</a>';
 
 var POLICY = {
 it: `<h1>Resi e policy</h1>
