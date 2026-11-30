@@ -115,9 +115,9 @@ var PRODUCTS = [
       { c: "Black", img: "p/undulance-black.jpg", gallery: ["p/undulance-black.jpg", "p/undulance-black-45.jpg"], stock: 2, sw: ["#111111", "#3a3a3a"] },
       { c: "Black / Brown", img: "p/undulance-black-brown.jpg", gallery: ["p/undulance-black-brown.jpg", "p/undulance-black-brown-45.jpg"], stock: 3, sw: ["#111111", "#7a4a24"] },
       { c: "Orange", img: "p/undulance-orange.jpg", gallery: ["p/undulance-orange.jpg", "p/undulance-orange-45.jpg"], stock: 1, sw: ["#c2521c", "#3f5a45"] },
-      { c: "Silver / Silver Mirror", img: "p/undulance-mirror-45.jpg", stock: 5, sw: ["#c9cbce", "#b9bcc0"] },
-      { c: "Dark Grey", img: "p/undulance-darkgrey-45.jpg", stock: 3, sw: ["#5d5f63", "#3a3a3a"] },
-      { c: "Black / Red", img: "p/undulance-red-45.jpg", stock: 1, sw: ["#111111", "#e8241e"] } ] },
+      { c: "Silver / Silver Mirror", img: "p/undulance-mirror.jpg", gallery: ["p/undulance-mirror.jpg", "p/undulance-mirror-45.jpg"], stock: 5, sw: ["#c9cbce", "#b9bcc0"] },
+      { c: "Dark Grey", img: "p/undulance-darkgrey.jpg", gallery: ["p/undulance-darkgrey.jpg", "p/undulance-darkgrey-45.jpg"], stock: 3, sw: ["#5d5f63", "#3a3a3a"] },
+      { c: "Black / Red", img: "p/undulance-red.jpg", gallery: ["p/undulance-red.jpg", "p/undulance-red-45.jpg"], stock: 1, sw: ["#111111", "#e8241e"] } ] },
   { id: "square-miami",    name: "Square Miami",    price: 33.90, colors: [
       { c: "Black",  img: "p/squaremiami-black.jpg", gallery: ["p/squaremiami-black.jpg", "p/squaremiami-black-45.jpg"], stock: 1, sw: ["#141414", "#3a3a3a"] },
       { c: "Blue",   img: "p/squaremiami-blue.jpg",  gallery: ["p/squaremiami-blue.jpg", "p/squaremiami-blue-45.jpg"],  stock: 1, sw: ["#1f8fe0", "#3d5ea8"] },
