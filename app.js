@@ -175,7 +175,10 @@ var SWING = false;
 
 var KEY = "ussess_cart_v2";
 var memCart = [];
-function readCart(){ try { var v = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v : []; } catch(e){ return memCart; } }
+function readCart(){ try { var v = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? cleanCart(v) : []; } catch(e){ return memCart; } }
+// Sicurezza: accetta dal carrello salvato solo id di prodotti esistenti e numeri interi (niente testo/HTML iniettato).
+function cleanCart(v){ return v.filter(function(i){ return i && typeof i.id === "string" && product(i.id); })
+  .map(function(i){ return { id: i.id, ci: Math.max(0, parseInt(i.ci, 10) || 0), qty: Math.min(99, Math.max(1, parseInt(i.qty, 10) || 1)) }; }); }
 function writeCart(c){ memCart = c; try { localStorage.setItem(KEY, JSON.stringify(c)); } catch(e){} updateBadge(); }
 function product(id){ if (id==="ow-square-miami") id="square-miami"; for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
 function color(p, ci){ return p.colors[ci] || null; }
