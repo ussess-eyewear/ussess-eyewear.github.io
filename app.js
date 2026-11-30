@@ -15,7 +15,7 @@ var PRODUCTS = [
       { c: "Dark Grey / Chrome Mirror", img: "p/tokyo-volt-chrome-45.jpg", stock: 4, sw: ["#5d5f63", "#d6dade"] },
       { c: "Dark Grey / Red Mirror", img: "p/tokyo-volt-darkred-45.jpg", stock: 2, sw: ["#5d5f63", "#f0503a"] },
       { c: "Light Grey / Smoke", img: "p/tokyo-volt-silver-45.jpg", stock: 3, sw: ["#c9c6bd", "#2e2f31"] },
-      { c: "Light Grey / Red Mirror", img: "p/tokyo-volt-silverred-45.jpg", stock: 3, sw: ["#c9c6bd", "#f0503a"] } ] },
+      { c: "Light Grey / Red Mirror", img: "p/tokyo-volt-silverred.jpg", gallery: ["p/tokyo-volt-silverred.jpg", "p/tokyo-volt-silverred-45.jpg"], stock: 3, sw: ["#c9c6bd", "#f0503a"] } ] },
   { id: "tron-26", name: "Tron 26", price: 33.90, preview: true, colors: [
       { c: "Black / Smoke", img: "p/tron-26-black.jpg", gallery: ["p/tron-26-black.jpg", "p/tron-26-black-45.jpg"], stock: 2, sw: ["#121212", "#3a3a3a"] },
       { c: "Brown / Smoke", img: "p/tron-26-brown.jpg", gallery: ["p/tron-26-brown.jpg", "p/tron-26-brown-45.jpg"], stock: 2, sw: ["#4a3226", "#3a3a3a"] },
