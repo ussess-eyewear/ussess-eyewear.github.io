@@ -88,10 +88,14 @@ var PRODUCTS = [
       { c: "Sand",         img: "p/spidey-sand.jpg",  gallery: ["p/spidey-sand.jpg", "p/spidey-sand-45.jpg"],  stock: 1, sw: ["#cfccc3", "#e4e1da"] },
       { c: "Petrol Green", img: "p/spidey-green.jpg", gallery: ["p/spidey-green.jpg", "p/spidey-green-45.jpg"], stock: 1, sw: ["#5a7a2e", "#3a3a3a"] },
       { c: "Cream",        img: "p/spidey-cream.jpg", gallery: ["p/spidey-cream.jpg", "p/spidey-cream-45.jpg"], stock: 1, sw: ["#efe6cf", "#d9a99a"] } ] },
-  { id: "undulance",      name: "Undulance",      price: 29.90, colors: [
-      { c: "Black",         img: "p/undulance-black.jpg",       gallery: ["p/undulance-black.jpg", "p/undulance-black-45.jpg"],       stock: 1, sw: ["#111111", "#3a3a3a"] },
-      { c: "Black / Brown", img: "p/undulance-black-brown.jpg", gallery: ["p/undulance-black-brown.jpg", "p/undulance-black-brown-45.jpg"], stock: 1, sw: ["#111111", "#7a4a24"] },
-      { c: "Orange",        img: "p/undulance-orange.jpg",      gallery: ["p/undulance-orange.jpg", "p/undulance-orange-45.jpg"],      stock: 1, sw: ["#c2521c", "#3f5a45"] } ] },
+  { id: "undulance",      name: "Undulance",      price: 29.90, liveColors: [{ c: "Black",         img: "p/undulance-black.jpg",       gallery: ["p/undulance-black.jpg", "p/undulance-black-45.jpg"],       stock: 1, sw: ["#111111", "#3a3a3a"] }, { c: "Black / Brown", img: "p/undulance-black-brown.jpg", gallery: ["p/undulance-black-brown.jpg", "p/undulance-black-brown-45.jpg"], stock: 1, sw: ["#111111", "#7a4a24"] }, { c: "Orange",        img: "p/undulance-orange.jpg",      gallery: ["p/undulance-orange.jpg", "p/undulance-orange-45.jpg"],      stock: 1, sw: ["#c2521c", "#3f5a45"] }], colors: [
+      { c: "Black", img: "p/undulance-black.jpg", gallery: ["p/undulance-black.jpg", "p/undulance-black-45.jpg"], stock: 2, sw: ["#111111", "#3a3a3a"] },
+      { c: "Black / Brown", img: "p/undulance-black-brown.jpg", gallery: ["p/undulance-black-brown.jpg", "p/undulance-black-brown-45.jpg"], stock: 3, sw: ["#111111", "#7a4a24"] },
+      { c: "Orange", img: "p/undulance-orange.jpg", gallery: ["p/undulance-orange.jpg", "p/undulance-orange-45.jpg"], stock: 1, sw: ["#c2521c", "#3f5a45"] },
+      { c: "Silver / Silver Mirror", img: "p/undulance-mirror-45.jpg", stock: 5, sw: ["#c9cbce", "#b9bcc0"] },
+      { c: "Dark Grey", img: "p/undulance-darkgrey-45.jpg", stock: 3, sw: ["#5d5f63", "#3a3a3a"] },
+      { c: "Black / Red", img: "p/undulance-red-45.jpg", stock: 1, sw: ["#111111", "#e8241e"] },
+      { c: "Pacific Water", img: "p/undulance-pacific-45.jpg", stock: 0, sw: ["#5fa8a6", "#3a3a3a"] } ] },
   { id: "square-miami",    name: "Square Miami",    price: 33.90, colors: [
       { c: "Black",  img: "p/squaremiami-black.jpg", gallery: ["p/squaremiami-black.jpg", "p/squaremiami-black-45.jpg"], stock: 1, sw: ["#141414", "#3a3a3a"] },
       { c: "Blue",   img: "p/squaremiami-blue.jpg",  gallery: ["p/squaremiami-blue.jpg", "p/squaremiami-blue-45.jpg"],  stock: 1, sw: ["#1f8fe0", "#3d5ea8"] },
@@ -128,14 +132,17 @@ var PRODUCTS = [
       { c: "White", img: "p/alien-berlin-white.jpg", gallery: ["p/alien-berlin-white.jpg", "p/alien-berlin-white-45.jpg"], stock: 2, sw: ["#f2f2f2", "#3a3a3a"] },
       { c: "Black / Brown", img: "p/alien-berlin-brown.jpg", gallery: ["p/alien-berlin-brown.jpg", "p/alien-berlin-brown-45.jpg"], stock: 0, sw: ["#141414", "#7a4a24"] } ] },
   { id: "bones-2",        name: "Bones 2",        price: 33.90, colors: [{ c: null, img: "p/bones-2.jpg", stock: 1 }] },
-  { id: "bruxelles-base", name: "Bruxelles Base", price: 29.90, colors: [{ c: null, img: "p/bruxelles-base.jpg", stock: 1 }] },
+  { id: "bruxelles-base", name: "Bruxelles Base", price: 29.90, liveColors: [{ c: null, img: "p/bruxelles-base.jpg", stock: 1 }], colors: [
+      { c: "Black", img: "p/bruxelles-base-black.jpg", gallery: ["p/bruxelles-base-black.jpg", "p/bruxelles-base-black-45.jpg"], stock: 3, sw: ["#141414", "#3a3a3a"] },
+      { c: "Gold / Brown", img: "p/bruxelles-base-gold.jpg", gallery: ["p/bruxelles-base-gold.jpg", "p/bruxelles-base-gold-45.jpg"], stock: 2, sw: ["#d9cfae", "#7a4a24"] } ] },
   { id: "virginia",       name: "Virginia",       price: 33.90, fit: "p/virginia-fit.jpg", colors: [
       { c: "Gold / Brown",    img: "p/virginia-gold.jpg",     stock: 1, sw: ["#c8a96b", "#7a4f2a"] },
       { c: "Black / Green",   img: "p/virginia-black.jpg",    stock: 1, sw: ["#1a1a1a", "#3f5a45"] },
       { c: "Gunmetal / Grey", img: "p/virginia-gunmetal.jpg", stock: 1, sw: ["#5d5f63", "#2e2f32"] } ] },
-  { id: "square-rider",   name: "Square Rider",   price: 33.90, colors: [
-      { c: "Black",   img: "p/square-rider-black.jpg",   stock: 1, sw: ["#121212", "#3a3a3a"] },
-      { c: "Caramel", img: "p/square-rider-caramel.jpg", stock: 1, sw: ["#8b4a24", "#4a5a48"] } ] },
+  { id: "square-rider",   name: "Square Rider",   price: 33.90, liveColors: [{ c: "Black",   img: "p/square-rider-black.jpg",   stock: 1, sw: ["#121212", "#3a3a3a"] }, { c: "Caramel", img: "p/square-rider-caramel.jpg", stock: 1, sw: ["#8b4a24", "#4a5a48"] }], colors: [
+      { c: "Black", img: "p/square-rider-black.jpg", gallery: ["p/square-rider-black.jpg", "p/square-rider-black-45.jpg"], stock: 0, sw: ["#121212", "#3a3a3a"] },
+      { c: "Caramel", img: "p/square-rider-caramel.jpg", gallery: ["p/square-rider-caramel.jpg", "p/square-rider-caramel-45.jpg"], stock: 3, sw: ["#8b4a24", "#4a5a48"] },
+      { c: "White", img: "p/square-rider-white-45.jpg", stock: 1, sw: ["#f2f0ea", "#3a3a3a"] } ] },
   { id: "main-milan",     name: "Main Milan",     price: 33.90, colors: [
       { c: "Red",        img: "p/main-milan-red.jpg",  stock: 1, sw: ["#b3121c", "#2f2f2f"] },
       { c: "Grey",       img: "p/main-milan-grey.jpg", stock: 1, sw: ["#9b989a", "#d9d9d9"] },
