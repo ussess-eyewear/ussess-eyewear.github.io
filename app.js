@@ -10,6 +10,9 @@ var PAYPAL = { clientId: "BAAiBf5ThQSY0YJyS9Ze5pBfLH4M0Hcji7vmgEZtK2K6RVQ5OZHQsB
 // Quando un pezzo viene venduto: abbassa lo stock di quella colorazione (0 = esaurito).
 // gallery = più foto della stessa colorazione, a scorrimento (facoltativa). fit = foto indossata (facoltativa). Per sospendere un modello spostalo tra i SOSPESI.
 var PRODUCTS = [
+  { id: "oslo-runner", name: "Oslo Runner", price: 33.90, preview: true, colors: [
+      { c: "Red / Rainbow Mirror", img: "p/oslo-runner-red-45.jpg", stock: 2, sw: ["#c8161c", "#e0508a"] },
+      { c: "Silver / Pink", img: "p/oslo-runner-silver-45.jpg", stock: 1, sw: ["#e6e6e3", "#f2c4cc"] } ] },
   { id: "tokyo-26", name: "Tokyo 26", price: 29.90, colors: [
       { c: "Black / Smoke", img: "p/tokyo-26-black.jpg", gallery: ["p/tokyo-26-black.jpg", "p/tokyo-26-black-45.jpg"], stock: 0, sw: ["#1c1d1f", "#3a3a3a"] },
       { c: "Brown / Brown", img: "p/tokyo-26-brown.jpg", gallery: ["p/tokyo-26-brown.jpg", "p/tokyo-26-brown-45.jpg"], stock: 1, sw: ["#8a6a55", "#b07a3a"] },
@@ -725,6 +728,7 @@ var SPECS = {
   "racing-foam":      { polar: true, cat: "cycling", acc: "foam" },
   "virginia-square":  { mat: "metal", polar: true },
   "tokyo-26":         { polar: true, cat: "cycling", size: "small" },
+  "oslo-runner":      { polar: true, cat: "cycling", acc: "volt" },
   "tokyo":            { mat: "metal", polar: true, cat: "cycling", acc: "volt" },
   "tron-26":          { mat: "acetate", fin: "matte" }
 };
