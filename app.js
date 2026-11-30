@@ -10,6 +10,12 @@ var PAYPAL = { clientId: "BAAiBf5ThQSY0YJyS9Ze5pBfLH4M0Hcji7vmgEZtK2K6RVQ5OZHQsB
 // Quando un pezzo viene venduto: abbassa lo stock di quella colorazione (0 = esaurito).
 // gallery = più foto della stessa colorazione, a scorrimento (facoltativa). fit = foto indossata (facoltativa). Per sospendere un modello spostalo tra i SOSPESI.
 var PRODUCTS = [
+  { id: "tokyo-volt", name: "Tokyo Volt", price: 69.90, preview: true, colors: [
+      { c: "Black / Smoke", img: "p/tokyo-volt-black-45.jpg", stock: 2, sw: ["#3c3d40", "#2e2f31"] },
+      { c: "Dark Grey / Chrome Mirror", img: "p/tokyo-volt-chrome-45.jpg", stock: 4, sw: ["#5d5f63", "#d6dade"] },
+      { c: "Dark Grey / Red Mirror", img: "p/tokyo-volt-darkred-45.jpg", stock: 2, sw: ["#5d5f63", "#f0503a"] },
+      { c: "Light Grey / Smoke", img: "p/tokyo-volt-silver-45.jpg", stock: 3, sw: ["#c9c6bd", "#2e2f31"] },
+      { c: "Light Grey / Red Mirror", img: "p/tokyo-volt-silverred-45.jpg", stock: 3, sw: ["#c9c6bd", "#f0503a"] } ] },
   { id: "tron-26", name: "Tron 26", price: 33.90, preview: true, colors: [
       { c: "Black / Smoke", img: "p/tron-26-black.jpg", gallery: ["p/tron-26-black.jpg", "p/tron-26-black-45.jpg"], stock: 2, sw: ["#121212", "#3a3a3a"] },
       { c: "Brown / Smoke", img: "p/tron-26-brown.jpg", gallery: ["p/tron-26-brown.jpg", "p/tron-26-brown-45.jpg"], stock: 2, sw: ["#4a3226", "#3a3a3a"] },
@@ -67,7 +73,7 @@ var PRODUCTS = [
       { c: "Transparent Blue",  img: "p/jewi-square-blue.jpg", gallery: ["p/jewi-square-blue.jpg", "p/jewi-square-blue-45.jpg", "p/jewi-square-blue-back.jpg"],     stock: 1, sw: ["#7fa8d6", "#3d4540"] },
       { c: "Transparent Pink",  img: "p/jewi-square-pink.jpg", gallery: ["p/jewi-square-pink.jpg", "p/jewi-square-pink-45.jpg"],     stock: 1, sw: ["#f2b8c6", "#f3a3b8"] } ] },
   { id: "zurich",         name: "Zurich",         price: 29.90, colors: [
-      { c: "Black",             img: "p/zurich-black.jpg",        gallery: ["p/zurich-black.jpg", "p/zurich-black-45.jpg", "p/zurich-black-back.jpg"], stock: 1, sw: ["#141414", "#3a3a3a"] },
+      { c: "Black",             img: "p/zurich-black.jpg",        gallery: ["p/zurich-black.jpg", "p/zurich-black-45.jpg?v=2", "p/zurich-black-back.jpg?v=2"], stock: 1, sw: ["#141414", "#3a3a3a"] },
       { c: "Black / Clear",     img: "p/zurich-black-clear.jpg",  gallery: ["p/zurich-black-clear.jpg", "p/zurich-black-clear-45.jpg"], stock: 1, sw: ["#141414", "#e6e0d6"] },
       { c: "Olive",             img: "p/zurich-green.jpg",        gallery: ["p/zurich-green.jpg", "p/zurich-green-45.jpg"], stock: 1, sw: ["#5f5a3a", "#3a3a3a"] },
       { c: "Silver / Clear",    img: "p/zurich-silver-clear.jpg", gallery: ["p/zurich-silver-clear.jpg", "p/zurich-silver-clear-45.jpg"], stock: 1, sw: ["#d4d6d8", "#e6e0d6"] } ] },
@@ -705,6 +711,7 @@ var SPECS = {
   "nose-26":          { mat: "pu" },
   "racing-foam":      { polar: true, cat: "cycling", acc: "foam" },
   "virginia-square":  { mat: "metal", polar: true },
+  "tokyo-volt":       { mat: "metal", polar: true, cat: "cycling", acc: "volt" },
   "tron-26":          { mat: "acetate", fin: "matte" }
 };
 function specHTML(id){
