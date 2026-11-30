@@ -11,7 +11,7 @@ var PAYPAL = { clientId: "BAAiBf5ThQSY0YJyS9Ze5pBfLH4M0Hcji7vmgEZtK2K6RVQ5OZHQsB
 // gallery = più foto della stessa colorazione, a scorrimento (facoltativa). fit = foto indossata (facoltativa). Per sospendere un modello spostalo tra i SOSPESI.
 var PRODUCTS = [
   { id: "tokyo-volt", name: "Tokyo Volt", price: 69.90, preview: true, colors: [
-      { c: "Black / Smoke", img: "p/tokyo-volt-black-45.jpg", stock: 2, sw: ["#3c3d40", "#2e2f31"] },
+      { c: "Black / Smoke", img: "p/tokyo-volt-black.jpg", gallery: ["p/tokyo-volt-black.jpg", "p/tokyo-volt-black-45.jpg"], stock: 2, sw: ["#3c3d40", "#2e2f31"] },
       { c: "Dark Grey / Chrome Mirror", img: "p/tokyo-volt-chrome-45.jpg", stock: 4, sw: ["#5d5f63", "#d6dade"] },
       { c: "Dark Grey / Red Mirror", img: "p/tokyo-volt-darkred-45.jpg", stock: 2, sw: ["#5d5f63", "#f0503a"] },
       { c: "Light Grey / Smoke", img: "p/tokyo-volt-silver-45.jpg", stock: 3, sw: ["#c9c6bd", "#2e2f31"] },
@@ -59,7 +59,7 @@ var PRODUCTS = [
       { c: "Camo / Yellow", img: "p/oregon-wood-yellow.jpg", gallery: ["p/oregon-wood-yellow.jpg", "p/oregon-wood-yellow-45.jpg"], stock: 3, sw: ["#8a7a62", "#d6d21e"] },
       { c: "Camo / Smoke",  img: "p/oregon-wood-smoke.jpg", gallery: ["p/oregon-wood-smoke.jpg", "p/oregon-wood-smoke-45.jpg"],  stock: 1, sw: ["#8a7a62", "#3a3a3a"] } ] },
   { id: "milan-xl",       name: "Milan XL",       price: 27.90, was: 33.90, colors: [
-      { c: null, img: "p/milan-xl-front.jpg", gallery: ["p/milan-xl-front.jpg", "p/milan-xl-45.jpg", "p/milan-xl-back.jpg"], stock: 3 } ] },
+      { c: null, img: "p/milan-xl-front.jpg?v=3", gallery: ["p/milan-xl-front.jpg?v=3", "p/milan-xl-45.jpg", "p/milan-xl-back.jpg"], stock: 3 } ] },
   { id: "berlin-mask",    name: "Berlin Mask",    price: 25.90, was: 33.90, colors: [
       { c: "Black",  img: "p/berlin-mask-black.jpg",  stock: 1, sw: ["#141414", "#2b2b2b"] },
       { c: "Silver", img: "p/berlin-mask-silver.jpg", gallery: ["p/berlin-mask-silver.jpg", "p/berlin-mask-silver-45.jpg"], stock: 1, sw: ["#d8dadc", "#a9adb1"] },
