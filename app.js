@@ -658,7 +658,7 @@ function cookieBanner(){
   if (!META.pixelId || consent() || document.getElementById("ck")) return;
   var d = document.createElement("div"); d.id = "ck"; d.className = "ck"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Cookie");
   d.innerHTML = '<p>' + T("ck.text") + ' <a href="policy.html#cookie">' + T("ck.more") + '</a></p>' +
-    '<div class="ck-b"><button type="button" class="ck-no">' + T("ck.no") + '</button><button type="button" class="ck-yes">' + T("ck.yes") + '</button></div>';
+    '<div class="ck-b"><button type="button" class="ck-yes">' + T("ck.yes") + '</button><button type="button" class="ck-no">' + T("ck.no") + '</button></div>';
   document.body.appendChild(d);
   d.querySelector(".ck-yes").onclick = function(){ setConsent("yes"); d.remove(); loadPixel(); };
   d.querySelector(".ck-no").onclick = function(){ setConsent("no"); d.remove(); };
