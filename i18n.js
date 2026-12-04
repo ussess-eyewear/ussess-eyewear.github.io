@@ -28,7 +28,7 @@ var STR = {
     "pay.secure": "Pagamento sicuro con PayPal o carta.", "pay.preview": "PayPal non si carica in questa anteprima: funziona sul sito online.",
     "pay.error": "Qualcosa non è andato a buon fine con il pagamento. Riprova o scrivici dalla pagina Contatti.",
     "thanks.title": "Grazie.", "thanks.sub": "Ordine ricevuto. Riceverai la conferma via email da PayPal.", "thanks.code": "Codice ordine",
-    "ck.text": "Usiamo cookie e tecnologie simili per personalizzare la tua esperienza, mostrarti annunci e fare analisi. Per questi scopi li usiamo solo con il tuo consenso.", "ck.yes": "Accetta", "ck.no": "Rifiuta", "ck.more": "Informativa privacy", "ck.manage": "Gestisci i cookie",
+    "ck.text": "Usiamo cookie e tecnologie simili per personalizzare la tua esperienza, mostrarti annunci e fare analisi. Per questi scopi li usiamo solo con il tuo consenso.", "ck.yes": "Accetta", "ck.no": "Rifiuta", "ck.more": "Per ulteriori info visita la nostra informativa privacy.", "ck.manage": "Gestisci i cookie",
     "contact.title": "Contatti", "contact.sub": "Per ordini, resi o collaborazioni.", "contact.copy": "Copia", "contact.copied": "Copiato", "contact.open": "Apri",
     "contact.reply": "Rispondiamo entro 2 giorni lavorativi.",
     "title.home": "USSESS Eyewear", "title.cart": "Carrello · USSESS", "title.contact": "Contatti · USSESS", "title.policy": "Resi e policy · USSESS"
@@ -51,7 +51,7 @@ var STR = {
     "pay.secure": "Secure payment with PayPal or card.", "pay.preview": "PayPal doesn't load in this preview: it works on the live site.",
     "pay.error": "Something went wrong with the payment. Please try again or write to us from the Contact page.",
     "thanks.title": "Thank you.", "thanks.sub": "Order received. PayPal will email you the confirmation.", "thanks.code": "Order number",
-    "ck.text": "We use cookies and similar technologies to personalise your experience, show you ads and run analytics. We only use them for these purposes with your consent.", "ck.yes": "Accept", "ck.no": "Decline", "ck.more": "Privacy policy", "ck.manage": "Manage cookies",
+    "ck.text": "We use cookies and similar technologies to personalise your experience, show you ads and run analytics. We only use them for these purposes with your consent.", "ck.yes": "Accept", "ck.no": "Decline", "ck.more": "For more info, see our privacy policy.", "ck.manage": "Manage cookies",
     "contact.title": "Contact", "contact.sub": "For orders, returns or collaborations.", "contact.copy": "Copy", "contact.copied": "Copied", "contact.open": "Open",
     "contact.reply": "We reply within 2 working days.",
     "title.home": "USSESS Eyewear", "title.cart": "Cart · USSESS", "title.contact": "Contact · USSESS", "title.policy": "Returns & policy · USSESS"
@@ -74,7 +74,7 @@ var STR = {
     "pay.secure": "Veilig betalen met PayPal of kaart.", "pay.preview": "PayPal laadt niet in deze preview: het werkt op de live site.",
     "pay.error": "Er ging iets mis met de betaling. Probeer opnieuw of schrijf ons via de pagina Contact.",
     "thanks.title": "Bedankt.", "thanks.sub": "Bestelling ontvangen. Je krijgt de bevestiging per e-mail van PayPal.", "thanks.code": "Bestelnummer",
-    "ck.text": "We gebruiken cookies en vergelijkbare technologieën om je ervaring te personaliseren, advertenties te tonen en analyses uit te voeren. Voor deze doelen gebruiken we ze alleen met je toestemming.", "ck.yes": "Accepteren", "ck.no": "Weigeren", "ck.more": "Privacybeleid", "ck.manage": "Cookies beheren",
+    "ck.text": "We gebruiken cookies en vergelijkbare technologieën om je ervaring te personaliseren, advertenties te tonen en analyses uit te voeren. Voor deze doelen gebruiken we ze alleen met je toestemming.", "ck.yes": "Accepteren", "ck.no": "Weigeren", "ck.more": "Meer info in ons privacybeleid.", "ck.manage": "Cookies beheren",
     "contact.title": "Contact", "contact.sub": "Voor bestellingen, retouren of samenwerkingen.", "contact.copy": "Kopiëren", "contact.copied": "Gekopieerd", "contact.open": "Openen",
     "contact.reply": "We antwoorden binnen 2 werkdagen.",
     "title.home": "USSESS Eyewear", "title.cart": "Winkelmand · USSESS", "title.contact": "Contact · USSESS", "title.policy": "Retour & voorwaarden · USSESS"
@@ -97,7 +97,7 @@ var STR = {
     "pay.secure": "Paiement sécurisé par PayPal ou carte.", "pay.preview": "PayPal ne se charge pas dans cet aperçu : il fonctionne sur le site en ligne.",
     "pay.error": "Un problème est survenu avec le paiement. Réessayez ou écrivez-nous depuis la page Contact.",
     "thanks.title": "Merci.", "thanks.sub": "Commande reçue. PayPal vous enverra la confirmation par e-mail.", "thanks.code": "Numéro de commande",
-    "ck.text": "Nous utilisons des cookies et des technologies similaires pour personnaliser votre expérience, vous montrer des publicités et réaliser des analyses. Nous ne les utilisons à ces fins qu'avec votre consentement.", "ck.yes": "Accepter", "ck.no": "Refuser", "ck.more": "Politique de confidentialité", "ck.manage": "Gérer les cookies",
+    "ck.text": "Nous utilisons des cookies et des technologies similaires pour personnaliser votre expérience, vous montrer des publicités et réaliser des analyses. Nous ne les utilisons à ces fins qu'avec votre consentement.", "ck.yes": "Accepter", "ck.no": "Refuser", "ck.more": "Pour en savoir plus, consultez notre politique de confidentialité.", "ck.manage": "Gérer les cookies",
     "contact.title": "Contact", "contact.sub": "Pour les commandes, retours ou collaborations.", "contact.copy": "Copier", "contact.copied": "Copié", "contact.open": "Ouvrir",
     "contact.reply": "Nous répondons sous 2 jours ouvrables.",
     "title.home": "USSESS Eyewear", "title.cart": "Panier · USSESS", "title.contact": "Contact · USSESS", "title.policy": "Retours & conditions · USSESS"
