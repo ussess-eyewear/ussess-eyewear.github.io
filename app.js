@@ -208,7 +208,7 @@ var SHIPPING = { italy: 0, europe: null, europeFreeFrom: 59.99 };
 var SHOP_OPEN = true;
 
 // Statistiche visite: token di Cloudflare Web Analytics (gratuito, senza cookie). Vuoto = disattivato.
-var ANALYTICS = { cloudflareToken: "" };
+var ANALYTICS = { cloudflareToken: "82007593d7064f9091ef8c5b37b64bcf" };
 
 // Effetto 3D dei prodotti (oscillazione lenta). false = foto ferme.
 var SWING = false;
