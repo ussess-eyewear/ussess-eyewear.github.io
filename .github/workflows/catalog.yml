@@ -1,0 +1,23 @@
+# Rigenera catalog.csv (catalogo Meta) quando cambiano i prodotti in app.js.
+name: Catalogo Meta
+on:
+  push:
+    branches: [main]
+    paths: [app.js, tools/catalog.js]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/catalog.js
+      - name: Salva catalog.csv se è cambiato
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add catalog.csv
+          git diff --cached --quiet || (git commit -m "Catalogo Meta aggiornato" && git push)

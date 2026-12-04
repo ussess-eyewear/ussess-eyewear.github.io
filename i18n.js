@@ -28,6 +28,7 @@ var STR = {
     "pay.secure": "Pagamento sicuro con PayPal o carta.", "pay.preview": "PayPal non si carica in questa anteprima: funziona sul sito online.",
     "pay.error": "Qualcosa non è andato a buon fine con il pagamento. Riprova o scrivici dalla pagina Contatti.",
     "thanks.title": "Grazie.", "thanks.sub": "Ordine ricevuto. Riceverai la conferma via email da PayPal.", "thanks.code": "Codice ordine",
+    "ck.text": "Usiamo cookie di marketing (Meta Pixel) per misurare le campagne e mostrarti inserzioni pertinenti. Partono solo se accetti.", "ck.yes": "Accetta", "ck.no": "Rifiuta", "ck.more": "Cookie policy", "ck.manage": "Gestisci i cookie",
     "contact.title": "Contatti", "contact.sub": "Per ordini, resi o collaborazioni.", "contact.copy": "Copia", "contact.copied": "Copiato", "contact.open": "Apri",
     "contact.reply": "Rispondiamo entro 2 giorni lavorativi.",
     "title.home": "USSESS Eyewear", "title.cart": "Carrello · USSESS", "title.contact": "Contatti · USSESS", "title.policy": "Resi e policy · USSESS"
@@ -50,6 +51,7 @@ var STR = {
     "pay.secure": "Secure payment with PayPal or card.", "pay.preview": "PayPal doesn't load in this preview: it works on the live site.",
     "pay.error": "Something went wrong with the payment. Please try again or write to us from the Contact page.",
     "thanks.title": "Thank you.", "thanks.sub": "Order received. PayPal will email you the confirmation.", "thanks.code": "Order number",
+    "ck.text": "We use marketing cookies (Meta Pixel) to measure our campaigns and show you relevant ads. They only run if you accept.", "ck.yes": "Accept", "ck.no": "Decline", "ck.more": "Cookie policy", "ck.manage": "Manage cookies",
     "contact.title": "Contact", "contact.sub": "For orders, returns or collaborations.", "contact.copy": "Copy", "contact.copied": "Copied", "contact.open": "Open",
     "contact.reply": "We reply within 2 working days.",
     "title.home": "USSESS Eyewear", "title.cart": "Cart · USSESS", "title.contact": "Contact · USSESS", "title.policy": "Returns & policy · USSESS"
@@ -72,6 +74,7 @@ var STR = {
     "pay.secure": "Veilig betalen met PayPal of kaart.", "pay.preview": "PayPal laadt niet in deze preview: het werkt op de live site.",
     "pay.error": "Er ging iets mis met de betaling. Probeer opnieuw of schrijf ons via de pagina Contact.",
     "thanks.title": "Bedankt.", "thanks.sub": "Bestelling ontvangen. Je krijgt de bevestiging per e-mail van PayPal.", "thanks.code": "Bestelnummer",
+    "ck.text": "We gebruiken marketingcookies (Meta Pixel) om onze campagnes te meten en je relevante advertenties te tonen. Ze werken alleen als je akkoord gaat.", "ck.yes": "Accepteren", "ck.no": "Weigeren", "ck.more": "Cookiebeleid", "ck.manage": "Cookies beheren",
     "contact.title": "Contact", "contact.sub": "Voor bestellingen, retouren of samenwerkingen.", "contact.copy": "Kopiëren", "contact.copied": "Gekopieerd", "contact.open": "Openen",
     "contact.reply": "We antwoorden binnen 2 werkdagen.",
     "title.home": "USSESS Eyewear", "title.cart": "Winkelmand · USSESS", "title.contact": "Contact · USSESS", "title.policy": "Retour & voorwaarden · USSESS"
@@ -94,6 +97,7 @@ var STR = {
     "pay.secure": "Paiement sécurisé par PayPal ou carte.", "pay.preview": "PayPal ne se charge pas dans cet aperçu : il fonctionne sur le site en ligne.",
     "pay.error": "Un problème est survenu avec le paiement. Réessayez ou écrivez-nous depuis la page Contact.",
     "thanks.title": "Merci.", "thanks.sub": "Commande reçue. PayPal vous enverra la confirmation par e-mail.", "thanks.code": "Numéro de commande",
+    "ck.text": "Nous utilisons des cookies marketing (Meta Pixel) pour mesurer nos campagnes et vous montrer des publicités pertinentes. Ils ne s'activent que si vous acceptez.", "ck.yes": "Accepter", "ck.no": "Refuser", "ck.more": "Politique cookies", "ck.manage": "Gérer les cookies",
     "contact.title": "Contact", "contact.sub": "Pour les commandes, retours ou collaborations.", "contact.copy": "Copier", "contact.copied": "Copié", "contact.open": "Ouvrir",
     "contact.reply": "Nous répondons sous 2 jours ouvrables.",
     "title.home": "USSESS Eyewear", "title.cart": "Panier · USSESS", "title.contact": "Contact · USSESS", "title.policy": "Retours & conditions · USSESS"
@@ -134,7 +138,7 @@ it: `<h1>Resi e policy</h1>
   <section class="pv-b"><h3>I tuoi diritti</h3><p>Puoi chiederci in qualsiasi momento di vedere, correggere, <strong>cancellare</strong> o ricevere in copia i tuoi dati, oppure di limitarne l'uso o di opporti. Scrivi a ${MAIL}: rispondiamo entro un mese e cancelliamo subito tutto ciò che la legge non ci obbliga a conservare. Puoi anche presentare reclamo all'Autorità per la protezione dei dati belga (dataprotectionauthority.be) o a quella del tuo paese.</p></section>
 </div>
 <h2 id="cookie">Cookie</h2>
-<p>Il sito non usa cookie di profilazione. Contiamo le visite in forma anonima e aggregata con Cloudflare Web Analytics, che non usa cookie. Il carrello e la lingua scelta restano salvati solo nel tuo browser. Quando paghi, PayPal può usare i suoi cookie secondo la propria informativa.</p>
+<p>Il carrello e la lingua scelta restano salvati solo nel tuo browser (cookie tecnici, sempre attivi). Contiamo le visite in forma anonima e aggregata con Cloudflare Web Analytics, che non usa cookie.</p><p><strong>Cookie di marketing (Meta Pixel):</strong> solo se accetti nel banner, usiamo il Meta Pixel di Meta Platforms Ireland Ltd per misurare le nostre inserzioni su Facebook e Instagram (visite, prodotti visti, aggiunte al carrello, acquisti) e per mostrarti inserzioni pertinenti. Meta tratta questi dati secondo la propria informativa (facebook.com/privacy/policy). Se rifiuti, il pixel non viene caricato. Puoi cambiare scelta quando vuoi: <a href="#" onclick="cookiePrefs();return false">gestisci i cookie</a>.</p><p>Quando paghi, PayPal può usare i suoi cookie secondo la propria informativa.</p>
 <h2 id="termini">Termini e condizioni</h2>
 <ul>
   <li>Il contratto di vendita si conclude quando il pagamento va a buon fine e ricevi la conferma dell'ordine.</li>
@@ -176,7 +180,7 @@ en: `<h1>Returns &amp; policy</h1>
   <section class="pv-b"><h3>Your rights</h3><p>You can ask us at any time to see, correct, <strong>delete</strong> or receive a copy of your data, or to restrict or object to its use. Write to ${MAIL}: we reply within one month and immediately delete anything the law doesn't require us to keep. You can also lodge a complaint with the Belgian Data Protection Authority (dataprotectionauthority.be) or the authority in your country.</p></section>
 </div>
 <h2 id="cookie">Cookies</h2>
-<p>This site uses no profiling cookies. We count visits anonymously and in aggregate with Cloudflare Web Analytics, which uses no cookies. Your cart and chosen language are saved only in your browser. When you pay, PayPal may use its own cookies under its own policy.</p>
+<p>Your cart and chosen language are saved only in your browser (technical cookies, always on). We count visits anonymously and in aggregate with Cloudflare Web Analytics, which uses no cookies.</p><p><strong>Marketing cookies (Meta Pixel):</strong> only if you accept in the banner, we use the Meta Pixel by Meta Platforms Ireland Ltd to measure our ads on Facebook and Instagram (visits, products viewed, add to cart, purchases) and to show you relevant ads. Meta processes this data under its own policy (facebook.com/privacy/policy). If you decline, the pixel is not loaded. You can change your choice at any time: <a href="#" onclick="cookiePrefs();return false">manage cookies</a>.</p><p>When you pay, PayPal may use its own cookies under its own policy.</p>
 <h2 id="termini">Terms &amp; conditions</h2>
 <ul>
   <li>The sales contract is concluded when payment succeeds and you receive the order confirmation.</li>
@@ -218,7 +222,7 @@ nl: `<h1>Retour &amp; voorwaarden</h1>
   <section class="pv-b"><h3>Je rechten</h3><p>Je kunt ons op elk moment vragen je gegevens in te zien, te corrigeren, te <strong>wissen</strong> of er een kopie van te krijgen, of het gebruik ervan te beperken of je ertegen te verzetten. Schrijf naar ${MAIL}: we antwoorden binnen een maand en wissen meteen alles wat we wettelijk niet hoeven te bewaren. Je kunt ook klacht indienen bij de Gegevensbeschermingsautoriteit (gegevensbeschermingsautoriteit.be) of bij de autoriteit in je eigen land.</p></section>
 </div>
 <h2 id="cookie">Cookies</h2>
-<p>Deze site gebruikt geen profileringscookies. We tellen bezoeken anoniem en geaggregeerd met Cloudflare Web Analytics, zonder cookies. Je winkelmand en gekozen taal worden alleen in je browser bewaard. Bij het betalen kan PayPal eigen cookies gebruiken volgens zijn eigen beleid.</p>
+<p>Je winkelmand en gekozen taal worden alleen in je browser bewaard (technische cookies, altijd actief). We tellen bezoeken anoniem en geaggregeerd met Cloudflare Web Analytics, zonder cookies.</p><p><strong>Marketingcookies (Meta Pixel):</strong> alleen als je akkoord gaat in de banner, gebruiken we de Meta Pixel van Meta Platforms Ireland Ltd om onze advertenties op Facebook en Instagram te meten (bezoeken, bekeken producten, toevoegingen aan de winkelmand, aankopen) en je relevante advertenties te tonen. Meta verwerkt deze gegevens volgens zijn eigen beleid (facebook.com/privacy/policy). Als je weigert, wordt de pixel niet geladen. Je kunt je keuze altijd wijzigen: <a href="#" onclick="cookiePrefs();return false">cookies beheren</a>.</p><p>Bij het betalen kan PayPal eigen cookies gebruiken volgens zijn eigen beleid.</p>
 <h2 id="termini">Algemene voorwaarden</h2>
 <ul>
   <li>De koopovereenkomst komt tot stand wanneer de betaling slaagt en je de orderbevestiging ontvangt.</li>
@@ -260,7 +264,7 @@ fr: `<h1>Retours &amp; conditions</h1>
   <section class="pv-b"><h3>Vos droits</h3><p>Vous pouvez à tout moment nous demander de consulter, corriger, <strong>supprimer</strong> ou recevoir une copie de vos données, ou d'en limiter l'usage ou de vous y opposer. Écrivez à ${MAIL} : nous répondons sous un mois et supprimons immédiatement tout ce que la loi ne nous oblige pas à conserver. Vous pouvez aussi introduire une plainte auprès de l'Autorité de protection des données belge (autoriteprotectiondonnees.be) ou de l'autorité de votre pays.</p></section>
 </div>
 <h2 id="cookie">Cookies</h2>
-<p>Ce site n'utilise aucun cookie de profilage. Nous comptons les visites de façon anonyme et agrégée avec Cloudflare Web Analytics, sans cookies. Votre panier et la langue choisie sont enregistrés uniquement dans votre navigateur. Lors du paiement, PayPal peut utiliser ses propres cookies selon sa politique.</p>
+<p>Votre panier et la langue choisie sont enregistrés uniquement dans votre navigateur (cookies techniques, toujours actifs). Nous comptons les visites de façon anonyme et agrégée avec Cloudflare Web Analytics, sans cookies.</p><p><strong>Cookies marketing (Meta Pixel) :</strong> uniquement si vous acceptez dans le bandeau, nous utilisons le Meta Pixel de Meta Platforms Ireland Ltd pour mesurer nos publicités sur Facebook et Instagram (visites, produits consultés, ajouts au panier, achats) et vous montrer des publicités pertinentes. Meta traite ces données selon sa propre politique (facebook.com/privacy/policy). Si vous refusez, le pixel n'est pas chargé. Vous pouvez modifier votre choix à tout moment : <a href="#" onclick="cookiePrefs();return false">gérer les cookies</a>.</p><p>Lors du paiement, PayPal peut utiliser ses propres cookies selon sa politique.</p>
 <h2 id="termini">Conditions générales</h2>
 <ul>
   <li>Le contrat de vente est conclu lorsque le paiement aboutit et que vous recevez la confirmation de commande.</li>

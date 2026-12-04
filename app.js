@@ -235,7 +235,9 @@ function addToCart(id, ci){
   var c = readCart(), f = null;
   c.forEach(function(i){ if (i.id===id && i.ci===ci) f=i; });
   if (f) f.qty++; else c.push({ id:id, ci:ci, qty:1 });
-  writeCart(c); return true;
+  writeCart(c);
+  track("AddToCart", { content_ids: [cid(p, ci)], content_type: "product", content_name: itemName(p, ci), value: p.price, contents: [{ id: cid(p, ci), quantity: 1, item_price: p.price }] });
+  return true;
 }
 function updateBadge(){
   var b = document.getElementById("badge"); if (!b) return;
@@ -600,11 +602,13 @@ function renderButtons(order){
   window.paypal.Buttons({
     style: { layout: "vertical", color: "white", shape: "rect", label: "paypal" },
     createOrder: function(d, actions){
+      track("InitiateCheckout", { content_ids: order.items.map(function(i){ return cid(product(i.id), i.ci); }), content_type: "product", contents: contentsOf(order.items), num_items: order.items.reduce(function(s,i){ return s+i.qty; }, 0), value: +tot });
       return actions.order.create({ purchase_units: [{ description: "USSESS Eyewear", items: items,
         amount: { currency_code: PAYPAL.currency, value: tot, breakdown: { item_total: { currency_code: PAYPAL.currency, value: sub }, shipping: { currency_code: PAYPAL.currency, value: shp } } } }] });
     },
     onApprove: function(d, actions){
       return actions.order.capture().then(function(det){
+        track("Purchase", { content_ids: order.items.map(function(i){ return cid(product(i.id), i.ci); }), content_type: "product", contents: contentsOf(order.items), num_items: order.items.reduce(function(s,i){ return s+i.qty; }, 0), value: +tot }, det && det.id ? { eventID: "pp_" + det.id } : {});
         writeCart([]);
         document.querySelector(".page").innerHTML = '<h1>'+T("thanks.title")+'</h1><p class="sub">'+T("thanks.sub")+'</p>' +
           '<p>'+T("thanks.code")+': <strong>' + (det && det.id ? det.id : "") + '</strong></p><p><a class="btn" href="index.html">'+T("cart.back")+'</a></p>';
@@ -622,8 +626,50 @@ function copyText(id, btn){
 }
 function sel(id){ var r = document.createRange(); r.selectNodeContents(document.getElementById(id)); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
 
+/* ---------- META PIXEL (solo con consenso) ----------
+   Pixel "USSESS META" del portafoglio Ussess. Si carica SOLO se il visitatore accetta il banner (GDPR).
+   ID contenuto = id modello + "_" + indice colore (es. "main-oslo_0"): lo stesso usato nel catalogo Meta (catalog.csv). */
+var META = { pixelId: "469748202730008" };
+var CKEY = "ussess_consent_v1";
+function consent(){ try { return localStorage.getItem(CKEY); } catch(e){ return null; } }
+function setConsent(v){ try { localStorage.setItem(CKEY, v); } catch(e){} }
+var pixelOn = false;
+function loadPixel(){
+  if (pixelOn || !META.pixelId || location.protocol === "file:") return;
+  pixelOn = true;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', META.pixelId);
+  fbq('track', 'PageView');
+  pendingEv.splice(0).forEach(function(a){ fbq('track', a[0], a[1], a[2]); });
+}
+var pendingEv = [];
+// track: invia l'evento se c'è il consenso; se il pixel non è ancora caricato lo mette in coda
+function track(name, params, opts){
+  if (consent() !== "yes") return;
+  params = params || {}; params.currency = "EUR";
+  if (!pixelOn) { pendingEv.push([name, params, opts || {}]); loadPixel(); return; }
+  fbq('track', name, params, opts || {});
+}
+function cid(p, ci){ return p.id + "_" + ci; }
+function contentsOf(items){ return items.map(function(i){ var p = product(i.id); return { id: cid(p, i.ci), quantity: i.qty, item_price: p.price }; }); }
+function cookieBanner(){
+  if (!META.pixelId || consent() || document.getElementById("ck")) return;
+  var d = document.createElement("div"); d.id = "ck"; d.className = "ck"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Cookie");
+  d.innerHTML = '<p>' + T("ck.text") + ' <a href="policy.html#cookie">' + T("ck.more") + '</a></p>' +
+    '<div class="ck-b"><button type="button" class="ck-no">' + T("ck.no") + '</button><button type="button" class="ck-yes">' + T("ck.yes") + '</button></div>';
+  document.body.appendChild(d);
+  d.querySelector(".ck-yes").onclick = function(){ setConsent("yes"); d.remove(); loadPixel(); };
+  d.querySelector(".ck-no").onclick = function(){ setConsent("no"); d.remove(); };
+}
+// riapre il banner (link "gestisci i cookie" nella policy); se il pixel era attivo, ricarica la pagina per spegnerlo
+function cookiePrefs(){ var was = consent(); try { localStorage.removeItem(CKEY); } catch(e){}
+  if (was === "yes" && pixelOn) { setConsent("no"); location.reload(); return; } cookieBanner(); }
+function pixelStart(){ if (consent() === "yes") loadPixel(); else cookieBanner(); }
+
 document.addEventListener("DOMContentLoaded", function(){
-  updateBadge(); logo3d(); ticker(); renderCatalog(); renderFits(); heroVideo(); renderCart(); cartClicks(); analytics();
+  updateBadge(); logo3d(); ticker(); renderCatalog(); renderFits(); heroVideo(); renderCart(); cartClicks(); analytics(); pixelStart();
   var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
 });
 
@@ -769,6 +815,7 @@ function renderProduct(){
   if (!p) { root.innerHTML = '<p class="pd-miss">' + T("pd.missing") + ' <a href="index.html#shop">Shop</a></p>'; return; }
   var ci = Math.min(Math.max(+q.get("c") || 0, 0), p.colors.length - 1);
   document.title = p.name + " · USSESS";
+  track("ViewContent", { content_ids: [cid(p, ci)], content_type: "product", content_name: itemName(p, ci), value: p.price });
   var seen = [];
   Object.keys(TAGS).forEach(function(k){ TAGS[k].forEach(function(t){ if (t.id === p.id && seen.indexOf(k) < 0) seen.push(k); }); });
   function draw(){
