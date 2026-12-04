@@ -647,8 +647,10 @@ function loadPixel(){
 var pendingEv = [];
 // track: invia l'evento se c'è il consenso; se il pixel non è ancora caricato lo mette in coda
 function track(name, params, opts){
-  if (consent() !== "yes") return;
+  var c = consent(); if (c === "no") return;
   params = params || {}; params.currency = "EUR";
+  // scelta non ancora fatta: l'evento resta in attesa e parte solo se il visitatore accetta
+  if (c !== "yes") { pendingEv.push([name, params, opts || {}]); return; }
   if (!pixelOn) { pendingEv.push([name, params, opts || {}]); loadPixel(); return; }
   fbq('track', name, params, opts || {});
 }
@@ -661,7 +663,7 @@ function cookieBanner(){
     '<div class="ck-b"><button type="button" class="ck-yes">' + T("ck.yes") + '</button><button type="button" class="ck-no">' + T("ck.no") + '</button></div>';
   document.body.appendChild(d);
   d.querySelector(".ck-yes").onclick = function(){ setConsent("yes"); d.remove(); loadPixel(); };
-  d.querySelector(".ck-no").onclick = function(){ setConsent("no"); d.remove(); };
+  d.querySelector(".ck-no").onclick = function(){ setConsent("no"); pendingEv.length = 0; d.remove(); };
 }
 // riapre il banner (link "gestisci i cookie" nella policy); se il pixel era attivo, ricarica la pagina per spegnerlo
 function cookiePrefs(){ var was = consent(); try { localStorage.removeItem(CKEY); } catch(e){}
