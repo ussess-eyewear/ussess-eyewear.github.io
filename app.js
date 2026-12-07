@@ -193,8 +193,13 @@ var FITS = [
   { img: "c/fit/fit-07.jpg", id: "", name: "Nose XS" },
   { img: "c/fit/fit-08.jpg", id: "square-rider", name: "Venice Rider" },
   { img: "c/fit/fit-09.jpg", id: "", name: "Over Ale" },
-  { img: "c/fit/fit-10.jpg", id: "square-rider", name: "Venice Rider" }
+  { img: "c/fit/fit-10.jpg", id: "square-rider", name: "Venice Rider" },
+  // 7 dic 2026 — nuove foto, in anteprima. full = foto intera verticale (si apre a schermo intero nella scheda prodotto).
+  { img: "c/fit/fit-11.jpg", full: "c/fit/fit-11-full.jpg", id: "", preview: true },   // occhiale marrone: modello da aggiungere al sito
+  { img: "c/fit/fit-12.jpg", full: "c/fit/fit-12-full.jpg", id: "gotham-square", preview: true },
+  { img: "c/fit/fit-13.jpg", full: "c/fit/fit-13-full.jpg", id: "alien-berlin", name: "Alien Berlin White", preview: true }
 ];
+FITS = FITS.filter(function(f){ return PREVIEW || !f.preview; });   // le foto con preview: true si vedono solo con ?preview=1
 FITS.forEach(function(f){ var p = f.id && product(f.id); if (p && !p.fit) p.fit = f.img; });
 // SOSPESI: { id: "berlin-base", name: "Berlin Base", price: 19.90, was: 24.90, colors: [{ c: null, img: "p/berlin-base.jpg", stock: 1 }] }  (tolto il 27/11/2026)
 // SOSPESI: { id: "bones", name: "Bones", price: null, colors: [{ c: null, img: "p/bones.jpg", stock: 0 }] }
@@ -751,8 +756,9 @@ function tagFigures(root){
 /* ---------- PAGINA PRODOTTO ---------- */
 /* foto fit di un prodotto: p.fit (stringa o lista) + foto della galleria FITS collegate al modello */
 function fitsOf(p){
-  var out = [].concat(p.fit || []);
-  FITS.forEach(function(f){ if (f.id === p.id && out.indexOf(f.img) < 0) out.push(f.img); });
+  function big(src){ for (var i = 0; i < FITS.length; i++) if (FITS[i].img === src && FITS[i].full) return FITS[i].full; return src; }
+  var out = [].concat(p.fit || []).map(big);
+  FITS.forEach(function(f){ var s = f.full || f.img; if (f.id === p.id && out.indexOf(s) < 0) out.push(s); });
   return out;
 }
 /* anteprima a schermo intero delle foto fit */
