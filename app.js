@@ -197,7 +197,7 @@ var FITS = [
   // 7 dic 2026 — nuove foto, in anteprima. full = foto intera verticale (si apre a schermo intero nella scheda prodotto).
   { img: "c/fit/fit-11.jpg", full: "c/fit/fit-11-full.jpg", id: "", preview: true },   // occhiale marrone: modello da aggiungere al sito
   { img: "c/fit/fit-12.jpg", full: "c/fit/fit-12-full.jpg", id: "gotham-square", preview: true },
-  { img: "c/fit/fit-13.jpg", full: "c/fit/fit-13-full.jpg", id: "alien-berlin", name: "Alien Berlin White", preview: true }
+  { img: "c/fit/fit-13.jpg?v=2", full: "c/fit/fit-13-full.jpg", id: "alien-berlin", name: "Alien Berlin White", preview: true }
 ];
 FITS = FITS.filter(function(f){ return PREVIEW || !f.preview; });   // le foto con preview: true si vedono solo con ?preview=1
 FITS.forEach(function(f){ var p = f.id && product(f.id); if (p && !p.fit) p.fit = f.img; });
