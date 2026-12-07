@@ -195,9 +195,9 @@ var FITS = [
   { img: "c/fit/fit-09.jpg", id: "", name: "Over Ale" },
   { img: "c/fit/fit-10.jpg", id: "square-rider", name: "Venice Rider" },
   // 7 dic 2026 — nuove foto, online. full = foto intera verticale (si apre a schermo intero nella scheda prodotto).
-  { img: "c/fit/fit-11.jpg", full: "c/fit/fit-11-full.jpg", id: "" },   // occhiale marrone: modello da aggiungere al sito
+  { img: "c/fit/fit-11.jpg?v=2", full: "c/fit/fit-11-full.jpg", id: "" },   // occhiale marrone: modello da aggiungere al sito
   { img: "c/fit/fit-12.jpg", full: "c/fit/fit-12-full.jpg", id: "gotham-square" },
-  { img: "c/fit/fit-13.jpg?v=2", full: "c/fit/fit-13-full.jpg", id: "alien-berlin", name: "Alien Berlin White" }
+  { img: "c/fit/fit-13.jpg?v=3", full: "c/fit/fit-13-full.jpg", id: "alien-berlin", name: "Alien Berlin White" }
 ];
 FITS = FITS.filter(function(f){ return PREVIEW || !f.preview; });   // le foto con preview: true si vedono solo con ?preview=1
 FITS.forEach(function(f){ var p = f.id && product(f.id); if (p && !p.fit) p.fit = f.img; });
