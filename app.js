@@ -203,7 +203,15 @@ var FITS = [
   { img: "c/fit/fit-14.jpg", full: "c/fit/fit-14-full.jpg", id: "oslo-runner", name: "Oslo Runner Black" },
   { img: "c/fit/fit-15.jpg", full: "c/fit/fit-15-full.jpg", id: "oslo-runner", name: "Oslo Runner Turquoise" },
   { img: "c/fit/fit-16.jpg", full: "c/fit/fit-16-full.jpg", id: "oslo-runner", name: "Oslo Runner Red" },
-  { img: "c/fit/fit-17.jpg", full: "c/fit/fit-17-full.jpg", id: "oslo-runner", name: "Oslo Runner Black" }
+  { img: "c/fit/fit-17.jpg", full: "c/fit/fit-17-full.jpg", id: "oslo-runner", name: "Oslo Runner Black" },
+  // 9 dic 2026 — foto fit riconosciute. Con preview: true quelle dei modelli ancora in anteprima.
+  { img: "c/fit/fit-19.jpg", full: "c/fit/fit-19-full.jpg", id: "tron" },
+  { img: "c/fit/fit-20.jpg", full: "c/fit/fit-20-full.jpg", id: "berlin-mask", name: "Berlin Mask Black" },
+  { img: "c/fit/fit-23.jpg", full: "c/fit/fit-23-full.jpg", id: "wien", name: "Wien Grey / Clear" },
+  { img: "c/fit/fit-18.jpg", full: "c/fit/fit-18-full.jpg", id: "oslo-leonore", name: "Oslo Leonore Brown", preview: true },
+  { img: "c/fit/fit-21.jpg", full: "c/fit/fit-21-full.jpg", id: "virginia-square", name: "Virginia Square Silver", preview: true },
+  { img: "c/fit/fit-22.jpg", full: "c/fit/fit-22-full.jpg", id: "virginia-square", name: "Virginia Square Silver", preview: true },
+  { img: "c/fit/fit-24.jpg", full: "c/fit/fit-24-full.jpg", id: "goth-berlin", name: "Goth Berlin Black", preview: true }
 ];
 FITS = FITS.filter(function(f){ return PREVIEW || !f.preview; });   // le foto con preview: true si vedono solo con ?preview=1
 FITS.forEach(function(f){ var p = f.id && product(f.id); if (p && !p.fit) p.fit = f.img; });
