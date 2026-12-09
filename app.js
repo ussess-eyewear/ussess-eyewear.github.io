@@ -211,7 +211,8 @@ var FITS = [
   { img: "c/fit/fit-23.jpg", full: "c/fit/fit-23-full.jpg", id: "wien", name: "Wien Grey / Clear" },
   { img: "c/fit/fit-25.jpg", full: "c/fit/fit-25-full.jpg", id: "venice-x", name: "Venice X Black / Yellow" },
   { img: "c/fit/fit-26.jpg", full: "c/fit/fit-26-full.jpg", id: "venice-x", name: "Venice X Black / Brown" },
-  { img: "c/fit/fit-27.jpg", full: "c/fit/fit-27-full.jpg", id: "nose-26" },
+  // fit-27: il ragazzo indossa gli XXL (non ancora sul sito): solo anteprima; quando gli XXL vanno online, mettere id del modello e togliere preview.
+  { img: "c/fit/fit-27.jpg", full: "c/fit/fit-27-full.jpg", name: "XXL", preview: true },
   { img: "c/fit/fit-28.jpg", full: "c/fit/fit-28-full.jpg", id: "nose-26" },
   { img: "c/fit/fit-29.jpg", full: "c/fit/fit-29-full.jpg", id: "nose-26" },
   { img: "c/fit/fit-18.jpg", full: "c/fit/fit-18-full.jpg", id: "oslo-leonore", name: "Oslo Leonore Brown", preview: true },
