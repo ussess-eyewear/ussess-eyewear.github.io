@@ -201,6 +201,7 @@ var FITS = [
   { img: "c/fit/fit-13.jpg?v=3", full: "c/fit/fit-13-full.jpg", id: "alien-berlin", name: "Alien Berlin White" },
   // 9 dic 2026 — campagna Oslo Runner (Alaia, Nina, Alberto), in anteprima.
   { img: "c/fit/fit-14.jpg", full: "c/fit/fit-14-full.jpg", id: "oslo-runner", name: "Oslo Runner Black", preview: true },
+  { img: "c/fit/fit-15.jpg", full: "c/fit/fit-15-full.jpg", id: "oslo-runner", name: "Oslo Runner Turquoise", preview: true },
   { img: "c/fit/fit-16.jpg", full: "c/fit/fit-16-full.jpg", id: "oslo-runner", name: "Oslo Runner Red", preview: true },
   { img: "c/fit/fit-17.jpg", full: "c/fit/fit-17-full.jpg", id: "oslo-runner", name: "Oslo Runner Black", preview: true }
 ];
