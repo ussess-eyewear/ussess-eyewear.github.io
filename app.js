@@ -10,6 +10,37 @@ var PAYPAL = { clientId: "BAAiBf5ThQSY0YJyS9Ze5pBfLH4M0Hcji7vmgEZtK2K6RVQ5OZHQsB
 // Quando un pezzo viene venduto: abbassa lo stock di quella colorazione (0 = esaurito).
 // gallery = più foto della stessa colorazione, a scorrimento (facoltativa). fit = foto indossata (facoltativa). Per sospendere un modello spostalo tra i SOSPESI.
 var PRODUCTS = [
+  // REGOLA: i tre Tokyo (Tokyo 26, Tokyo, Tokyo X) restano SEMPRE i primi 3 del catalogo; seconda fila: Jewi Square, Square Milan, Oslo Runner; i modelli nuovi vanno dopo.
+  { id: "tokyo-26", name: "Tokyo 26", price: 29.90, colors: [
+      { c: "Black / Smoke", img: "p/tokyo-26-black.jpg", gallery: ["p/tokyo-26-black.jpg", "p/tokyo-26-black-45.jpg"], stock: 0, sw: ["#1c1d1f", "#3a3a3a"] },
+      { c: "Brown / Brown", img: "p/tokyo-26-brown.jpg", gallery: ["p/tokyo-26-brown.jpg", "p/tokyo-26-brown-45.jpg"], stock: 1, sw: ["#8a6a55", "#b07a3a"] },
+      { c: "White / Blue Mirror", img: "p/tokyo-26-white.jpg", gallery: ["p/tokyo-26-white.jpg", "p/tokyo-26-white-45.jpg"], stock: 2, sw: ["#f2f2f2", "#2a7fd6"] },
+      { c: "Black / Gold Mirror", img: "p/tokyo-26-gold.jpg", gallery: ["p/tokyo-26-gold.jpg", "p/tokyo-26-gold-45.jpg"], stock: 1, sw: ["#1c1d1f", "#f0c020"] },
+      { c: "Black / Yellow", img: "p/tokyo-26-yellow.jpg", gallery: ["p/tokyo-26-yellow.jpg", "p/tokyo-26-yellow-45.jpg"], stock: 0, sw: ["#1c1d1f", "#f2d020"] } ] },
+  { id: "tokyo", name: "Tokyo", price: 69.90, colors: [
+      { c: "Dark Grey / Red Mirror", img: "p/tokyo-volt-darkred.jpg", gallery: ["p/tokyo-volt-darkred.jpg", "p/tokyo-volt-darkred-45.jpg"], stock: 2, sw: ["#5d5f63", "#f0503a"] },
+      { c: "Black / Smoke", img: "p/tokyo-volt-black.jpg", gallery: ["p/tokyo-volt-black.jpg", "p/tokyo-volt-black-45.jpg"], stock: 2, sw: ["#3c3d40", "#2e2f31"] },
+      { c: "Dark Grey / Chrome Mirror", img: "p/tokyo-volt-chrome.jpg", gallery: ["p/tokyo-volt-chrome.jpg", "p/tokyo-volt-chrome-45.jpg"], stock: 4, sw: ["#5d5f63", "#d6dade"] },
+      { c: "Light Grey / Smoke", img: "p/tokyo-volt-silver.jpg", gallery: ["p/tokyo-volt-silver.jpg", "p/tokyo-volt-silver-45.jpg"], stock: 3, sw: ["#c9c6bd", "#2e2f31"] },
+      { c: "Light Grey / Red Mirror", img: "p/tokyo-volt-silverred.jpg", gallery: ["p/tokyo-volt-silverred.jpg", "p/tokyo-volt-silverred-45.jpg"], stock: 3, sw: ["#c9c6bd", "#f0503a"] } ] },
+  { id: "tokyo-x", name: "Tokyo X", price: 39.90, colors: [
+      { c: "Silver / Ice Blue Mirror", img: "p/tokyo-x-blue.jpg", gallery: ["p/tokyo-x-blue.jpg", "p/tokyo-x-blue-45.jpg"], stock: 1, sw: ["#b9b6ae", "#5cc8f0"] },
+      { c: "Gunmetal / Orange Mirror", img: "p/tokyo-x-orange.jpg", gallery: ["p/tokyo-x-orange.jpg", "p/tokyo-x-orange-45.jpg"], stock: 2, sw: ["#5d5f63", "#f0541e"] },
+      { c: "Black / Smoke", img: "p/tokyo-x-black.jpg", gallery: ["p/tokyo-x-black.jpg", "p/tokyo-x-black-45.jpg"], stock: 0, sw: ["#121212", "#3a3a3a"] },
+      { c: "Silver / Pink Mirror", img: "p/tokyo-x-pink.jpg", gallery: ["p/tokyo-x-pink.jpg", "p/tokyo-x-pink-45.jpg"], stock: 0, sw: ["#b9b6ae", "#f08ad6"] } ] },
+  { id: "jewi-square",    name: "Jewi Square",    price: 33.90, colors: [
+      { c: "Black",             img: "p/jewi-square-black.jpg", gallery: ["p/jewi-square-black.jpg", "p/jewi-square-black-45.jpg", "p/jewi-square-black-back.jpg"],    stock: 1, sw: ["#121212", "#3a3a3a"] },
+      { c: "Tortoise",          img: "p/jewi-square-tortoise.jpg", stock: 0, sw: ["#5a2a12", "#8a5a2b"] },
+      { c: "Transparent Blue",  img: "p/jewi-square-blue.jpg", gallery: ["p/jewi-square-blue.jpg", "p/jewi-square-blue-45.jpg", "p/jewi-square-blue-back.jpg"],     stock: 1, sw: ["#7fa8d6", "#3d4540"] },
+      { c: "Transparent Pink",  img: "p/jewi-square-pink.jpg", gallery: ["p/jewi-square-pink.jpg", "p/jewi-square-pink-45.jpg"],     stock: 1, sw: ["#f2b8c6", "#f3a3b8"] } ] },
+  { id: "square-milan",   name: "Square Milan",   price: 33.90, colors: [
+      { c: "Black",    img: "p/square-milan-black.jpg?v=2", gallery: ["p/square-milan-black.jpg?v=2", "p/square-milan-black-45.jpg"],    stock: 1, sw: ["#111111", "#3a3a3a"] },
+      { c: "Brown",    img: "p/square-milan-brown.jpg?v=2", gallery: ["p/square-milan-brown.jpg?v=2", "p/square-milan-brown-45.jpg?v=2"],    stock: 0, sw: ["#8e3a18", "#3a3a3a"] } ] },
+  { id: "oslo-runner", name: "Oslo Runner", price: 33.90, colors: [
+      { c: "Black / Smoke", img: "p/oslo-runner-black.jpg", gallery: ["p/oslo-runner-black.jpg", "p/oslo-runner-black-45.jpg"], stock: 7, sw: ["#141414", "#3a3a3a"] },
+      { c: "Turquoise / Blue Mirror", img: "p/oslo-runner-blue.jpg", gallery: ["p/oslo-runner-blue.jpg", "p/oslo-runner-blue-45.jpg"], stock: 2, sw: ["#1fa6b0", "#8fd3ef"] },
+      { c: "Red / Rainbow Mirror", img: "p/oslo-runner-red.jpg", gallery: ["p/oslo-runner-red.jpg", "p/oslo-runner-red-45.jpg"], stock: 2, sw: ["#c8161c", "#e0508a"] },
+      { c: "Silver / Pink", img: "p/oslo-runner-silver.jpg", gallery: ["p/oslo-runner-silver.jpg", "p/oslo-runner-silver-45.jpg"], stock: 1, sw: ["#e6e6e3", "#f2c4cc"] } ] },
   { id: "main-oslo", name: "Main Oslo", price: 32.90, preview: true, colors: [
       { c: "Black / Smoke", img: "p/main-oslo-black.jpg", gallery: ["p/main-oslo-black.jpg", "p/main-oslo-black-45.jpg"], stock: 1, sw: ["#141414", "#3a3a3a"] },
       { c: "Brown", img: "p/main-oslo-brown.jpg", gallery: ["p/main-oslo-brown.jpg", "p/main-oslo-brown-45.jpg"], stock: 1, sw: ["#8a6040", "#7a4a24"] },
@@ -30,23 +61,6 @@ var PRODUCTS = [
       { c: "Black / Silver Mirror", img: "p/gotham-square-blackmirror-45.jpg", stock: 1, sw: ["#141414", "#c9ccd0"] },
       { c: "Silver / Silver Mirror", img: "p/gotham-square-silvermirror-45.jpg", stock: 3, sw: ["#d9dadc", "#c9ccd0"] },
       { c: "Silver / Smoke", img: "p/gotham-square-silverblack-45.jpg", stock: 2, sw: ["#d9dadc", "#3a3a3a"] } ] },
-  { id: "oslo-runner", name: "Oslo Runner", price: 33.90, colors: [
-      { c: "Black / Smoke", img: "p/oslo-runner-black.jpg", gallery: ["p/oslo-runner-black.jpg", "p/oslo-runner-black-45.jpg"], stock: 7, sw: ["#141414", "#3a3a3a"] },
-      { c: "Turquoise / Blue Mirror", img: "p/oslo-runner-blue.jpg", gallery: ["p/oslo-runner-blue.jpg", "p/oslo-runner-blue-45.jpg"], stock: 2, sw: ["#1fa6b0", "#8fd3ef"] },
-      { c: "Red / Rainbow Mirror", img: "p/oslo-runner-red.jpg", gallery: ["p/oslo-runner-red.jpg", "p/oslo-runner-red-45.jpg"], stock: 2, sw: ["#c8161c", "#e0508a"] },
-      { c: "Silver / Pink", img: "p/oslo-runner-silver.jpg", gallery: ["p/oslo-runner-silver.jpg", "p/oslo-runner-silver-45.jpg"], stock: 1, sw: ["#e6e6e3", "#f2c4cc"] } ] },
-  { id: "tokyo-26", name: "Tokyo 26", price: 29.90, colors: [
-      { c: "Black / Smoke", img: "p/tokyo-26-black.jpg", gallery: ["p/tokyo-26-black.jpg", "p/tokyo-26-black-45.jpg"], stock: 0, sw: ["#1c1d1f", "#3a3a3a"] },
-      { c: "Brown / Brown", img: "p/tokyo-26-brown.jpg", gallery: ["p/tokyo-26-brown.jpg", "p/tokyo-26-brown-45.jpg"], stock: 1, sw: ["#8a6a55", "#b07a3a"] },
-      { c: "White / Blue Mirror", img: "p/tokyo-26-white.jpg", gallery: ["p/tokyo-26-white.jpg", "p/tokyo-26-white-45.jpg"], stock: 2, sw: ["#f2f2f2", "#2a7fd6"] },
-      { c: "Black / Gold Mirror", img: "p/tokyo-26-gold.jpg", gallery: ["p/tokyo-26-gold.jpg", "p/tokyo-26-gold-45.jpg"], stock: 1, sw: ["#1c1d1f", "#f0c020"] },
-      { c: "Black / Yellow", img: "p/tokyo-26-yellow.jpg", gallery: ["p/tokyo-26-yellow.jpg", "p/tokyo-26-yellow-45.jpg"], stock: 0, sw: ["#1c1d1f", "#f2d020"] } ] },
-  { id: "tokyo", name: "Tokyo", price: 69.90, colors: [
-      { c: "Dark Grey / Red Mirror", img: "p/tokyo-volt-darkred.jpg", gallery: ["p/tokyo-volt-darkred.jpg", "p/tokyo-volt-darkred-45.jpg"], stock: 2, sw: ["#5d5f63", "#f0503a"] },
-      { c: "Black / Smoke", img: "p/tokyo-volt-black.jpg", gallery: ["p/tokyo-volt-black.jpg", "p/tokyo-volt-black-45.jpg"], stock: 2, sw: ["#3c3d40", "#2e2f31"] },
-      { c: "Dark Grey / Chrome Mirror", img: "p/tokyo-volt-chrome.jpg", gallery: ["p/tokyo-volt-chrome.jpg", "p/tokyo-volt-chrome-45.jpg"], stock: 4, sw: ["#5d5f63", "#d6dade"] },
-      { c: "Light Grey / Smoke", img: "p/tokyo-volt-silver.jpg", gallery: ["p/tokyo-volt-silver.jpg", "p/tokyo-volt-silver-45.jpg"], stock: 3, sw: ["#c9c6bd", "#2e2f31"] },
-      { c: "Light Grey / Red Mirror", img: "p/tokyo-volt-silverred.jpg", gallery: ["p/tokyo-volt-silverred.jpg", "p/tokyo-volt-silverred-45.jpg"], stock: 3, sw: ["#c9c6bd", "#f0503a"] } ] },
   { id: "tron-26", name: "Tron 26", price: 33.90, preview: true, colors: [
       { c: "Black / Smoke", img: "p/tron-26-black.jpg", gallery: ["p/tron-26-black.jpg", "p/tron-26-black-45.jpg"], stock: 2, sw: ["#121212", "#3a3a3a"] },
       { c: "Brown / Smoke", img: "p/tron-26-brown.jpg", gallery: ["p/tron-26-brown.jpg", "p/tron-26-brown-45.jpg"], stock: 2, sw: ["#4a3226", "#3a3a3a"] },
@@ -57,11 +71,6 @@ var PRODUCTS = [
       { c: "Silver / Silver Mirror", img: "p/goth-berlin-silver.jpg", gallery: ["p/goth-berlin-silver.jpg", "p/goth-berlin-silver-45.jpg"], stock: 2, sw: ["#c9cbce", "#a9adb1"] },
       { c: "Orange / Gold Mirror", img: "p/goth-berlin-orange.jpg", gallery: ["p/goth-berlin-orange.jpg", "p/goth-berlin-orange-45.jpg"], stock: 2, sw: ["#e0601e", "#d6c21e"] },
       { c: "Red / Smoke", img: "p/goth-berlin-red.jpg", gallery: ["p/goth-berlin-red.jpg", "p/goth-berlin-red-45.jpg"], stock: 1, sw: ["#b3121c", "#3a3a3a"] } ] },
-  { id: "tokyo-x", name: "Tokyo X", price: 39.90, colors: [
-      { c: "Silver / Ice Blue Mirror", img: "p/tokyo-x-blue.jpg", gallery: ["p/tokyo-x-blue.jpg", "p/tokyo-x-blue-45.jpg"], stock: 1, sw: ["#b9b6ae", "#5cc8f0"] },
-      { c: "Gunmetal / Orange Mirror", img: "p/tokyo-x-orange.jpg", gallery: ["p/tokyo-x-orange.jpg", "p/tokyo-x-orange-45.jpg"], stock: 2, sw: ["#5d5f63", "#f0541e"] },
-      { c: "Black / Smoke", img: "p/tokyo-x-black.jpg", gallery: ["p/tokyo-x-black.jpg", "p/tokyo-x-black-45.jpg"], stock: 0, sw: ["#121212", "#3a3a3a"] },
-      { c: "Silver / Pink Mirror", img: "p/tokyo-x-pink.jpg", gallery: ["p/tokyo-x-pink.jpg", "p/tokyo-x-pink-45.jpg"], stock: 0, sw: ["#b9b6ae", "#f08ad6"] } ] },
   { id: "nose-26", name: "Nose 26", price: 33.90, colors: [
       { c: "Black / Smoke", img: "p/nose-26-black.jpg", gallery: ["p/nose-26-black.jpg", "p/nose-26-black-45.jpg"], stock: 1, sw: ["#141414", "#4a4f56"] },
       { c: "Brown", img: "p/nose-26-brown.jpg", gallery: ["p/nose-26-brown.jpg", "p/nose-26-brown-45.jpg"], stock: 2, sw: ["#6b3f1f", "#8a5a2b"] } ] },
@@ -95,14 +104,6 @@ var PRODUCTS = [
       { c: "Black",  img: "p/berlin-mask-black.jpg",  stock: 1, sw: ["#141414", "#2b2b2b"] },
       { c: "Silver", img: "p/berlin-mask-silver.jpg", gallery: ["p/berlin-mask-silver.jpg", "p/berlin-mask-silver-45.jpg"], stock: 1, sw: ["#d8dadc", "#a9adb1"] },
       { c: "Brown",  img: "p/berlin-mask-brown.jpg", gallery: ["p/berlin-mask-brown.jpg", "p/berlin-mask-brown-45.jpg"],  stock: 0, sw: ["#7a4a24", "#8a5a2b"] } ] },
-  { id: "square-milan",   name: "Square Milan",   price: 33.90, colors: [
-      { c: "Black",    img: "p/square-milan-black.jpg?v=2", gallery: ["p/square-milan-black.jpg?v=2", "p/square-milan-black-45.jpg"],    stock: 1, sw: ["#111111", "#3a3a3a"] },
-      { c: "Brown",    img: "p/square-milan-brown.jpg?v=2", gallery: ["p/square-milan-brown.jpg?v=2", "p/square-milan-brown-45.jpg?v=2"],    stock: 0, sw: ["#8e3a18", "#3a3a3a"] } ] },
-  { id: "jewi-square",    name: "Jewi Square",    price: 33.90, colors: [
-      { c: "Black",             img: "p/jewi-square-black.jpg", gallery: ["p/jewi-square-black.jpg", "p/jewi-square-black-45.jpg", "p/jewi-square-black-back.jpg"],    stock: 1, sw: ["#121212", "#3a3a3a"] },
-      { c: "Tortoise",          img: "p/jewi-square-tortoise.jpg", stock: 0, sw: ["#5a2a12", "#8a5a2b"] },
-      { c: "Transparent Blue",  img: "p/jewi-square-blue.jpg", gallery: ["p/jewi-square-blue.jpg", "p/jewi-square-blue-45.jpg", "p/jewi-square-blue-back.jpg"],     stock: 1, sw: ["#7fa8d6", "#3d4540"] },
-      { c: "Transparent Pink",  img: "p/jewi-square-pink.jpg", gallery: ["p/jewi-square-pink.jpg", "p/jewi-square-pink-45.jpg"],     stock: 1, sw: ["#f2b8c6", "#f3a3b8"] } ] },
   { id: "zurich",         name: "Zurich",         price: 29.90, colors: [
       { c: "Black",             img: "p/zurich-black.jpg",        gallery: ["p/zurich-black.jpg", "p/zurich-black-45.jpg?v=2", "p/zurich-black-back.jpg?v=2"], stock: 1, sw: ["#141414", "#3a3a3a"] },
       { c: "Black / Clear",     img: "p/zurich-black-clear.jpg",  gallery: ["p/zurich-black-clear.jpg", "p/zurich-black-clear-45.jpg"], stock: 1, sw: ["#141414", "#e6e0d6"] },
