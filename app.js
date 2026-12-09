@@ -31,8 +31,10 @@ var PRODUCTS = [
       { c: "Silver / Silver Mirror", img: "p/gotham-square-silvermirror-45.jpg", stock: 3, sw: ["#d9dadc", "#c9ccd0"] },
       { c: "Silver / Smoke", img: "p/gotham-square-silverblack-45.jpg", stock: 2, sw: ["#d9dadc", "#3a3a3a"] } ] },
   { id: "oslo-runner", name: "Oslo Runner", price: 33.90, preview: true, colors: [
-      { c: "Red / Rainbow Mirror", img: "p/oslo-runner-red-45.jpg", stock: 2, sw: ["#c8161c", "#e0508a"] },
-      { c: "Silver / Pink", img: "p/oslo-runner-silver-45.jpg", stock: 1, sw: ["#e6e6e3", "#f2c4cc"] } ] },
+      { c: "Black / Smoke", img: "p/oslo-runner-black.jpg", gallery: ["p/oslo-runner-black.jpg", "p/oslo-runner-black-45.jpg"], stock: 7, sw: ["#141414", "#3a3a3a"] },
+      { c: "Turquoise / Blue Mirror", img: "p/oslo-runner-blue.jpg", gallery: ["p/oslo-runner-blue.jpg", "p/oslo-runner-blue-45.jpg"], stock: 2, sw: ["#1fa6b0", "#8fd3ef"] },
+      { c: "Red / Rainbow Mirror", img: "p/oslo-runner-red.jpg", gallery: ["p/oslo-runner-red.jpg", "p/oslo-runner-red-45.jpg"], stock: 2, sw: ["#c8161c", "#e0508a"] },
+      { c: "Silver / Pink", img: "p/oslo-runner-silver.jpg", gallery: ["p/oslo-runner-silver.jpg", "p/oslo-runner-silver-45.jpg"], stock: 1, sw: ["#e6e6e3", "#f2c4cc"] } ] },
   { id: "tokyo-26", name: "Tokyo 26", price: 29.90, colors: [
       { c: "Black / Smoke", img: "p/tokyo-26-black.jpg", gallery: ["p/tokyo-26-black.jpg", "p/tokyo-26-black-45.jpg"], stock: 0, sw: ["#1c1d1f", "#3a3a3a"] },
       { c: "Brown / Brown", img: "p/tokyo-26-brown.jpg", gallery: ["p/tokyo-26-brown.jpg", "p/tokyo-26-brown-45.jpg"], stock: 1, sw: ["#8a6a55", "#b07a3a"] },
