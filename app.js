@@ -30,7 +30,7 @@ var PRODUCTS = [
       { c: "Black / Silver Mirror", img: "p/gotham-square-blackmirror-45.jpg", stock: 1, sw: ["#141414", "#c9ccd0"] },
       { c: "Silver / Silver Mirror", img: "p/gotham-square-silvermirror-45.jpg", stock: 3, sw: ["#d9dadc", "#c9ccd0"] },
       { c: "Silver / Smoke", img: "p/gotham-square-silverblack-45.jpg", stock: 2, sw: ["#d9dadc", "#3a3a3a"] } ] },
-  { id: "oslo-runner", name: "Oslo Runner", price: 33.90, preview: true, colors: [
+  { id: "oslo-runner", name: "Oslo Runner", price: 33.90, colors: [
       { c: "Black / Smoke", img: "p/oslo-runner-black.jpg", gallery: ["p/oslo-runner-black.jpg", "p/oslo-runner-black-45.jpg"], stock: 7, sw: ["#141414", "#3a3a3a"] },
       { c: "Turquoise / Blue Mirror", img: "p/oslo-runner-blue.jpg", gallery: ["p/oslo-runner-blue.jpg", "p/oslo-runner-blue-45.jpg"], stock: 2, sw: ["#1fa6b0", "#8fd3ef"] },
       { c: "Red / Rainbow Mirror", img: "p/oslo-runner-red.jpg", gallery: ["p/oslo-runner-red.jpg", "p/oslo-runner-red-45.jpg"], stock: 2, sw: ["#c8161c", "#e0508a"] },
@@ -199,11 +199,11 @@ var FITS = [
   // 7 dic 2026 — nuove foto, online. full = foto intera verticale (si apre a schermo intero nella scheda prodotto).
   { img: "c/fit/fit-12.jpg", full: "c/fit/fit-12-full.jpg", id: "gotham-square" },
   { img: "c/fit/fit-13.jpg?v=3", full: "c/fit/fit-13-full.jpg", id: "alien-berlin", name: "Alien Berlin White" },
-  // 9 dic 2026 — campagna Oslo Runner (Alaia, Nina, Alberto), in anteprima.
-  { img: "c/fit/fit-14.jpg", full: "c/fit/fit-14-full.jpg", id: "oslo-runner", name: "Oslo Runner Black", preview: true },
-  { img: "c/fit/fit-15.jpg", full: "c/fit/fit-15-full.jpg", id: "oslo-runner", name: "Oslo Runner Turquoise", preview: true },
-  { img: "c/fit/fit-16.jpg", full: "c/fit/fit-16-full.jpg", id: "oslo-runner", name: "Oslo Runner Red", preview: true },
-  { img: "c/fit/fit-17.jpg", full: "c/fit/fit-17-full.jpg", id: "oslo-runner", name: "Oslo Runner Black", preview: true }
+  // 9 dic 2026 — campagna Oslo Runner (Alaia, Nina, Alberto), online.
+  { img: "c/fit/fit-14.jpg", full: "c/fit/fit-14-full.jpg", id: "oslo-runner", name: "Oslo Runner Black" },
+  { img: "c/fit/fit-15.jpg", full: "c/fit/fit-15-full.jpg", id: "oslo-runner", name: "Oslo Runner Turquoise" },
+  { img: "c/fit/fit-16.jpg", full: "c/fit/fit-16-full.jpg", id: "oslo-runner", name: "Oslo Runner Red" },
+  { img: "c/fit/fit-17.jpg", full: "c/fit/fit-17-full.jpg", id: "oslo-runner", name: "Oslo Runner Black" }
 ];
 FITS = FITS.filter(function(f){ return PREVIEW || !f.preview; });   // le foto con preview: true si vedono solo con ?preview=1
 FITS.forEach(function(f){ var p = f.id && product(f.id); if (p && !p.fit) p.fit = f.img; });
