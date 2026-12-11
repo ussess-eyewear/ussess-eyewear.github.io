@@ -924,3 +924,176 @@ function lookbook(){
 document.addEventListener("DOMContentLoaded", function(){ tagFigures(document); renderProduct(); lookbook();
   if (/[?&]all=1/.test(location.search)) { var mb = document.getElementById("moreBtn"), g = document.getElementById("grid");
     if (mb && g && g.classList.contains("collapsed")) mb.click(); var s = document.getElementById("shop"); if (s) setTimeout(function(){ s.scrollIntoView(); }, 50); } });
+
+/* ---------- RICERCA (lente nell'header, su tutte le pagine) ----------
+   Un cliente trova un occhiale scrivendo il nome, un colore o uno stile (alieno, ciclista, rider, spider, maschera…), in IT/EN/NL/FR,
+   anche con un errore di battitura. I tag NON si vedono sul sito: servono solo alla ricerca.
+   Per un modello nuovo: aggiungi una riga in STAGS con gli stili che gli somigliano (chiavi di STYLE) e, se serve, parole libere. */
+var STYLE = {
+  wrap:     "avvolgente avvolgenti wraparound wrap fascia curvo curvi omhullend enveloppant",
+  sport:    "sport sportivo sportivi sporty running corsa runner trail sportbril",
+  cycling:  "ciclista ciclisti ciclismo bici bicicletta bike biker cycling cycle cyclist mtb fiets fietsen wielrennen velo cyclisme cycliste",
+  rider:    "rider riders moto motociclista motorbike biker racing racer corsa",
+  alien:    "alieno alieni aliena alien aliens extraterrestre ufo space spazio spaziale buitenaards galattico",
+  future:   "futuristico futuristici futuristic futuristisch futuriste cyber cyberpunk techno tech rave matrix robot",
+  y2k:      "y2k 2000 duemila millennium 00s",
+  shield:   "maschera mascherina mask masker masque shield visiera visor monolente monolens scudo",
+  oval:     "ovale ovali oval ovaal slim sottile sottili stretto stretti narrow piccolo small 90s novanta",
+  cateye:   "cat eye cateye gatto felino kattenoog papillon",
+  square:   "quadrato quadrati squadrato rettangolare rettangolari square rectangle rectangular vierkant carre",
+  round:    "tondo tondi rotondo rotondi round rond",
+  metal:    "metallo metallico metallici metal metallic wire filo metaal metal",
+  chunky:   "spesso spessi chunky bold oversize oversized grande grandi xl dik epais",
+  spider:   "spider ragno ragni ragnatela spin araignee",
+  wave:     "onda onde ondulato ondulati wave wavy liquido liquid golf vague",
+  camo:     "mimetico camo camouflage militare army legno wood hout bois",
+  goth:     "goth gotico dark scheletro ossa bones skeleton",
+  balenciaga: "balenciaga", oakley: "oakley", gm: "gentle monster gentlemonster", prada: "prada"
+};
+var STAGS = {
+  "tokyo-26": "wrap sport cycling y2k oval future oakley",
+  "tokyo": "wrap sport cycling rider y2k future metal oakley",
+  "tokyo-x": "wrap sport rider y2k future metal alien oakley",
+  "jewi-square": "chunky square wrap future gm balenciaga",
+  "square-milan": "chunky square wrap sport future balenciaga",
+  "oslo-runner": "wrap sport cycling future y2k balenciaga",
+  "main-oslo": "oval y2k", "oslo-leonore": "oval chunky cateye gm",
+  "gotham-slim": "cateye wrap future", "gotham-square": "wrap sport future chunky y2k balenciaga",
+  "tron-26": "wrap sport future alien y2k balenciaga", "goth-berlin": "wrap sport future chunky goth balenciaga",
+  "nose-26": "shield wrap future alien balenciaga",
+  "racing-foam": "sport cycling rider chunky y2k oakley",
+  "virginia-square": "metal square oval",
+  "round-berlin": "shield wrap future alien oval y2k balenciaga",
+  "oregon-mountains": "sport cycling wrap chunky oakley", "oregon-wood": "sport cycling wrap chunky camo oakley",
+  "milan-xl": "cateye chunky gm", "berlin-mask": "shield chunky future balenciaga",
+  "zurich": "wrap sport chunky future rider", "spidey": "spider wrap sport future alien cycling",
+  "undulance": "wave spider wrap future alien chunky gm balenciaga",
+  "square-miami": "chunky square wrap sport rider", "round-miami": "chunky round wrap sport future",
+  "tokyo-wide": "metal oval wrap y2k future",
+  "brixton-main": "square chunky cateye", "venice-x": "oval cateye y2k",
+  "wien": "metal shield wrap future y2k sport cycling", "virginia-x": "metal cateye oval y2k",
+  "alien-berlin": "alien wrap future sport cycling y2k balenciaga",
+  "bones-2": "shield chunky wrap future alien y2k goth balenciaga",
+  "bruxelles-base": "metal square shield future", "virginia": "metal cateye oval",
+  "square-rider": "rider wrap sport square chunky", "main-milan": "oval wrap y2k chunky",
+  "tron": "metal wrap future alien y2k balenciaga", "disco-cycle": "cycling sport shield wrap oakley",
+  "london-rider": "rider wrap sport chunky future"
+};
+/* parole dei colori (in inglese nel catalogo) → come le scrive un cliente */
+var CSYN = { black:"nero neri zwart noir", smoke:"fume fumo", grey:"grigio grigi grijs gris", gray:"grigio grijs gris", silver:"argento argentato zilver argent",
+  brown:"marrone marroni bruin marron", tortoise:"tartarugato havana", blue:"blu azzurro azzurri celeste blauw bleu", ice:"ghiaccio", green:"verde verdi groen vert",
+  olive:"oliva", petrol:"petrolio", gold:"oro dorato goud or", red:"rosso rossi rood rouge", orange:"arancio arancione oranje", pink:"rosa roze rose",
+  purple:"viola lilla paars violet", white:"bianco bianchi wit blanc", cream:"crema panna beige", sand:"sabbia beige", beige:"beige", yellow:"giallo gialli geel jaune",
+  clear:"trasparente chiaro transparant", transparent:"trasparente transparant", light:"chiaro", mirror:"specchio specchiato specchiati spiegel miroir",
+  rainbow:"arcobaleno iridescente regenboog", gradient:"sfumato sfumate", camo:"mimetico", wood:"legno hout bois", amber:"ambra", lime:"lime",
+  turquoise:"turchese", aquamarine:"acquamarina", caramel:"caramello", maculate:"maculato leopardato animalier", gunmetal:"canna di fucile", bronze:"bronzo", chrome:"cromato" };
+var SSTOP = { occhiali:1, occhiale:1, da:1, di:1, sole:1, con:1, il:1, lo:1, la:1, gli:1, le:1, i:1, e:1, per:1, sunglasses:1, glasses:1, the:1, with:1, and:1,
+  zonnebril:1, zonnebrillen:1, bril:1, lunettes:1, soleil:1, de:1, et:1, lente:1, lenti:1, lens:1, lenses:1, montatura:1, frame:1, modello:1 };
+function sNorm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim(); }
+function sWords(s){ var n = sNorm(s); return n ? n.split(" ") : []; }
+function sLev(a, b){   // distanza di modifica, per perdonare un errore di battitura
+  if (Math.abs(a.length - b.length) > 2) return 9;
+  var p = [], i, j; for (j = 0; j <= b.length; j++) p[j] = j;
+  for (i = 1; i <= a.length; i++){ var q = [i]; for (j = 1; j <= b.length; j++) q[j] = Math.min(p[j]+1, q[j-1]+1, p[j-1]+(a[i-1]===b[j-1]?0:1)); p = q; }
+  return p[b.length];
+}
+function sHit(tok, words){   // 2 = la parola inizia così, 1 = quasi uguale (errore di battitura), 0 = niente
+  var best = 0;
+  for (var i = 0; i < words.length; i++){ var w = words[i];
+    if (w.indexOf(tok) === 0) return 2;
+    if (tok.length >= 4 && w.length >= 4){ var lim = tok.length >= 7 ? 2 : 1;
+      if (sLev(tok, w) <= lim || (w.length > tok.length && sLev(tok, w.slice(0, tok.length)) <= lim - (tok.length < 7 ? 0 : 1))) best = 1; }
+  }
+  return best;
+}
+var SINDEX = null;
+function sIndex(){
+  if (SINDEX) return SINDEX;
+  SINDEX = PRODUCTS.map(function(p){
+    var tags = String(STAGS[p.id] || "").split(" "), tw = [];
+    tags.forEach(function(t){ tw = tw.concat(sWords(STYLE[t] || t)); });
+    var cols = p.colors.map(function(v, k){
+      var cw = sWords(v.c || ""), ex = [];
+      cw.forEach(function(w){ if (CSYN[w]) ex = ex.concat(sWords(CSYN[w])); });
+      var f = famOf(p, v); if (f) ex = ex.concat(sWords(T("c."+f)));
+      return cw.concat(ex);
+    });
+    return { p: p, name: sWords(p.name + " " + p.id), tags: tw, cols: cols };
+  });
+  return SINDEX;
+}
+function sSearch(q){
+  var toks = sWords(q).filter(function(t){ return !SSTOP[t]; });
+  if (!toks.length) return { list: [], loose: false };
+  function run(all){
+    var out = [];
+    sIndex().forEach(function(e){
+      var score = 0, miss = 0, colHits = e.cols.map(function(){ return 0; });
+      toks.forEach(function(t){
+        var n = sHit(t, e.name), g = sHit(t, e.tags), c = 0;
+        e.cols.forEach(function(cw, k){ var h = sHit(t, cw); if (h) { colHits[k] += h; c = Math.max(c, h); } });
+        if (!n && !g && !c) { miss++; return; }
+        score += n * 6 + g * 3 + c * 2;
+      });
+      if (all ? miss : miss === toks.length) return;
+      var nm = sNorm(e.p.name); if (nm.indexOf(sNorm(q)) === 0) score += 20;
+      var ci = -1, best = 0;   // colore da mostrare: quello cercato, meglio se disponibile
+      colHits.forEach(function(h, k){ var v = h * 10 + (e.p.colors[k].stock > 0 ? 1 : 0); if (h && v > best) { best = v; ci = k; } });
+      out.push({ p: e.p, ci: ci, score: score - miss * 5 });
+    });
+    return out.sort(function(a, b){ return b.score - a.score; });
+  }
+  var list = run(true);
+  return list.length ? { list: list, loose: false } : { list: run(false), loose: true };
+}
+function searchUI(){
+  var header = document.querySelector(".site-header"), menu = header && header.querySelector(".ibtn");
+  if (!menu || document.getElementById("sbtn")) return;
+  var left = document.createElement("div"); left.className = "h-left";
+  menu.parentNode.insertBefore(left, menu); left.appendChild(menu);
+  left.insertAdjacentHTML("beforeend", '<button class="ibtn" id="sbtn" type="button" aria-label="'+T("s.open")+'" aria-expanded="false" aria-controls="spanel">' +
+    '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>');
+  var box = document.createElement("div"); box.className = "spanel"; box.id = "spanel"; box.hidden = true;
+  box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", T("s.open"));
+  box.innerHTML = '<div class="s-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>' +
+    '<input id="sq" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="'+T("s.ph")+'" aria-label="'+T("s.open")+'">' +
+    '<button type="button" class="s-x" id="sx" aria-label="'+T("s.close")+'">&times;</button></div>' +
+    '<div class="s-body"><div class="s-sugg" id="ssugg"></div><p class="s-msg" id="smsg" aria-live="polite"></p><div class="s-res" id="sres"></div></div>';
+  document.body.appendChild(box);
+  var btn = document.getElementById("sbtn"), inp = document.getElementById("sq"), res = document.getElementById("sres"),
+      msg = document.getElementById("smsg"), sug = document.getElementById("ssugg");
+  sug.innerHTML = '<span class="flabel">'+T("s.try")+'</span><div class="chips">' + T("s.sugg").split(",").map(function(w){
+    return '<button type="button" class="chip" data-q="'+w.trim()+'">'+w.trim()+'</button>'; }).join("") + '</div>';
+  function open(on){
+    box.hidden = !on; btn.setAttribute("aria-expanded", on ? "true" : "false");
+    document.documentElement.classList.toggle("s-open", on);
+    if (on) { setTimeout(function(){ inp.focus(); }, 30); draw(); } else btn.focus();
+  }
+  function card(r){
+    var p = r.p, ci = r.ci >= 0 ? r.ci : cardColor(p);
+    if (r.ci < 0 && p.colors[ci].stock <= 0) for (var k = 0; k < p.colors.length; k++) if (p.colors[k].stock > 0 && hasFront(p.colors[k])) { ci = k; break; }
+    var v = p.colors[ci], out = v.stock <= 0;
+    return '<a class="s-item'+(out?' out':'')+'" href="'+pdURL(p.id, ci)+'"><span class="s-img"><img src="'+v.img+'" alt="" loading="lazy"></span>' +
+      '<span class="s-txt"><b>'+p.name+'</b>' + (v.c && p.colors.length > 1 ? '<span>'+v.c+'</span>' : '') +
+      '<span class="s-price">'+(out ? T("soldout") : eur(p.price))+'</span></span></a>';
+  }
+  function draw(){
+    var q = inp.value, r = sSearch(q), has = !!sNorm(q);
+    sug.hidden = has;
+    if (!has) { msg.textContent = ""; res.innerHTML = ""; return; }
+    if (!r.list.length) { msg.textContent = T("s.none", { q: q.trim() }); res.innerHTML = ""; sug.hidden = false; return; }
+    msg.textContent = r.loose ? T("s.loose") : T("home.models", { n: r.list.length });
+    res.innerHTML = r.list.map(card).join("");
+  }
+  inp.addEventListener("input", draw);
+  inp.addEventListener("keydown", function(e){ if (e.key === "Enter") { var a = res.querySelector("a"); if (a) location.href = a.href; } });
+  sug.addEventListener("click", function(e){ var c = e.target.closest("[data-q]"); if (!c) return; inp.value = c.getAttribute("data-q"); draw(); inp.focus(); });
+  btn.addEventListener("click", function(){ open(box.hidden); });
+  document.getElementById("sx").addEventListener("click", function(){ open(false); });
+  box.addEventListener("click", function(e){ if (e.target === box) open(false); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !box.hidden) open(false);
+    if (e.key === "/" && box.hidden && !/input|textarea|select/i.test((document.activeElement||{}).tagName||"")) { e.preventDefault(); open(true); }
+  });
+}
+document.addEventListener("DOMContentLoaded", searchUI);
