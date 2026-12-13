@@ -52,8 +52,8 @@ var PRODUCTS = [
       { c: "Black / Orange", img: "p/oslo-leonore-warm.jpg", stock: 2, sw: ["#141414", "#f0a020"] },
       { c: "Brown", img: "p/oslo-leonore-brown.jpg", stock: 2, sw: ["#9a4e22", "#7a4a24"] },
       { c: "Beige / Gradient", img: "p/oslo-leonore-beige.jpg", stock: 1, sw: ["#a8998a", "#8a6a50"] } ] },
-  // 13 dic 2026 — Antwerpen (da Shopify), in anteprima finché Giuseppe non dà l'ok.
-  { id: "antwerpen", name: "Antwerpen", price: 36.90, preview: true, colors: [
+  // 13 dic 2026 — Antwerpen (da Shopify), online.
+  { id: "antwerpen", name: "Antwerpen", price: 36.90, colors: [
       { c: "Black / Brown", img: "p/antwerpen-black.jpg", gallery: ["p/antwerpen-black.jpg", "p/antwerpen-black-45.jpg"], stock: 3, sw: ["#2b2b2d", "#6b4a3a"] },
       { c: "Brown / Brown", img: "p/antwerpen-brown.jpg", gallery: ["p/antwerpen-brown.jpg", "p/antwerpen-brown-45.jpg"], stock: 3, sw: ["#7a3f28", "#c99a7a"] },
       { c: "Caramel / Green", img: "p/antwerpen-caramel.jpg", gallery: ["p/antwerpen-caramel.jpg", "p/antwerpen-caramel-45.jpg"], stock: 3, sw: ["#a8702e", "#4f5f48"] } ] },
