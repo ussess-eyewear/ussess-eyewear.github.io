@@ -230,7 +230,8 @@ var FITS = [
   { img: "c/fit/fit-24.jpg", full: "c/fit/fit-24-full.jpg", id: "goth-berlin", name: "Goth Berlin Black", preview: true },
   // 13 dic 2026 — frame vintage (flash, grana 7%), espansi con Firefly. In anteprima finché non si conferma il modello: poi mettere id/name e togliere preview.
   { img: "c/fit/fit-30.jpg", full: "c/fit/fit-30-full.jpg", id: "nogy-square", name: "Nogy Square" },
-  { img: "c/fit/fit-31.jpg", full: "c/fit/fit-31-full.jpg", id: "undulance", name: "Undulance" }
+  { img: "c/fit/fit-31.jpg", full: "c/fit/fit-31-full.jpg", id: "undulance", name: "Undulance" },
+  { img: "c/fit/fit-32.jpg", full: "c/fit/fit-32-full.jpg", id: "antwerpen", name: "Antwerpen" }
 ];
 FITS = FITS.filter(function(f){ return PREVIEW || !f.preview; });   // le foto con preview: true si vedono solo con ?preview=1
 FITS.forEach(function(f){ var p = f.id && product(f.id); if (p && !p.fit) p.fit = f.img; });
