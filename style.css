@@ -596,3 +596,12 @@ html.s-open, html.s-open body{overflow:hidden;}
 .s-item.out .s-price{color:var(--muted);}
 @media(max-width:719px){.s-res{grid-template-columns:1fr 1fr; gap:10px;} .s-bar input{font-size:19px;}}
 @media (prefers-reduced-motion: reduce){.spanel{animation:none;}}
+
+/* menu Shop a tendina con le categorie */
+.drawer .d-shop{border-bottom:1px solid var(--line);}
+.drawer .d-shop summary{list-style:none; cursor:pointer; font-size:22px; letter-spacing:1px; padding:16px 0; display:flex; justify-content:space-between; align-items:center;}
+.drawer .d-shop summary::-webkit-details-marker{display:none;}
+.drawer .d-shop summary::after{content:""; width:9px; height:9px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg) translateY(-3px); transition:transform .2s;}
+.drawer .d-shop[open] summary::after{transform:rotate(-135deg) translateY(-3px);}
+.drawer .d-shop a{display:block; font-size:16px; padding:10px 0 10px 14px; border-bottom:none; color:var(--muted);}
+.drawer .d-shop a:last-child{padding-bottom:16px;}

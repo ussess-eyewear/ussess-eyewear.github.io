@@ -386,11 +386,11 @@ function renderCatalog(){
 
 /* ---------- FIT: Made for all of USS ---------- */
 function renderFits(){
-  var st = document.getElementById("fitStrip"); if (!st) return;
-  var n = FITS.length, cur = 0, timer = null, visible = false, paused = false;
+  var st = document.getElementById("fitStrip"); if (!st) return; var FL = mixFits(FITS);
+  var n = FL.length, cur = 0, timer = null, visible = false, paused = false;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   st.className = "fit-sel"; st.removeAttribute("tabindex");
-  st.innerHTML = '<div class="fs-stage">' + FITS.map(function(f, i){
+  st.innerHTML = '<div class="fs-stage">' + FL.map(function(f, i){
     var p = f.id ? product(f.id) : null;
     var cap = p ? '<a class="fit-tag" href="product.html?id='+p.id+'"><i></i>'+(f.name || p.name)+'</a>' : (f.name ? '<span class="fit-tag"><i></i>'+f.name+'</span>' : '');
     return '<figure data-i="'+i+'"><img src="'+f.img+'" width="1400" height="1007" loading="'+(i<3||i===n-1?'eager':'lazy')+'" decoding="async" alt="USSESS fit '+(i+1)+(f.name?' — '+f.name:(p?' — '+p.name:''))+'">'+cap+'</figure>';
@@ -425,6 +425,18 @@ function renderFits(){
   var m = document.getElementById("fitsTitle"); if (m) m.setAttribute("data-text", m.textContent);
 }
 
+/* Foto fit mescolate a ogni visita, senza due foto dello stesso modello una accanto all'altra. */
+function mixFits(src){
+  var best = null;
+  for (var t = 0; t < 40; t++) {
+    var a = src.slice();
+    for (var k = a.length - 1; k > 0; k--) { var r = Math.floor(Math.random() * (k + 1)), x = a[k]; a[k] = a[r]; a[r] = x; }
+    var bad = 0; for (k = 0; k < a.length; k++) { var nx = a[(k + 1) % a.length]; if ((a[k].id || a[k].name) === (nx.id || nx.name)) bad++; }
+    if (!best || bad < best.bad) best = { a: a, bad: bad }; if (!bad) break;
+  }
+  return best.a;
+}
+
 /* ---------- FILTRI CATALOGO ---------- */
 // Famiglia colore dei modelli con un solo colore (c: null). Per i modelli con più colori si ricava dal nome del colore.
 var TONE = { "milan-xl": "brown", "alien-berlin": "black", "bones-2": "silver", "bruxelles-base": "black",
@@ -441,8 +453,18 @@ function famOf(p, v){
   return null;
 }
 function bucketOf(x){ return x < 25 ? "p1" : (x <= 30 ? "p2" : "p3"); }
-var FILT = { sort: "", fam: {}, price: {} };
-function nActive(){ return (FILT.sort ? 1 : 0) + Object.keys(FILT.fam).length + Object.keys(FILT.price).length; }
+/* Categorie del menu Shop (una per modello). Modelli non elencati: compaiono solo in "Tutti gli occhiali". */
+var CATS = [["sport","Sport"],["cateye","Cat-eye"],["square","Square"],["oval","Oval"]];
+var CAT = {
+  sport:  ["tokyo-26","tokyo","tokyo-x","oslo-runner","racing-foam","oregon-mountains","oregon-wood","zurich","spidey","wien","alien-berlin",
+           "disco-cycle","london-rider","tron-26","gotham-square","goth-berlin","nose-26","tron","bones-2","berlin-mask","undulance","round-miami"],
+  cateye: ["milan-xl","brixton-main","venice-x","virginia-x","virginia","oslo-leonore","gotham-slim"],
+  square: ["jewi-square","square-milan","nogy-square","square-miami","square-rider","bruxelles-base","virginia-square"],
+  oval:   ["main-oslo","antwerpen","tokyo-wide","main-milan","round-berlin"]
+};
+function catOf(id){ for (var k in CAT) if (CAT[k].indexOf(id) >= 0) return k; return ""; }
+var FILT = { sort: "", fam: {}, price: {}, cat: (function(){ var m = /[?&]cat=([a-z]+)/.exec(location.search); return m && CAT[m[1]] ? m[1] : ""; })() };
+function nActive(){ return (FILT.sort ? 1 : 0) + (FILT.cat ? 1 : 0) + Object.keys(FILT.fam).length + Object.keys(FILT.price).length; }
 function initFilters(grid, more){
   var fbtn = document.getElementById("fbtn"), panel = document.getElementById("fpanel"); if (!fbtn || !panel) return;
   var cards = [].slice.call(grid.querySelectorAll(".card")), wrap = document.querySelector(".more-wrap");
@@ -450,7 +472,10 @@ function initFilters(grid, more){
   PRODUCTS.forEach(function(p){ bks[bucketOf(p.price)] = 1; p.colors.forEach(function(v){ var f = famOf(p, v); if (f) fams[f] = 1; }); });
   function chip(group, val, label, dot){ return '<button type="button" class="chip" data-g="'+group+'" data-v="'+val+'">' +
     (dot ? '<i style="background:'+dot+'"></i>' : '') + label + '</button>'; }
-  var h = '<div class="fgroup"><span class="flabel">'+T("f.sort")+'</span><div class="chips">' +
+  var h = '<div class="fgroup"><span class="flabel">Shop</span><div class="chips">' + chip("cat", "", T("cat.all"));
+  CATS.forEach(function(c){ h += chip("cat", c[0], c[1]); });
+  h += '</div></div>';
+  h += '<div class="fgroup"><span class="flabel">'+T("f.sort")+'</span><div class="chips">' +
     chip("sort", "", T("f.featured")) + chip("sort", "asc", T("f.priceAsc")) + chip("sort", "desc", T("f.priceDesc")) + '</div></div>';
   h += '<div class="fgroup"><span class="flabel">'+T("f.color")+'</span><div class="chips">';
   FAMS.forEach(function(f){ if (fams[f[0]]) h += chip("fam", f[0], T("c."+f[0]), f[1]); });
@@ -465,10 +490,11 @@ function initFilters(grid, more){
   fbtn.addEventListener("click", function(){ open(panel.hidden); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !panel.hidden) open(false); });
   panel.addEventListener("click", function(e){
-    if (e.target.closest("#freset")) { FILT = { sort: "", fam: {}, price: {} }; apply(); return; }
+    if (e.target.closest("#freset")) { FILT = { sort: "", fam: {}, price: {}, cat: "" }; apply(); return; }
     var c = e.target.closest(".chip"); if (!c) return;
     var g = c.getAttribute("data-g"), v = c.getAttribute("data-v");
     if (g === "sort") FILT.sort = v;
+    else if (g === "cat") FILT.cat = v;
     else { if (FILT[g][v]) delete FILT[g][v]; else FILT[g][v] = 1; }
     apply();
   });
@@ -480,8 +506,10 @@ function initFilters(grid, more){
   function apply(){
     panel.querySelectorAll(".chip").forEach(function(c){
       var g = c.getAttribute("data-g"), v = c.getAttribute("data-v");
-      c.classList.toggle("on", g === "sort" ? FILT.sort === v : !!FILT[g][v]);
+      c.classList.toggle("on", g === "sort" || g === "cat" ? FILT[g] === v : !!FILT[g][v]);
     });
+    var h2 = document.querySelector("#shop h2"); if (h2) h2.textContent = FILT.cat ? CATS.filter(function(c){ return c[0] === FILT.cat; })[0][1] : T("home.catalog");
+    try { var u = new URL(location.href); if (FILT.cat) u.searchParams.set("cat", FILT.cat); else u.searchParams.delete("cat"); history.replaceState(null, "", u); } catch (e) {}
     var famOn = Object.keys(FILT.fam).length, priceOn = Object.keys(FILT.price).length, n = nActive();
     var fc = document.getElementById("fcount"); fc.hidden = !n; fc.textContent = n;
     if (!n) {   // nessun filtro: catalogo come all'inizio (3 modelli + "Mostra tutto")
@@ -494,6 +522,7 @@ function initFilters(grid, more){
     }
     var list = cards.filter(function(c){
       var p = product(c.getAttribute("data-id"));
+      if (FILT.cat && catOf(p.id) !== FILT.cat) return false;
       if (priceOn && !FILT.price[bucketOf(p.price)]) return false;
       if (famOn && !p.colors.some(function(v){ return FILT.fam[famOf(p, v)]; })) return false;
       return true;
