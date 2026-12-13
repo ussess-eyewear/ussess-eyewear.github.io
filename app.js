@@ -60,7 +60,7 @@ var PRODUCTS = [
   // 13 dic 2026 — Nogy Square (da Shopify): frontali generati, 3/4 di Shopify.
   { id: "nogy-square", name: "Nogy Square", price: 39.00, colors: [
       { c: "Black / Smoke", img: "p/nogy-square-smoke.jpg?v=2", gallery: ["p/nogy-square-smoke.jpg?v=2", "p/nogy-square-smoke-45.jpg?v=2", "p/nogy-square-smoke-folded.jpg"], stock: 3, sw: ["#141414", "#3a3d40"] },
-      { c: "Black / Brown", img: "p/nogy-square-brown.jpg", gallery: ["p/nogy-square-brown.jpg", "p/nogy-square-brown-45.jpg"], stock: 2, sw: ["#141414", "#8a5a34"] } ] },
+      { c: "Black / Brown", img: "p/nogy-square-brown.jpg", gallery: ["p/nogy-square-brown.jpg", "p/nogy-square-brown-45.jpg?v=2"], stock: 2, sw: ["#141414", "#8a5a34"] } ] },
   { id: "gotham-slim", name: "Gotham Slim", price: 29.90, preview: true, colors: [
       { c: "Black / Smoke", img: "p/gotham-slim-black.jpg", gallery: ["p/gotham-slim-black.jpg", "p/gotham-slim-black-45.jpg"], stock: 1, sw: ["#141414", "#3a3a3a"] },
       { c: "Silver / Silver Mirror", img: "p/gotham-slim-silver.jpg", gallery: ["p/gotham-slim-silver.jpg", "p/gotham-slim-silver-45.jpg"], stock: 2, sw: ["#bdbfc2", "#c9ccd0"] },
