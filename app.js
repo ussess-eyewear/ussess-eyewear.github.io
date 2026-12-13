@@ -52,6 +52,11 @@ var PRODUCTS = [
       { c: "Black / Orange", img: "p/oslo-leonore-warm.jpg", stock: 2, sw: ["#141414", "#f0a020"] },
       { c: "Brown", img: "p/oslo-leonore-brown.jpg", stock: 2, sw: ["#9a4e22", "#7a4a24"] },
       { c: "Beige / Gradient", img: "p/oslo-leonore-beige.jpg", stock: 1, sw: ["#a8998a", "#8a6a50"] } ] },
+  // 13 dic 2026 — Antwerpen (da Shopify), in anteprima finché Giuseppe non dà l'ok.
+  { id: "antwerpen", name: "Antwerpen", price: 36.90, preview: true, colors: [
+      { c: "Black / Brown", img: "p/antwerpen-black.jpg", gallery: ["p/antwerpen-black.jpg", "p/antwerpen-black-45.jpg"], stock: 3, sw: ["#2b2b2d", "#6b4a3a"] },
+      { c: "Brown / Brown", img: "p/antwerpen-brown.jpg", gallery: ["p/antwerpen-brown.jpg", "p/antwerpen-brown-45.jpg"], stock: 3, sw: ["#7a3f28", "#c99a7a"] },
+      { c: "Caramel / Green", img: "p/antwerpen-caramel.jpg", gallery: ["p/antwerpen-caramel.jpg", "p/antwerpen-caramel-45.jpg"], stock: 3, sw: ["#a8702e", "#4f5f48"] } ] },
   { id: "gotham-slim", name: "Gotham Slim", price: 29.90, preview: true, colors: [
       { c: "Black / Smoke", img: "p/gotham-slim-black.jpg", gallery: ["p/gotham-slim-black.jpg", "p/gotham-slim-black-45.jpg"], stock: 1, sw: ["#141414", "#3a3a3a"] },
       { c: "Silver / Silver Mirror", img: "p/gotham-slim-silver.jpg", gallery: ["p/gotham-slim-silver.jpg", "p/gotham-slim-silver-45.jpg"], stock: 2, sw: ["#bdbfc2", "#c9ccd0"] },
@@ -220,8 +225,8 @@ var FITS = [
   { img: "c/fit/fit-22.jpg", full: "c/fit/fit-22-full.jpg", id: "virginia-square", name: "Virginia Square Silver", preview: true },
   { img: "c/fit/fit-24.jpg", full: "c/fit/fit-24-full.jpg", id: "goth-berlin", name: "Goth Berlin Black", preview: true },
   // 13 dic 2026 — frame vintage (flash, grana 7%), espansi con Firefly. In anteprima finché non si conferma il modello: poi mettere id/name e togliere preview.
-  { img: "c/fit/fit-30.jpg", full: "c/fit/fit-30-full.jpg", id: "", name: "Modello da confermare", preview: true },
-  { img: "c/fit/fit-31.jpg", full: "c/fit/fit-31-full.jpg", id: "", name: "Modello da confermare", preview: true }
+  { img: "c/fit/fit-30.jpg", full: "c/fit/fit-30-full.jpg", id: "", name: "Nogy Square", preview: true },
+  { img: "c/fit/fit-31.jpg", full: "c/fit/fit-31-full.jpg", id: "undulance", name: "Undulance", preview: true }
 ];
 FITS = FITS.filter(function(f){ return PREVIEW || !f.preview; });   // le foto con preview: true si vedono solo con ?preview=1
 FITS.forEach(function(f){ var p = f.id && product(f.id); if (p && !p.fit) p.fit = f.img; });
@@ -971,6 +976,7 @@ var STAGS = {
   "milan-xl": "cateye chunky gm", "berlin-mask": "shield chunky future balenciaga",
   "zurich": "wrap sport chunky future rider", "spidey": "spider wrap sport future alien cycling",
   "undulance": "wave spider wrap future alien chunky gm balenciaga",
+  "antwerpen": "oval y2k slim wrap future",
   "square-miami": "chunky square wrap sport rider", "round-miami": "chunky round wrap sport future",
   "tokyo-wide": "metal oval wrap y2k future",
   "brixton-main": "square chunky cateye", "venice-x": "oval cateye y2k",
