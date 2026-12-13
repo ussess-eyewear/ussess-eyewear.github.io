@@ -61,6 +61,18 @@ var PRODUCTS = [
   { id: "nogy-square", name: "Nogy Square", price: 39.00, colors: [
       { c: "Black / Smoke", img: "p/nogy-square-smoke.jpg?v=2", gallery: ["p/nogy-square-smoke.jpg?v=2", "p/nogy-square-smoke-45.jpg?v=2", "p/nogy-square-smoke-folded.jpg"], stock: 3, sw: ["#141414", "#3a3d40"] },
       { c: "Black / Brown", img: "p/nogy-square-brown.jpg", gallery: ["p/nogy-square-brown.jpg", "p/nogy-square-brown-45.jpg?v=2"], stock: 2, sw: ["#141414", "#8a5a34"] } ] },
+  // 13 dic 2026 — modelli ripresi dal vecchio Shopify (solo i colori disponibili con foto frontale).
+  { id: "belgrade", name: "Belgrade", price: 26.90, colors: [
+      { c: "Black / Smoke", img: "p/belgrade-black.jpg", gallery: ["p/belgrade-black.jpg", "p/belgrade-black-45.jpg"], stock: 2, sw: ["#141414", "#3a3d40"] },
+      { c: "Grey / Smoke", img: "p/belgrade-grey.jpg", gallery: ["p/belgrade-grey.jpg", "p/belgrade-grey-45.jpg"], stock: 2, sw: ["#8f8b86", "#3a3d40"] } ] },
+  { id: "brixton-x", name: "Brixton X", price: 29.90, colors: [
+      { c: "Black / Smoke", img: "p/brixton-x-black.jpg", gallery: ["p/brixton-x-black.jpg", "p/brixton-x-black-45.jpg"], stock: 1, sw: ["#141414", "#3a3d40"] },
+      { c: "Brown / Brown", img: "p/brixton-x-brown.jpg", gallery: ["p/brixton-x-brown.jpg", "p/brixton-x-brown-45.jpg"], stock: 1, sw: ["#5a3a28", "#7a4a24"] } ] },
+  { id: "n-ouse-25", name: "N-Ouse 25", price: 33.90, colors: [
+      { c: "Black / Smoke", img: "p/n-ouse-25-black.jpg", gallery: ["p/n-ouse-25-black.jpg", "p/n-ouse-25-black-45.jpg"], stock: 2, sw: ["#2b2d30", "#3a3d40"] },
+      { c: "Brown / Brown", img: "p/n-ouse-25-brown.jpg", gallery: ["p/n-ouse-25-brown.jpg", "p/n-ouse-25-brown-45.jpg"], stock: 2, sw: ["#7a4a24", "#8a5a34"] } ] },
+  { id: "round-coyote-90", name: "Round Coyote 90", price: 33.90, colors: [
+      { c: "Brown / Light Blue", img: "p/round-coyote-90-brown.jpg", gallery: ["p/round-coyote-90-brown.jpg", "p/round-coyote-90-brown-45.jpg"], stock: 2, sw: ["#8a5a34", "#bfe0f2"] } ] },
   { id: "gotham-slim", name: "Gotham Slim", price: 29.90, preview: true, colors: [
       { c: "Black / Smoke", img: "p/gotham-slim-black.jpg", gallery: ["p/gotham-slim-black.jpg", "p/gotham-slim-black-45.jpg"], stock: 1, sw: ["#141414", "#3a3a3a"] },
       { c: "Silver / Silver Mirror", img: "p/gotham-slim-silver.jpg", gallery: ["p/gotham-slim-silver.jpg", "p/gotham-slim-silver-45.jpg"], stock: 2, sw: ["#bdbfc2", "#c9ccd0"] },
@@ -457,10 +469,10 @@ function bucketOf(x){ return x < 25 ? "p1" : (x <= 30 ? "p2" : "p3"); }
 var CATS = [["sport","Sport"],["cateye","Cat-eye"],["square","Square"],["oval","Oval"]];
 var CAT = {
   sport:  ["tokyo-26","tokyo","tokyo-x","oslo-runner","racing-foam","oregon-mountains","oregon-wood","zurich","spidey","wien","alien-berlin",
-           "disco-cycle","london-rider","tron-26","gotham-square","goth-berlin","nose-26","tron","bones-2","berlin-mask","undulance","round-miami"],
+           "disco-cycle","london-rider","tron-26","gotham-square","goth-berlin","nose-26","tron","bones-2","berlin-mask","undulance","round-miami","n-ouse-25"],
   cateye: ["milan-xl","brixton-main","venice-x","virginia-x","virginia","oslo-leonore","gotham-slim"],
-  square: ["jewi-square","square-milan","nogy-square","square-miami","square-rider","bruxelles-base","virginia-square"],
-  oval:   ["main-oslo","antwerpen","tokyo-wide","main-milan","round-berlin"]
+  square: ["brixton-x","jewi-square","square-milan","nogy-square","square-miami","square-rider","bruxelles-base","virginia-square"],
+  oval:   ["belgrade","round-coyote-90","main-oslo","antwerpen","tokyo-wide","main-milan","round-berlin"]
 };
 function catOf(id){ for (var k in CAT) if (CAT[k].indexOf(id) >= 0) return k; return ""; }
 var FILT = { sort: "", fam: {}, price: {}, cat: (function(){ var m = /[?&]cat=([a-z]+)/.exec(location.search); return m && CAT[m[1]] ? m[1] : ""; })() };
@@ -1051,6 +1063,10 @@ var STAGS = {
   "undulance": "wave spider wrap future alien chunky gm balenciaga",
   "antwerpen": "oval y2k slim wrap future",
   "nogy-square": "square shield wrap future alien chunky balenciaga",
+  "belgrade": "oval cateye slim y2k 90s",
+  "brixton-x": "square future chunky gm",
+  "n-ouse-25": "shield wrap future alien y2k balenciaga",
+  "round-coyote-90": "round oval 70s retro vintage",
   "square-miami": "chunky square wrap sport rider", "round-miami": "chunky round wrap sport future",
   "tokyo-wide": "metal oval wrap y2k future",
   "brixton-main": "square chunky cateye", "venice-x": "oval cateye y2k",
