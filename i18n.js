@@ -21,9 +21,9 @@ var STR = {
     "shop.soon": "Shop online in arrivo. Per ordinare scrivici:",
     "cart.title": "Carrello", "cart.item": "articolo", "cart.items": "articoli", "cart.empty": "Il carrello è vuoto.", "cart.back": "Torna al catalogo",
     "cart.subtotal": "Subtotale", "cart.deliver": "Consegna in", "cart.italy": "Italia", "cart.eu": "Altro paese europeo", "cart.shipping": "Spedizione",
-    "cart.shipNote": "Gratuita in Italia. In Europa gratuita sopra 59,99 €.", "cart.total": "Totale", "cart.returns": "Reso entro 14 giorni", "cart.conditions": "Condizioni",
+    "cart.shipNote": "Gratuita in Italia. Europa 11,90 €, gratuita sopra 59,99 €. Resto del mondo 29,90 €, gratuita sopra 200 €.", "cart.world": "Resto del mondo", "cart.total": "Totale", "cart.returns": "Reso entro 14 giorni", "cart.conditions": "Condizioni",
     "cart.sunglasses": "Occhiali da sole", "cart.dec": "Diminuisci", "cart.inc": "Aumenta", "cart.last": "Ultimo pezzo", "cart.remove": "Rimuovi",
-    "cart.tbd": "da definire", "cart.free": "Gratuita",
+    "cart.tbd": "da definire", "cart.promoPh": "Codice sconto", "cart.apply": "Applica", "cart.discount": "Sconto", "cart.promoOk": "Codice {c} applicato: −{p}% sugli occhiali.", "cart.promoBad": "Codice non valido o scaduto.", "cart.free": "Gratuita",
     "pay.missing": "Il pagamento si attiva quando prezzi e spedizione sono definiti.", "pay.soon": "Pagamento con PayPal in attivazione.",
     "pay.secure": "Pagamento sicuro con PayPal o carta.", "pay.preview": "PayPal non si carica in questa anteprima: funziona sul sito online.",
     "pay.error": "Qualcosa non è andato a buon fine con il pagamento. Riprova o scrivici dalla pagina Contatti.",
@@ -44,9 +44,9 @@ var STR = {
     "shop.soon": "Online shop coming soon. To order, write to us:",
     "cart.title": "Cart", "cart.item": "item", "cart.items": "items", "cart.empty": "Your cart is empty.", "cart.back": "Back to the catalogue",
     "cart.subtotal": "Subtotal", "cart.deliver": "Deliver to", "cart.italy": "Italy", "cart.eu": "Other European country", "cart.shipping": "Shipping",
-    "cart.shipNote": "Free in Italy. Free across Europe over €59.99.", "cart.total": "Total", "cart.returns": "14-day returns", "cart.conditions": "Conditions",
+    "cart.shipNote": "Free in Italy. Europe €11.90, free over €59.99. Rest of the world €29.90, free over €200.", "cart.world": "Rest of the world", "cart.total": "Total", "cart.returns": "14-day returns", "cart.conditions": "Conditions",
     "cart.sunglasses": "Sunglasses", "cart.dec": "Decrease", "cart.inc": "Increase", "cart.last": "Last piece", "cart.remove": "Remove",
-    "cart.tbd": "to be confirmed", "cart.free": "Free",
+    "cart.tbd": "to be confirmed", "cart.promoPh": "Discount code", "cart.apply": "Apply", "cart.discount": "Discount", "cart.promoOk": "Code {c} applied: −{p}% on sunglasses.", "cart.promoBad": "Invalid or expired code.", "cart.free": "Free",
     "pay.missing": "Payment opens once prices and shipping are set.", "pay.soon": "PayPal payment coming soon.",
     "pay.secure": "Secure payment with PayPal or card.", "pay.preview": "PayPal doesn't load in this preview: it works on the live site.",
     "pay.error": "Something went wrong with the payment. Please try again or write to us from the Contact page.",
@@ -67,9 +67,9 @@ var STR = {
     "shop.soon": "Onlineshop komt eraan. Bestellen? Schrijf ons:",
     "cart.title": "Winkelmand", "cart.item": "artikel", "cart.items": "artikelen", "cart.empty": "Je winkelmand is leeg.", "cart.back": "Terug naar de catalogus",
     "cart.subtotal": "Subtotaal", "cart.deliver": "Levering in", "cart.italy": "Italië", "cart.eu": "Ander Europees land", "cart.shipping": "Verzending",
-    "cart.shipNote": "Gratis in Italië. Gratis in Europa vanaf € 59,99.", "cart.total": "Totaal", "cart.returns": "14 dagen retour", "cart.conditions": "Voorwaarden",
+    "cart.shipNote": "Gratis in Italië. Europa € 11,90, gratis vanaf € 59,99. Rest van de wereld € 29,90, gratis vanaf € 200.", "cart.world": "Rest van de wereld", "cart.total": "Totaal", "cart.returns": "14 dagen retour", "cart.conditions": "Voorwaarden",
     "cart.sunglasses": "Zonnebril", "cart.dec": "Minder", "cart.inc": "Meer", "cart.last": "Laatste stuk", "cart.remove": "Verwijderen",
-    "cart.tbd": "nog te bepalen", "cart.free": "Gratis",
+    "cart.tbd": "nog te bepalen", "cart.promoPh": "Kortingscode", "cart.apply": "Toepassen", "cart.discount": "Korting", "cart.promoOk": "Code {c} toegepast: −{p}% op zonnebrillen.", "cart.promoBad": "Ongeldige of verlopen code.", "cart.free": "Gratis",
     "pay.missing": "Betalen kan zodra prijzen en verzending vastliggen.", "pay.soon": "Betalen met PayPal komt eraan.",
     "pay.secure": "Veilig betalen met PayPal of kaart.", "pay.preview": "PayPal laadt niet in deze preview: het werkt op de live site.",
     "pay.error": "Er ging iets mis met de betaling. Probeer opnieuw of schrijf ons via de pagina Contact.",
@@ -90,9 +90,9 @@ var STR = {
     "shop.soon": "Boutique en ligne bientôt disponible. Pour commander, écrivez-nous :",
     "cart.title": "Panier", "cart.item": "article", "cart.items": "articles", "cart.empty": "Votre panier est vide.", "cart.back": "Retour au catalogue",
     "cart.subtotal": "Sous-total", "cart.deliver": "Livraison en", "cart.italy": "Italie", "cart.eu": "Autre pays européen", "cart.shipping": "Livraison",
-    "cart.shipNote": "Gratuite en Italie. Gratuite en Europe dès 59,99 €.", "cart.total": "Total", "cart.returns": "Retour sous 14 jours", "cart.conditions": "Conditions",
+    "cart.shipNote": "Gratuite en Italie. Europe 11,90 €, gratuite dès 59,99 €. Reste du monde 29,90 €, gratuite dès 200 €.", "cart.world": "Reste du monde", "cart.total": "Total", "cart.returns": "Retour sous 14 jours", "cart.conditions": "Conditions",
     "cart.sunglasses": "Lunettes de soleil", "cart.dec": "Diminuer", "cart.inc": "Augmenter", "cart.last": "Dernière pièce", "cart.remove": "Retirer",
-    "cart.tbd": "à définir", "cart.free": "Gratuite",
+    "cart.tbd": "à définir", "cart.promoPh": "Code promo", "cart.apply": "Appliquer", "cart.discount": "Remise", "cart.promoOk": "Code {c} appliqué : −{p} % sur les lunettes.", "cart.promoBad": "Code invalide ou expiré.", "cart.free": "Gratuite",
     "pay.missing": "Le paiement s'active une fois les prix et la livraison définis.", "pay.soon": "Paiement PayPal bientôt disponible.",
     "pay.secure": "Paiement sécurisé par PayPal ou carte.", "pay.preview": "PayPal ne se charge pas dans cet aperçu : il fonctionne sur le site en ligne.",
     "pay.error": "Un problème est survenu avec le paiement. Réessayez ou écrivez-nous depuis la page Contact.",
@@ -114,8 +114,8 @@ it: `<h1>Resi e policy</h1>
   <li><a href="#privacy">Privacy</a></li><li><a href="#cookie">Cookie</a></li><li><a href="#termini">Termini</a></li><li><a href="#reclami">Reclami</a></li>
 </ul>
 <h2 id="spedizioni">Spedizioni</h2>
-<p>Spediamo in Italia e in Europa. L'ordine parte entro 24/48h lavorative dal pagamento e arriva di solito in 2–4 giorni lavorativi in Italia e a partire da 5 giorni lavorativi nel resto d'Europa.</p>
-<p>La spedizione è gratuita in Italia. Nel resto d'Europa è gratuita per ordini sopra 59,99 €; sotto questa soglia il costo viene calcolato al checkout.</p>
+<p>Spediamo in Italia, in Europa e nel resto del mondo. L'ordine parte entro 24/48h lavorative dal pagamento e arriva di solito in 2–4 giorni lavorativi in Italia e a partire da 5 giorni lavorativi nel resto d'Europa.</p>
+<p>La spedizione è gratuita in Italia. Nel resto d'Europa costa 11,90 € ed è gratuita per ordini sopra 59,99 €. Nel resto del mondo costa 29,90 € ed è gratuita per ordini sopra 200 €. Fuori dall'Unione Europea eventuali dazi e tasse doganali sono a carico del cliente.</p>
 <h2 id="pagamenti">Pagamenti</h2>
 <p>Paghi con PayPal o con carta tramite PayPal. I dati della carta li gestisce PayPal: noi non li vediamo e non li conserviamo. I prezzi sono in euro, IVA inclusa.</p>
 <h2 id="resi">Resi e rimborsi</h2>
@@ -156,8 +156,8 @@ en: `<h1>Returns &amp; policy</h1>
   <li><a href="#privacy">Privacy</a></li><li><a href="#cookie">Cookies</a></li><li><a href="#termini">Terms</a></li><li><a href="#reclami">Complaints</a></li>
 </ul>
 <h2 id="spedizioni">Shipping</h2>
-<p>We ship to Italy and across Europe. Orders leave within 24–48 working hours of payment and usually arrive in 2–4 working days in Italy and from 5 working days in the rest of Europe.</p>
-<p>Shipping is free in Italy. In the rest of Europe it is free for orders over €59.99; below that, the cost is calculated at checkout.</p>
+<p>We ship to Italy, across Europe and worldwide. Orders leave within 24–48 working hours of payment and usually arrive in 2–4 working days in Italy and from 5 working days in the rest of Europe.</p>
+<p>Shipping is free in Italy. In the rest of Europe it costs €11.90 and is free for orders over €59.99. In the rest of the world it costs €29.90 and is free for orders over €200. Outside the European Union, any customs duties and import taxes are paid by the customer.</p>
 <h2 id="pagamenti">Payments</h2>
 <p>Pay with PayPal or by card through PayPal. Card details are handled by PayPal: we never see or store them. Prices are in euro, VAT included.</p>
 <h2 id="resi">Returns &amp; refunds</h2>
@@ -198,8 +198,8 @@ nl: `<h1>Retour &amp; voorwaarden</h1>
   <li><a href="#privacy">Privacy</a></li><li><a href="#cookie">Cookies</a></li><li><a href="#termini">Voorwaarden</a></li><li><a href="#reclami">Klachten</a></li>
 </ul>
 <h2 id="spedizioni">Verzending</h2>
-<p>We verzenden naar Italië en heel Europa. Je bestelling vertrekt binnen 24–48 werkuren na betaling en komt meestal aan binnen 2–4 werkdagen in Italië en vanaf 5 werkdagen in de rest van Europa.</p>
-<p>Verzending is gratis in Italië. In de rest van Europa is ze gratis vanaf € 59,99; daaronder worden de kosten berekend bij het afrekenen.</p>
+<p>We verzenden naar Italië, heel Europa en de rest van de wereld. Je bestelling vertrekt binnen 24–48 werkuren na betaling en komt meestal aan binnen 2–4 werkdagen in Italië en vanaf 5 werkdagen in de rest van Europa.</p>
+<p>Verzending is gratis in Italië. In de rest van Europa kost ze € 11,90 en is ze gratis vanaf € 59,99. In de rest van de wereld kost ze € 29,90 en is ze gratis vanaf € 200. Buiten de Europese Unie zijn eventuele invoerrechten en douanekosten voor rekening van de klant.</p>
 <h2 id="pagamenti">Betalen</h2>
 <p>Je betaalt met PayPal of met je kaart via PayPal. Je kaartgegevens worden door PayPal verwerkt: wij zien of bewaren ze niet. Prijzen zijn in euro, inclusief btw.</p>
 <h2 id="resi">Retour &amp; terugbetaling</h2>
@@ -240,8 +240,8 @@ fr: `<h1>Retours &amp; conditions</h1>
   <li><a href="#privacy">Confidentialité</a></li><li><a href="#cookie">Cookies</a></li><li><a href="#termini">Conditions</a></li><li><a href="#reclami">Réclamations</a></li>
 </ul>
 <h2 id="spedizioni">Livraison</h2>
-<p>Nous livrons en Italie et dans toute l'Europe. La commande part dans les 24–48 heures ouvrables après le paiement et arrive en général en 2–4 jours ouvrables en Italie et à partir de 5 jours ouvrables dans le reste de l'Europe.</p>
-<p>La livraison est gratuite en Italie. Dans le reste de l'Europe, elle est gratuite dès 59,99 € ; en dessous, le coût est calculé au moment du paiement.</p>
+<p>Nous livrons en Italie, dans toute l'Europe et dans le reste du monde. La commande part dans les 24–48 heures ouvrables après le paiement et arrive en général en 2–4 jours ouvrables en Italie et à partir de 5 jours ouvrables dans le reste de l'Europe.</p>
+<p>La livraison est gratuite en Italie. Dans le reste de l'Europe, elle coûte 11,90 € et est gratuite dès 59,99 €. Dans le reste du monde, elle coûte 29,90 € et est gratuite dès 200 €. Hors Union européenne, les éventuels droits de douane et taxes d'importation sont à la charge du client.</p>
 <h2 id="pagamenti">Paiement</h2>
 <p>Vous payez avec PayPal ou par carte via PayPal. Les données de carte sont gérées par PayPal : nous ne les voyons pas et ne les conservons pas. Les prix sont en euros, TVA comprise.</p>
 <h2 id="resi">Retours &amp; remboursements</h2>
@@ -294,12 +294,12 @@ function setLang(code){ try { localStorage.setItem(LKEY, code); } catch(e){} loc
 
 /* testi fissi delle pagine: [selettore, chiave, attributo (facoltativo)] */
 var I18N_MAP = [
-  [".site-header > .ibtn:first-child", "menu.open", "aria-label"], [".cart-link", "nav.cart", "aria-label"], [".drawer .close", "menu.close", "aria-label"],
+  [".site-header > .ibtn:first-child", "menu.open", "aria-label"], [".cart-link", "nav.cart", "aria-label"], [".drawer .close", "menu.close", "aria-label"], ["#promo", "cart.promoPh", "placeholder"], ["#promo", "cart.promoPh", "aria-label"], ["#promoBtn", "cart.apply"],
   ['.d-shop summary', "nav.shop"], ['.d-shop a[href*="all=1"]', "cat.all"], ['.drawer a[href="cart.html"]', "nav.cart"], ['.drawer a[href="contatti.html"]', "nav.contact"], ['.drawer a[href="policy.html"]', "nav.policy"],
   ['.site-footer a[href="contatti.html"]', "nav.contact"], ['.site-footer a[href$="#resi"]', "foot.returns"], ['.site-footer a[href$="#spedizioni"]', "foot.shipping"],
   ['.site-footer a[href$="#privacy"]', "foot.privacy"], ['.site-footer a[href$="#termini"]', "foot.terms"],
   ["#shop h2", "home.catalog"], ["#fbtnLabel", "f.filter"], ['.drawer a[href="pitstop.html"]', "nav.campaign"], ["#campKicker", "camp.kicker"], ["#campWorn", "camp.worn"], ["#campPrev", "camp.prev", "aria-label"], ["#campNext", "camp.next", "aria-label"], ["#moreLabel", "home.showAll"], ["#moreBtn", "home.moreAria", "aria-label"],
-  ['label[for="dest"]', "cart.deliver"], ['#dest option[value="it"]', "cart.italy"], ['#dest option[value="eu"]', "cart.eu"], ["#shipNote", "cart.shipNote"],
+  ['label[for="dest"]', "cart.deliver"], ['#dest option[value="it"]', "cart.italy"], ['#dest option[value="eu"]', "cart.eu"], ['#dest option[value="world"]', "cart.world"], ["#shipNote", "cart.shipNote"],
   [".copy[onclick]", "contact.copy"], ["a.copy", "contact.open"]
 ];
 function applyI18n(){
@@ -318,7 +318,7 @@ function applyI18n(){
   if (main && page === "cart") {
     var h1 = main.querySelector("h1"); if (h1) h1.textContent = T("cart.title");
     var em = document.getElementById("empty"); if (em) em.innerHTML = T("cart.empty") + ' <a href="index.html#shop">' + T("cart.back") + "</a>";
-    var rows = main.querySelectorAll(".summary .row");
+    var rows = main.querySelectorAll(".summary .row:not(#discRow)");
     if (rows[0]) rows[0].firstElementChild.textContent = T("cart.subtotal");
     if (rows[2]) rows[2].firstElementChild.textContent = T("cart.shipping");
     if (rows[3]) rows[3].firstElementChild.textContent = T("cart.total");

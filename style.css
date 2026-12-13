@@ -605,3 +605,12 @@ html.s-open, html.s-open body{overflow:hidden;}
 .drawer .d-shop[open] summary::after{transform:rotate(-135deg) translateY(-3px);}
 .drawer .d-shop a{display:block; font-size:16px; padding:10px 0 10px 14px; border-bottom:none; color:var(--muted);}
 .drawer .d-shop a:last-child{padding-bottom:16px;}
+
+/* codice sconto nel carrello */
+.promo{display:flex; gap:8px;}
+.promo input{flex:1; min-width:0; background:transparent; border:1px solid var(--line); color:var(--fg); padding:11px 12px; font:inherit; font-size:14px; letter-spacing:.5px; text-transform:uppercase; border-radius:2px;}
+.promo input::placeholder{text-transform:none; color:var(--muted);}
+.promo button{background:var(--fg); color:#0d0d0d; border:none; padding:0 16px; font:inherit; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; border-radius:2px;}
+.promo-msg{text-align:left; margin:-4px 0 0; min-height:0;}
+.promo-msg:empty{display:none;}
+.promo-rm{background:none; border:none; color:var(--fg); text-decoration:underline; font:inherit; cursor:pointer; padding:0; margin-left:6px;}

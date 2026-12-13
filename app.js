@@ -241,7 +241,7 @@ var COLS = (window.matchMedia && matchMedia("(max-width:719px)").matches) ? 2 : 
 var VISIBLE = COLS === 2 ? 6 : 3; // quanti modelli a vista prima del "+"
 
 // Spedizione: gratis in Italia; in Europa gratis da europeFreeFrom in su, altrimenti costa "europe" (euro). null = non ancora definito.
-var SHIPPING = { italy: 0, europe: null, europeFreeFrom: 59.99 };
+var SHIPPING = { italy: 0, europe: 11.90, europeFreeFrom: 59.99, world: 29.90, worldFreeFrom: 200 };
 
 // true = negozio aperto (carrello e PayPal). false = solo vetrina: prodotti e prezzi, niente acquisto.
 var SHOP_OPEN = true;
@@ -586,6 +586,39 @@ function heroVideo(){
   });
 }
 
+/* ---------- CODICI SCONTO ----------
+   I codici non sono scritti in chiaro: c'è solo l'impronta SHA-256 di "ussess:" + CODICE (in maiuscolo).
+   pct = sconto in % solo sugli occhiali (non sulla spedizione). until = scadenza (millisecondi), null = senza scadenza.
+   Per aggiungerne uno: node -e "console.log(require('crypto').createHash('sha256').update('ussess:CODICE').digest('hex'))" */
+var PROMOS = [
+  { h: "df5ff3a7e05645b1b09c239b20f2d345fdaf8592da44ac0829794c9ac1e02b8f", pct: 10, until: null },
+  { h: "fef55b959709ae24fea17096e3f9dcee8d0ce31425e724016b16109740dca659", pct: 15, until: null },
+  { h: "607c3a5337a650fa32f14c2f28cc41d930d5eb44609c05b8b57c368bd41ffa44", pct: 25, until: 1801436400000 }   // fino al 31/01/2027
+];
+var PKEY = "ussess_promo_v1", memPromo = null;
+function readPromo(){ var v; try { v = JSON.parse(localStorage.getItem(PKEY) || "null"); } catch(e){ v = memPromo; }
+  if (!v) return null; var p = PROMOS.filter(function(x){ return x.h === v.h; })[0];
+  if (!p || (p.until && Date.now() > p.until)) return null; return { code: v.code, pct: p.pct }; }
+function writePromo(v){ memPromo = v; try { if (v) localStorage.setItem(PKEY, JSON.stringify(v)); else localStorage.removeItem(PKEY); } catch(e){} }
+function sha256hex(s){ return crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)).then(function(b){
+  return Array.prototype.map.call(new Uint8Array(b), function(x){ return ("0" + x.toString(16)).slice(-2); }).join(""); }); }
+function promoClicks(){
+  var inp = document.getElementById("promo"), btn = document.getElementById("promoBtn"), msg = document.getElementById("promoMsg");
+  if (!inp || !btn) return;
+  function apply(){
+    var code = inp.value.trim().toUpperCase(); if (!code) return;
+    if (!window.crypto || !crypto.subtle) { msg.textContent = T("cart.promoBad"); return; }
+    sha256hex("ussess:" + code).then(function(h){
+      var p = PROMOS.filter(function(x){ return x.h === h; })[0];
+      if (!p || (p.until && Date.now() > p.until)) { msg.textContent = T("cart.promoBad"); return; }
+      writePromo({ h: h, code: code }); inp.value = ""; renderCart();
+    });
+  }
+  btn.addEventListener("click", apply);
+  inp.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); apply(); } });
+  msg.addEventListener("click", function(e){ if (e.target.closest("[data-a=promo-rm]")) { writePromo(null); renderCart(); } });
+}
+
 /* ---------- CARRELLO ---------- */
 function renderCart(){
   var box = document.getElementById("items"); if (!box) return;
@@ -614,14 +647,18 @@ function renderCart(){
   document.getElementById("summary").hidden = empty;
   document.getElementById("pay").hidden = empty;
   document.getElementById("sub").textContent = n + " " + (n===1 ? T("cart.item") : T("cart.items"));
+  var promo = readPromo(), disc = (!missing && promo) ? Math.round(total * promo.pct) / 100 : 0;
+  var dr = document.getElementById("discRow"), pm = document.getElementById("promoMsg");
+  if (dr) { dr.hidden = !disc; document.getElementById("disc").textContent = "\u2212" + eur(disc); document.getElementById("discLbl").textContent = T("cart.discount") + (promo ? " " + promo.code : ""); }
+  if (pm) pm.innerHTML = promo ? T("cart.promoOk", { c: promo.code, p: promo.pct }) + ' <button type="button" class="promo-rm" data-a="promo-rm">' + T("cart.remove") + '</button>' : "";
   var dest = readDest(), sel = document.getElementById("dest"); if (sel) sel.value = dest;
   var ship = null;
-  if (!missing) ship = dest === "it" ? SHIPPING.italy : (total >= SHIPPING.europeFreeFrom ? 0 : SHIPPING.europe);
+  if (!missing) ship = dest === "it" ? SHIPPING.italy : dest === "world" ? (total - disc >= SHIPPING.worldFreeFrom ? 0 : SHIPPING.world) : (total - disc >= SHIPPING.europeFreeFrom ? 0 : SHIPPING.europe);
   var shipMissing = !missing && ship == null;
   document.getElementById("ship").textContent = missing ? "\u2014" : (ship == null ? T("cart.tbd") : (ship === 0 ? T("cart.free") : eur(ship)));
   document.getElementById("subtotal").textContent = missing ? "\u2014" : eur(total);
-  document.getElementById("total").textContent = (missing || shipMissing) ? "\u2014" : eur(total + ship);
-  setupPay(empty ? null : { total: total, ship: ship || 0, missing: missing || shipMissing, items: c });
+  document.getElementById("total").textContent = (missing || shipMissing) ? "\u2014" : eur(total - disc + ship);
+  setupPay(empty ? null : { total: total, disc: disc, ship: ship || 0, missing: missing || shipMissing, items: c });
 }
 var DKEY = "ussess_dest_v1", memDest = "it";
 function readDest(){ try { return localStorage.getItem(DKEY) || "it"; } catch(e){ return memDest; } }
@@ -666,18 +703,20 @@ function renderButtons(order){
   if (!window.paypal) return;
   var items = order.items.map(function(i){ var p = product(i.id);
     return { name: itemName(p, i.ci), quantity: String(i.qty), unit_amount: { currency_code: PAYPAL.currency, value: p.price.toFixed(2) } }; });
-  var sub = order.total.toFixed(2), shp = order.ship.toFixed(2), tot = (order.total + order.ship).toFixed(2);
+  var dsc = order.disc || 0, sub = order.total.toFixed(2), shp = order.ship.toFixed(2), tot = (order.total - dsc + order.ship).toFixed(2);
+  var brk = { item_total: { currency_code: PAYPAL.currency, value: sub }, shipping: { currency_code: PAYPAL.currency, value: shp } };
+  if (dsc > 0) brk.discount = { currency_code: PAYPAL.currency, value: dsc.toFixed(2) };
   window.paypal.Buttons({
     style: { layout: "vertical", color: "white", shape: "rect", label: "paypal" },
     createOrder: function(d, actions){
       track("InitiateCheckout", { content_ids: order.items.map(function(i){ return cid(product(i.id), i.ci); }), content_type: "product", contents: contentsOf(order.items), num_items: order.items.reduce(function(s,i){ return s+i.qty; }, 0), value: +tot });
       return actions.order.create({ purchase_units: [{ description: "USSESS Eyewear", items: items,
-        amount: { currency_code: PAYPAL.currency, value: tot, breakdown: { item_total: { currency_code: PAYPAL.currency, value: sub }, shipping: { currency_code: PAYPAL.currency, value: shp } } } }] });
+        amount: { currency_code: PAYPAL.currency, value: tot, breakdown: brk } }] });
     },
     onApprove: function(d, actions){
       return actions.order.capture().then(function(det){
         track("Purchase", { content_ids: order.items.map(function(i){ return cid(product(i.id), i.ci); }), content_type: "product", contents: contentsOf(order.items), num_items: order.items.reduce(function(s,i){ return s+i.qty; }, 0), value: +tot }, det && det.id ? { eventID: "pp_" + det.id } : {});
-        writeCart([]);
+        writeCart([]); writePromo(null);
         document.querySelector(".page").innerHTML = '<h1>'+T("thanks.title")+'</h1><p class="sub">'+T("thanks.sub")+'</p>' +
           '<p>'+T("thanks.code")+': <strong>' + (det && det.id ? det.id : "") + '</strong></p><p><a class="btn" href="index.html">'+T("cart.back")+'</a></p>';
       });
@@ -739,7 +778,7 @@ function cookiePrefs(){ var was = consent(); try { localStorage.removeItem(CKEY)
 function pixelStart(){ if (consent() === "yes") loadPixel(); else cookieBanner(); }
 
 document.addEventListener("DOMContentLoaded", function(){
-  updateBadge(); logo3d(); ticker(); renderCatalog(); renderFits(); heroVideo(); renderCart(); cartClicks(); analytics(); pixelStart();
+  updateBadge(); logo3d(); ticker(); renderCatalog(); renderFits(); heroVideo(); renderCart(); cartClicks(); promoClicks(); analytics(); pixelStart();
   var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
 });
 
