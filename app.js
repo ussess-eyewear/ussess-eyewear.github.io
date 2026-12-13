@@ -664,6 +664,7 @@ function renderCart(){
   if (dr) { dr.hidden = !disc; document.getElementById("disc").textContent = "\u2212" + eur(disc); document.getElementById("discLbl").textContent = T("cart.discount") + (promo ? " " + promo.code : ""); }
   if (pm) pm.innerHTML = promo ? T("cart.promoOk", { c: promo.code, p: promo.pct }) + ' <button type="button" class="promo-rm" data-a="promo-rm">' + T("cart.remove") + '</button>' : "";
   var dest = readDest(), sel = document.getElementById("dest"); if (sel) sel.value = dest;
+  var cn = document.getElementById("customsNote"); if (cn) cn.hidden = dest !== "world";
   var ship = null;
   if (!missing) ship = dest === "it" ? SHIPPING.italy : dest === "world" ? (total - disc >= SHIPPING.worldFreeFrom ? 0 : SHIPPING.world) : (total - disc >= SHIPPING.europeFreeFrom ? 0 : SHIPPING.europe);
   var shipMissing = !missing && ship == null;
