@@ -62,7 +62,7 @@ var PRODUCTS = [
       { c: "Black / Smoke", img: "p/nogy-square-smoke.jpg?v=2", gallery: ["p/nogy-square-smoke.jpg?v=2", "p/nogy-square-smoke-45.jpg?v=2", "p/nogy-square-smoke-folded.jpg"], stock: 3, sw: ["#141414", "#3a3d40"] },
       { c: "Black / Brown", img: "p/nogy-square-brown.jpg", gallery: ["p/nogy-square-brown.jpg", "p/nogy-square-brown-45.jpg?v=2"], stock: 2, sw: ["#141414", "#8a5a34"] } ] },
   // 13 dic 2026 — modelli ripresi dal vecchio Shopify (solo i colori disponibili con foto frontale).
-  { id: "belgrade", name: "Belgrade", price: 26.90, colors: [
+  { id: "belgrade", name: "Belgrade", price: 26.90, preview: true, colors: [   // congelato il 13/12: foto da rifare in alta risoluzione
       { c: "Black / Smoke", img: "p/belgrade-black.jpg", gallery: ["p/belgrade-black.jpg", "p/belgrade-black-45.jpg"], stock: 2, sw: ["#141414", "#3a3d40"] },
       { c: "Grey / Smoke", img: "p/belgrade-grey.jpg", gallery: ["p/belgrade-grey.jpg", "p/belgrade-grey-45.jpg"], stock: 2, sw: ["#8f8b86", "#3a3d40"] } ] },
   { id: "brixton-x", name: "Brixton X", price: 29.90, colors: [
