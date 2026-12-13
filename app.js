@@ -57,6 +57,10 @@ var PRODUCTS = [
       { c: "Black / Brown", img: "p/antwerpen-black.jpg", gallery: ["p/antwerpen-black.jpg", "p/antwerpen-black-45.jpg"], stock: 3, sw: ["#2b2b2d", "#6b4a3a"] },
       { c: "Brown / Brown", img: "p/antwerpen-brown.jpg", gallery: ["p/antwerpen-brown.jpg", "p/antwerpen-brown-45.jpg"], stock: 3, sw: ["#7a3f28", "#c99a7a"] },
       { c: "Caramel / Green", img: "p/antwerpen-caramel.jpg", gallery: ["p/antwerpen-caramel.jpg", "p/antwerpen-caramel-45.jpg"], stock: 3, sw: ["#a8702e", "#4f5f48"] } ] },
+  // 13 dic 2026 — Nogy Square (da Shopify): frontali generati, 3/4 di Shopify.
+  { id: "nogy-square", name: "Nogy Square", price: 39.00, colors: [
+      { c: "Black / Smoke", img: "p/nogy-square-smoke.jpg", gallery: ["p/nogy-square-smoke.jpg", "p/nogy-square-smoke-45.jpg"], stock: 3, sw: ["#141414", "#3a3d40"] },
+      { c: "Black / Brown", img: "p/nogy-square-brown.jpg", gallery: ["p/nogy-square-brown.jpg", "p/nogy-square-brown-45.jpg"], stock: 2, sw: ["#141414", "#8a5a34"] } ] },
   { id: "gotham-slim", name: "Gotham Slim", price: 29.90, preview: true, colors: [
       { c: "Black / Smoke", img: "p/gotham-slim-black.jpg", gallery: ["p/gotham-slim-black.jpg", "p/gotham-slim-black-45.jpg"], stock: 1, sw: ["#141414", "#3a3a3a"] },
       { c: "Silver / Silver Mirror", img: "p/gotham-slim-silver.jpg", gallery: ["p/gotham-slim-silver.jpg", "p/gotham-slim-silver-45.jpg"], stock: 2, sw: ["#bdbfc2", "#c9ccd0"] },
@@ -225,8 +229,8 @@ var FITS = [
   { img: "c/fit/fit-22.jpg", full: "c/fit/fit-22-full.jpg", id: "virginia-square", name: "Virginia Square Silver", preview: true },
   { img: "c/fit/fit-24.jpg", full: "c/fit/fit-24-full.jpg", id: "goth-berlin", name: "Goth Berlin Black", preview: true },
   // 13 dic 2026 — frame vintage (flash, grana 7%), espansi con Firefly. In anteprima finché non si conferma il modello: poi mettere id/name e togliere preview.
-  { img: "c/fit/fit-30.jpg", full: "c/fit/fit-30-full.jpg", id: "", name: "Nogy Square", preview: true },
-  { img: "c/fit/fit-31.jpg", full: "c/fit/fit-31-full.jpg", id: "undulance", name: "Undulance", preview: true }
+  { img: "c/fit/fit-30.jpg", full: "c/fit/fit-30-full.jpg", id: "nogy-square", name: "Nogy Square" },
+  { img: "c/fit/fit-31.jpg", full: "c/fit/fit-31-full.jpg", id: "undulance", name: "Undulance" }
 ];
 FITS = FITS.filter(function(f){ return PREVIEW || !f.preview; });   // le foto con preview: true si vedono solo con ?preview=1
 FITS.forEach(function(f){ var p = f.id && product(f.id); if (p && !p.fit) p.fit = f.img; });
@@ -977,6 +981,7 @@ var STAGS = {
   "zurich": "wrap sport chunky future rider", "spidey": "spider wrap sport future alien cycling",
   "undulance": "wave spider wrap future alien chunky gm balenciaga",
   "antwerpen": "oval y2k slim wrap future",
+  "nogy-square": "square shield wrap future alien chunky balenciaga",
   "square-miami": "chunky square wrap sport rider", "round-miami": "chunky round wrap sport future",
   "tokyo-wide": "metal oval wrap y2k future",
   "brixton-main": "square chunky cateye", "venice-x": "oval cateye y2k",
