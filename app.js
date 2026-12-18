@@ -70,6 +70,20 @@ var PRODUCTS = [
       { c: "Brown / Brown", img: "p/brixton-x-brown.jpg", gallery: ["p/brixton-x-brown.jpg", "p/brixton-x-brown-45.jpg"], stock: 1, sw: ["#5a3a28", "#7a4a24"] } ] },
   { id: "round-coyote-90", name: "Round Coyote 90", price: 33.90, colors: [
       { c: "Brown / Light Blue", img: "p/round-coyote-90-brown.jpg", gallery: ["p/round-coyote-90-brown.jpg", "p/round-coyote-90-brown-45.jpg"], stock: 2, sw: ["#8a5a34", "#bfe0f2"] } ] },
+  // 18 dic 2026 — Moscow, Nice FW, Nice TR (da Shopify, frontali nuovi). Stock dal backup Shopify del 24/11.
+  { id: "moscow", name: "Moscow", price: 19.90, colors: [
+      { c: "Dull Grey", img: "p/moscow-dull.jpg", gallery: ["p/moscow-dull.jpg", "p/moscow-dull-45.jpg"], stock: 4, sw: ["#9a9ca0", "#3a3d40"] },
+      { c: "Black / Yellow", img: "p/moscow-yellow.jpg", gallery: ["p/moscow-yellow.jpg", "p/moscow-yellow-45.jpg"], stock: 3, sw: ["#1a1a1a", "#d9901a"] },
+      { c: "Cream / Brown", img: "p/moscow-cream.jpg", gallery: ["p/moscow-cream.jpg", "p/moscow-cream-45.jpg"], stock: 2, sw: ["#e6dfcc", "#8a4f24"] },
+      { c: "Chrome / Silver Mirror", img: "p/moscow-chrome.jpg", gallery: ["p/moscow-chrome.jpg", "p/moscow-chrome-45.jpg"], stock: 1, sw: ["#d4d6d8", "#c9ccd0"] },
+      { c: "Light Blue / Smoke", img: "p/moscow-lightblue.jpg", gallery: ["p/moscow-lightblue.jpg", "p/moscow-lightblue-45.jpg"], stock: 1, sw: ["#3fc3dc", "#3a3d40"] } ] },
+  { id: "nice-fw", name: "Nice FW", price: 29.90, colors: [
+      { c: "Black / Smoke", img: "p/nice-fw-black.jpg", gallery: ["p/nice-fw-black.jpg", "p/nice-fw-black-45.jpg"], stock: 4, sw: ["#141414", "#3a3a3a"] },
+      { c: "Black / Clear", img: "p/nice-fw-clear.jpg", gallery: ["p/nice-fw-clear.jpg", "p/nice-fw-clear-45.jpg"], stock: 0, sw: ["#141414", "#e8e4dc"] } ] },
+  { id: "nice-tr", name: "Nice TR", price: 29.90, colors: [
+      { c: "Black / Smoke", img: "p/nice-tr-black.jpg", gallery: ["p/nice-tr-black.jpg", "p/nice-tr-black-45.jpg"], stock: 3, sw: ["#141414", "#d9dadc"] },
+      { c: "Black / Clear", img: "p/nice-tr-clear.jpg", gallery: ["p/nice-tr-clear.jpg", "p/nice-tr-clear-45.jpg"], stock: 2, sw: ["#141414", "#eef0f2"] },
+      { c: "Brown / Brown", img: "p/nice-tr-brown.jpg", gallery: ["p/nice-tr-brown.jpg", "p/nice-tr-brown-45.jpg"], stock: 0, sw: ["#5a2e1c", "#8a4f24"] } ] },
   { id: "gotham-slim", name: "Gotham Slim", price: 29.90, preview: true, colors: [
       { c: "Black / Smoke", img: "p/gotham-slim-black.jpg", gallery: ["p/gotham-slim-black.jpg", "p/gotham-slim-black-45.jpg"], stock: 1, sw: ["#141414", "#3a3a3a"] },
       { c: "Silver / Silver Mirror", img: "p/gotham-slim-silver.jpg", gallery: ["p/gotham-slim-silver.jpg", "p/gotham-slim-silver-45.jpg"], stock: 2, sw: ["#bdbfc2", "#c9ccd0"] },
@@ -466,7 +480,7 @@ function bucketOf(x){ return x < 25 ? "p1" : (x <= 30 ? "p2" : "p3"); }
 var CATS = [["sport","Sport"],["cateye","Cat-eye"],["square","Square"],["oval","Oval"]];
 var CAT = {
   sport:  ["tokyo-26","tokyo","tokyo-x","oslo-runner","racing-foam","oregon-mountains","oregon-wood","zurich","spidey","wien","alien-berlin",
-           "disco-cycle","london-rider","tron-26","gotham-square","goth-berlin","nose-26","tron","bones-2","berlin-mask","undulance","round-miami"],
+           "disco-cycle","london-rider","tron-26","gotham-square","goth-berlin","nose-26","tron","bones-2","berlin-mask","undulance","round-miami","moscow","nice-fw","nice-tr"],
   cateye: ["milan-xl","brixton-main","venice-x","virginia-x","virginia","oslo-leonore","gotham-slim"],
   square: ["brixton-x","jewi-square","square-milan","nogy-square","square-miami","square-rider","bruxelles-base","virginia-square"],
   oval:   ["belgrade","round-coyote-90","main-oslo","antwerpen","tokyo-wide","main-milan","round-berlin"]
@@ -1078,6 +1092,7 @@ var STAGS = {
   "belgrade": "oval cateye slim y2k 90s",
   "brixton-x": "square future chunky gm",
   "round-coyote-90": "round oval 70s retro vintage",
+  "moscow": "shield wrap chunky future alien y2k", "nice-fw": "wrap sport future y2k cyber cycling", "nice-tr": "wrap sport future y2k cyber cycling clear",
   "square-miami": "chunky square wrap sport rider", "round-miami": "chunky round wrap sport future",
   "tokyo-wide": "metal oval wrap y2k future",
   "brixton-main": "square chunky cateye", "venice-x": "oval cateye y2k",
