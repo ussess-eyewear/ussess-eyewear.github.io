@@ -788,10 +788,24 @@ function cookieBanner(){
 // riapre il banner (link "gestisci i cookie" nella policy); se il pixel era attivo, ricarica la pagina per spegnerlo
 function cookiePrefs(){ var was = consent(); try { localStorage.removeItem(CKEY); } catch(e){}
   if (was === "yes" && pixelOn) { setConsent("no"); location.reload(); return; } cookieBanner(); }
+/* BANDA PROMO IN ALTO (scorre): codice WELCOME10, tocca per copiare */
+var PROMO_CODE = "WELCOME10";
+function promoBar(){
+  var h = document.querySelector(".site-header"); if (!h || document.querySelector(".promo-bar")) return;
+  var b = document.createElement("button"); b.type = "button"; b.className = "promo-bar"; b.setAttribute("aria-label", T("promo.text") + ". " + T("promo.copy"));
+  var item = '<span class="pb-item">' + T("promo.text").replace(PROMO_CODE, '<b>' + PROMO_CODE + '</b>') + '</span><span class="pb-dot" aria-hidden="true"></span>';
+  var set = '<span class="pb-set" aria-hidden="true">' + item + item + item + item + '</span>';
+  b.innerHTML = '<span class="pb-track">' + set + set + '</span>';
+  b.addEventListener("click", function(){
+    var done = function(){ var t = document.createElement("div"); t.className = "pb-toast"; t.textContent = T("promo.copied"); document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2200); };
+    try { navigator.clipboard.writeText(PROMO_CODE).then(done, done); } catch(e){ done(); }
+  });
+  h.parentNode.insertBefore(b, h); document.body.classList.add("has-promo");
+}
 function pixelStart(){ if (consent() === "yes") loadPixel(); else cookieBanner(); }
 
 document.addEventListener("DOMContentLoaded", function(){
-  updateBadge(); logo3d(); ticker(); renderCatalog(); renderFits(); heroVideo(); renderCart(); cartClicks(); promoClicks(); analytics(); pixelStart();
+  promoBar(); updateBadge(); logo3d(); ticker(); renderCatalog(); renderFits(); heroVideo(); renderCart(); cartClicks(); promoClicks(); analytics(); pixelStart();
   var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
 });
 
