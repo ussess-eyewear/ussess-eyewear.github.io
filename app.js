@@ -68,9 +68,6 @@ var PRODUCTS = [
   { id: "brixton-x", name: "Brixton X", price: 29.90, colors: [
       { c: "Black / Smoke", img: "p/brixton-x-black.jpg", gallery: ["p/brixton-x-black.jpg", "p/brixton-x-black-45.jpg"], stock: 1, sw: ["#141414", "#3a3d40"] },
       { c: "Brown / Brown", img: "p/brixton-x-brown.jpg", gallery: ["p/brixton-x-brown.jpg", "p/brixton-x-brown-45.jpg"], stock: 1, sw: ["#5a3a28", "#7a4a24"] } ] },
-  { id: "n-ouse-25", name: "N-Ouse 25", price: 33.90, colors: [
-      { c: "Black / Smoke", img: "p/n-ouse-25-black.jpg", gallery: ["p/n-ouse-25-black.jpg", "p/n-ouse-25-black-45.jpg"], stock: 2, sw: ["#2b2d30", "#3a3d40"] },
-      { c: "Brown / Brown", img: "p/n-ouse-25-brown.jpg", gallery: ["p/n-ouse-25-brown.jpg", "p/n-ouse-25-brown-45.jpg"], stock: 2, sw: ["#7a4a24", "#8a5a34"] } ] },
   { id: "round-coyote-90", name: "Round Coyote 90", price: 33.90, colors: [
       { c: "Brown / Light Blue", img: "p/round-coyote-90-brown.jpg", gallery: ["p/round-coyote-90-brown.jpg", "p/round-coyote-90-brown-45.jpg"], stock: 2, sw: ["#8a5a34", "#bfe0f2"] } ] },
   { id: "gotham-slim", name: "Gotham Slim", price: 29.90, preview: true, colors: [
@@ -469,7 +466,7 @@ function bucketOf(x){ return x < 25 ? "p1" : (x <= 30 ? "p2" : "p3"); }
 var CATS = [["sport","Sport"],["cateye","Cat-eye"],["square","Square"],["oval","Oval"]];
 var CAT = {
   sport:  ["tokyo-26","tokyo","tokyo-x","oslo-runner","racing-foam","oregon-mountains","oregon-wood","zurich","spidey","wien","alien-berlin",
-           "disco-cycle","london-rider","tron-26","gotham-square","goth-berlin","nose-26","tron","bones-2","berlin-mask","undulance","round-miami","n-ouse-25"],
+           "disco-cycle","london-rider","tron-26","gotham-square","goth-berlin","nose-26","tron","bones-2","berlin-mask","undulance","round-miami"],
   cateye: ["milan-xl","brixton-main","venice-x","virginia-x","virginia","oslo-leonore","gotham-slim"],
   square: ["brixton-x","jewi-square","square-milan","nogy-square","square-miami","square-rider","bruxelles-base","virginia-square"],
   oval:   ["belgrade","round-coyote-90","main-oslo","antwerpen","tokyo-wide","main-milan","round-berlin"]
@@ -1080,7 +1077,6 @@ var STAGS = {
   "nogy-square": "square shield wrap future alien chunky balenciaga",
   "belgrade": "oval cateye slim y2k 90s",
   "brixton-x": "square future chunky gm",
-  "n-ouse-25": "shield wrap future alien y2k balenciaga",
   "round-coyote-90": "round oval 70s retro vintage",
   "square-miami": "chunky square wrap sport rider", "round-miami": "chunky round wrap sport future",
   "tokyo-wide": "metal oval wrap y2k future",
