@@ -62,14 +62,17 @@ var PRODUCTS = [
       { c: "Black / Smoke", img: "p/nogy-square-smoke.jpg?v=2", gallery: ["p/nogy-square-smoke.jpg?v=2", "p/nogy-square-smoke-45.jpg?v=2", "p/nogy-square-smoke-folded.jpg"], stock: 3, sw: ["#141414", "#3a3d40"] },
       { c: "Black / Brown", img: "p/nogy-square-brown.jpg", gallery: ["p/nogy-square-brown.jpg", "p/nogy-square-brown-45.jpg?v=2"], stock: 2, sw: ["#141414", "#8a5a34"] } ] },
   // 13 dic 2026 — modelli ripresi dal vecchio Shopify (solo i colori disponibili con foto frontale).
-  { id: "belgrade", name: "Belgrade", price: 26.90, preview: true, colors: [   // congelato il 13/12: foto da rifare in alta risoluzione
+  { id: "belgrade", name: "Belgrade", price: 26.90, colors: [   // 19/12: foto rifatte in alta risoluzione, di nuovo online
       { c: "Black / Smoke", img: "p/belgrade-black.jpg", gallery: ["p/belgrade-black.jpg", "p/belgrade-black-45.jpg"], stock: 2, sw: ["#141414", "#3a3d40"] },
       { c: "Grey / Smoke", img: "p/belgrade-grey.jpg", gallery: ["p/belgrade-grey.jpg", "p/belgrade-grey-45.jpg"], stock: 2, sw: ["#8f8b86", "#3a3d40"] } ] },
   { id: "brixton-x", name: "Brixton X", price: 29.90, colors: [
       { c: "Black / Smoke", img: "p/brixton-x-black.jpg", gallery: ["p/brixton-x-black.jpg", "p/brixton-x-black-45.jpg"], stock: 1, sw: ["#141414", "#3a3d40"] },
-      { c: "Brown / Brown", img: "p/brixton-x-brown.jpg", gallery: ["p/brixton-x-brown.jpg", "p/brixton-x-brown-45.jpg"], stock: 1, sw: ["#5a3a28", "#7a4a24"] } ] },
+      { c: "Brown / Brown", img: "p/brixton-x-brown.jpg", gallery: ["p/brixton-x-brown.jpg", "p/brixton-x-brown-45.jpg"], stock: 1, sw: ["#5a3a28", "#7a4a24"] },
+      { c: "Silver / Smoke", img: "p/brixton-x-silver.jpg", gallery: ["p/brixton-x-silver.jpg", "p/brixton-x-silver-45.jpg"], stock: 2, sw: ["#d8d4cc", "#3a3d40"] } ] },
   { id: "round-coyote-90", name: "Round Coyote 90", price: 33.90, colors: [
-      { c: "Brown / Light Blue", img: "p/round-coyote-90-brown.jpg", gallery: ["p/round-coyote-90-brown.jpg", "p/round-coyote-90-brown-45.jpg"], stock: 2, sw: ["#8a5a34", "#bfe0f2"] } ] },
+      { c: "Brown / Light Blue", img: "p/round-coyote-90-brown.jpg", gallery: ["p/round-coyote-90-brown.jpg", "p/round-coyote-90-brown-45.jpg"], stock: 2, sw: ["#8a5a34", "#bfe0f2"] },
+      { c: "Black / Smoke", img: "p/round-coyote-90-black.jpg", gallery: ["p/round-coyote-90-black.jpg", "p/round-coyote-90-black-45.jpg"], stock: 2, sw: ["#141414", "#3a3d40"] },
+      { c: "Tortoise / Brown", img: "p/round-coyote-90-maculate.jpg", gallery: ["p/round-coyote-90-maculate.jpg", "p/round-coyote-90-maculate-45.jpg"], stock: 3, sw: ["#6b3a1c", "#8a4f24"] } ] },
   // 18 dic 2026 — Moscow, Nice FW, Nice TR (da Shopify, frontali nuovi). Stock dal backup Shopify del 24/11.
   { id: "moscow", name: "Moscow", price: 19.90, colors: [
       { c: "Dull Grey", img: "p/moscow-dull.jpg", gallery: ["p/moscow-dull.jpg", "p/moscow-dull-45.jpg"], stock: 4, sw: ["#9a9ca0", "#3a3d40"] },
