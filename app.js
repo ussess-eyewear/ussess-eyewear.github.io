@@ -70,8 +70,8 @@ var PRODUCTS = [
       { c: "Brown / Brown", img: "p/brixton-x-brown.jpg", gallery: ["p/brixton-x-brown.jpg", "p/brixton-x-brown-45.jpg"], stock: 1, sw: ["#5a3a28", "#7a4a24"] },
       { c: "Silver / Smoke", img: "p/brixton-x-silver.jpg", gallery: ["p/brixton-x-silver.jpg", "p/brixton-x-silver-45.jpg"], stock: 2, sw: ["#d8d4cc", "#3a3d40"] } ] },
   { id: "round-coyote-90", name: "Round Coyote 90", price: 33.90, colors: [
-      { c: "Brown / Light Blue", img: "p/round-coyote-90-brown.jpg", gallery: ["p/round-coyote-90-brown.jpg", "p/round-coyote-90-brown-45.jpg"], stock: 2, sw: ["#8a5a34", "#bfe0f2"] },
       { c: "Black / Smoke", img: "p/round-coyote-90-black.jpg", gallery: ["p/round-coyote-90-black.jpg", "p/round-coyote-90-black-45.jpg"], stock: 2, sw: ["#141414", "#3a3d40"] },
+      { c: "Brown / Light Blue", img: "p/round-coyote-90-brown.jpg", gallery: ["p/round-coyote-90-brown.jpg", "p/round-coyote-90-brown-45.jpg"], stock: 2, sw: ["#8a5a34", "#bfe0f2"] },
       { c: "Tortoise / Brown", img: "p/round-coyote-90-maculate.jpg", gallery: ["p/round-coyote-90-maculate.jpg", "p/round-coyote-90-maculate-45.jpg"], stock: 3, sw: ["#6b3a1c", "#8a4f24"] } ] },
   // 18 dic 2026 — Moscow, Nice FW, Nice TR (da Shopify, frontali nuovi). Stock dal backup Shopify del 24/11.
   { id: "moscow", name: "Moscow", price: 19.90, colors: [
