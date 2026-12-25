@@ -271,7 +271,17 @@ var FITS = [
   { img: "c/fit/fit-42.jpg", full: "c/fit/fit-42-full.jpg", id: "jewi-square" },
   { img: "c/fit/fit-43.jpg", full: "c/fit/fit-43-full.jpg", id: "tron" },
   { img: "c/fit/fit-44.jpg", full: "c/fit/fit-44-full.jpg", id: "oslo-leonore", preview: true },
-  { img: "c/fit/fit-45.jpg", full: "c/fit/fit-45-full.jpg", id: "jewi-square" }
+  { img: "c/fit/fit-45.jpg", full: "c/fit/fit-45-full.jpg", id: "jewi-square" },
+  // 25 dic 2026 — secondo gruppo. fit-46: modello da identificare, senza tag; quando si sa, mettere id.
+  { img: "c/fit/fit-46.jpg", full: "c/fit/fit-46-full.jpg", id: "" },
+  { img: "c/fit/fit-47.jpg", full: "c/fit/fit-47-full.jpg", id: "racing-foam" },
+  { img: "c/fit/fit-48.jpg", full: "c/fit/fit-48-full.jpg", id: "venice-x" },
+  { img: "c/fit/fit-49.jpg", full: "c/fit/fit-49-full.jpg", id: "venice-x" },
+  { img: "c/fit/fit-50.jpg", full: "c/fit/fit-50-full.jpg", id: "tokyo-x" },
+  { img: "c/fit/fit-51.jpg", full: "c/fit/fit-51-full.jpg", id: "tokyo" },
+  { img: "c/fit/fit-52.jpg", full: "c/fit/fit-52-full.jpg", id: "tokyo-26" },
+  { img: "c/fit/fit-53.jpg", full: "c/fit/fit-53-full.jpg", id: "tokyo" },
+  { img: "c/fit/fit-54.jpg", full: "c/fit/fit-54-full.jpg", id: "tokyo" }
 ];
 FITS = FITS.filter(function(f){ return PREVIEW || !f.preview; });   // le foto con preview: true si vedono solo con ?preview=1
 FITS.forEach(function(f){ var p = f.id && product(f.id); if (p && !p.fit) p.fit = f.img; });
