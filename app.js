@@ -257,7 +257,21 @@ var FITS = [
   // 13 dic 2026 — frame vintage (flash, grana 7%), espansi con Firefly. In anteprima finché non si conferma il modello: poi mettere id/name e togliere preview.
   { img: "c/fit/fit-30.jpg", full: "c/fit/fit-30-full.jpg", id: "nogy-square", name: "Nogy Square" },
   { img: "c/fit/fit-31.jpg", full: "c/fit/fit-31-full.jpg", id: "undulance", name: "Undulance" },
-  { img: "c/fit/fit-32.jpg", full: "c/fit/fit-32-full.jpg", id: "antwerpen", name: "Antwerpen" }
+  { img: "c/fit/fit-32.jpg", full: "c/fit/fit-32-full.jpg", id: "antwerpen", name: "Antwerpen" },
+  // 25 dic 2026 — nuove foto fit. Con preview: true quelle dei modelli ancora in anteprima.
+  { img: "c/fit/fit-33.jpg", full: "c/fit/fit-33-full.jpg", id: "tokyo-26" },
+  { img: "c/fit/fit-34.jpg", full: "c/fit/fit-34-full.jpg", id: "tokyo" },
+  { img: "c/fit/fit-35.jpg", full: "c/fit/fit-35-full.jpg", id: "tokyo" },
+  { img: "c/fit/fit-36.jpg", full: "c/fit/fit-36-full.jpg", id: "racing-foam" },
+  { img: "c/fit/fit-37.jpg", full: "c/fit/fit-37-full.jpg", id: "virginia-x" },
+  { img: "c/fit/fit-38.jpg", full: "c/fit/fit-38-full.jpg", id: "jewi-square" },
+  { img: "c/fit/fit-39.jpg", full: "c/fit/fit-39-full.jpg", id: "gotham-square", preview: true },
+  { img: "c/fit/fit-40.jpg", full: "c/fit/fit-40-full.jpg", id: "oslo-leonore", preview: true },
+  { img: "c/fit/fit-41.jpg", full: "c/fit/fit-41-full.jpg", id: "jewi-square" },
+  { img: "c/fit/fit-42.jpg", full: "c/fit/fit-42-full.jpg", id: "jewi-square" },
+  { img: "c/fit/fit-43.jpg", full: "c/fit/fit-43-full.jpg", id: "tron" },
+  { img: "c/fit/fit-44.jpg", full: "c/fit/fit-44-full.jpg", id: "oslo-leonore", preview: true },
+  { img: "c/fit/fit-45.jpg", full: "c/fit/fit-45-full.jpg", id: "jewi-square" }
 ];
 FITS = FITS.filter(function(f){ return PREVIEW || !f.preview; });   // le foto con preview: true si vedono solo con ?preview=1
 FITS.forEach(function(f){ var p = f.id && product(f.id); if (p && !p.fit) p.fit = f.img; });
