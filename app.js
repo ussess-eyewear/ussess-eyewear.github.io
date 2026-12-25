@@ -230,58 +230,58 @@ var FITS = [
   { img: "c/fit/fit-06.jpg", id: "", name: "Nose XS" },
   { img: "c/fit/fit-07.jpg", id: "", name: "Nose XS" },
   { img: "c/fit/fit-08.jpg", id: "square-rider", name: "Venice Rider" },
-  { img: "c/fit/fit-09.jpg", id: "", name: "Over Ale" },
+  { g: "spikes", img: "c/fit/fit-09.jpg", id: "", name: "Over Ale" },
   { img: "c/fit/fit-10.jpg", id: "square-rider", name: "Venice Rider" },
   // 7 dic 2026 — nuove foto, online. full = foto intera verticale (si apre a schermo intero nella scheda prodotto).
   { img: "c/fit/fit-12.jpg", full: "c/fit/fit-12-full.jpg", id: "gotham-square" },
   { img: "c/fit/fit-13.jpg?v=3", full: "c/fit/fit-13-full.jpg", id: "alien-berlin", name: "Alien Berlin White" },
   // 9 dic 2026 — campagna Oslo Runner (Alaia, Nina, Alberto), online.
-  { img: "c/fit/fit-14.jpg", full: "c/fit/fit-14-full.jpg", id: "oslo-runner", name: "Oslo Runner Black" },
-  { img: "c/fit/fit-15.jpg", full: "c/fit/fit-15-full.jpg", id: "oslo-runner", name: "Oslo Runner Turquoise" },
-  { img: "c/fit/fit-16.jpg", full: "c/fit/fit-16-full.jpg", id: "oslo-runner", name: "Oslo Runner Red" },
-  { img: "c/fit/fit-17.jpg", full: "c/fit/fit-17-full.jpg", id: "oslo-runner", name: "Oslo Runner Black" },
+  { g: "studio", img: "c/fit/fit-14.jpg", full: "c/fit/fit-14-full.jpg", id: "oslo-runner", name: "Oslo Runner Black" },
+  { g: "studio", img: "c/fit/fit-15.jpg", full: "c/fit/fit-15-full.jpg", id: "oslo-runner", name: "Oslo Runner Turquoise" },
+  { g: "studio", img: "c/fit/fit-16.jpg", full: "c/fit/fit-16-full.jpg", id: "oslo-runner", name: "Oslo Runner Red" },
+  { g: "studio", img: "c/fit/fit-17.jpg", full: "c/fit/fit-17-full.jpg", id: "oslo-runner", name: "Oslo Runner Black" },
   // 9 dic 2026 — foto fit riconosciute. Con preview: true quelle dei modelli ancora in anteprima.
-  { img: "c/fit/fit-19.jpg", full: "c/fit/fit-19-full.jpg", id: "tron" },
-  { img: "c/fit/fit-20.jpg", full: "c/fit/fit-20-full.jpg", id: "berlin-mask", name: "Berlin Mask Black" },
+  { g: "wall", img: "c/fit/fit-19.jpg", full: "c/fit/fit-19-full.jpg", id: "tron" },
+  { g: "wall", img: "c/fit/fit-20.jpg", full: "c/fit/fit-20-full.jpg", id: "berlin-mask", name: "Berlin Mask Black" },
   { img: "c/fit/fit-23.jpg", full: "c/fit/fit-23-full.jpg", id: "wien", name: "Wien Grey / Clear" },
-  { img: "c/fit/fit-25.jpg", full: "c/fit/fit-25-full.jpg", id: "venice-x", name: "Venice X Black / Yellow" },
-  { img: "c/fit/fit-26.jpg", full: "c/fit/fit-26-full.jpg", id: "venice-x", name: "Venice X Black / Brown" },
+  { g: "bob", img: "c/fit/fit-25.jpg", full: "c/fit/fit-25-full.jpg", id: "venice-x", name: "Venice X Black / Yellow" },
+  { g: "bob", img: "c/fit/fit-26.jpg", full: "c/fit/fit-26-full.jpg", id: "venice-x", name: "Venice X Black / Brown" },
   // fit-27: il ragazzo indossa gli XXL (non ancora sul sito): solo anteprima; quando gli XXL vanno online, mettere id del modello e togliere preview.
-  { img: "c/fit/fit-27.jpg", full: "c/fit/fit-27-full.jpg", name: "XXL", preview: true },
-  { img: "c/fit/fit-28.jpg", full: "c/fit/fit-28-full.jpg", id: "nose-26" },
-  { img: "c/fit/fit-29.jpg", full: "c/fit/fit-29-full.jpg", id: "nose-26" },
-  { img: "c/fit/fit-18.jpg", full: "c/fit/fit-18-full.jpg", id: "oslo-leonore", name: "Oslo Leonore Brown", preview: true },
-  { img: "c/fit/fit-21.jpg", full: "c/fit/fit-21-full.jpg", id: "virginia-square", name: "Virginia Square Silver", preview: true },
-  { img: "c/fit/fit-22.jpg", full: "c/fit/fit-22-full.jpg", id: "virginia-square", name: "Virginia Square Silver", preview: true },
+  { g: "wall", img: "c/fit/fit-27.jpg", full: "c/fit/fit-27-full.jpg", name: "XXL", preview: true },
+  { g: "hood", img: "c/fit/fit-28.jpg", full: "c/fit/fit-28-full.jpg", id: "nose-26" },
+  { g: "hood", img: "c/fit/fit-29.jpg", full: "c/fit/fit-29-full.jpg", id: "nose-26" },
+  { g: "bob", img: "c/fit/fit-18.jpg", full: "c/fit/fit-18-full.jpg", id: "oslo-leonore", name: "Oslo Leonore Brown", preview: true },
+  { g: "shaved", img: "c/fit/fit-21.jpg", full: "c/fit/fit-21-full.jpg", id: "virginia-square", name: "Virginia Square Silver", preview: true },
+  { g: "shaved", img: "c/fit/fit-22.jpg", full: "c/fit/fit-22-full.jpg", id: "virginia-square", name: "Virginia Square Silver", preview: true },
   { img: "c/fit/fit-24.jpg", full: "c/fit/fit-24-full.jpg", id: "goth-berlin", name: "Goth Berlin Black", preview: true },
   // 13 dic 2026 — frame vintage (flash, grana 7%), espansi con Firefly. In anteprima finché non si conferma il modello: poi mettere id/name e togliere preview.
   { img: "c/fit/fit-30.jpg", full: "c/fit/fit-30-full.jpg", id: "nogy-square", name: "Nogy Square" },
   { img: "c/fit/fit-31.jpg", full: "c/fit/fit-31-full.jpg", id: "undulance", name: "Undulance" },
   { img: "c/fit/fit-32.jpg", full: "c/fit/fit-32-full.jpg", id: "antwerpen", name: "Antwerpen" },
   // 25 dic 2026 — nuove foto fit. Con preview: true quelle dei modelli ancora in anteprima.
-  { img: "c/fit/fit-33.jpg", full: "c/fit/fit-33-full.jpg", id: "tokyo-26" },
-  { img: "c/fit/fit-34.jpg", full: "c/fit/fit-34-full.jpg", id: "tokyo" },
-  { img: "c/fit/fit-35.jpg", full: "c/fit/fit-35-full.jpg", id: "tokyo" },
-  { img: "c/fit/fit-36.jpg", full: "c/fit/fit-36-full.jpg", id: "racing-foam" },
-  { img: "c/fit/fit-37.jpg", full: "c/fit/fit-37-full.jpg", id: "virginia-x" },
+  { g: "beach", img: "c/fit/fit-33.jpg", full: "c/fit/fit-33-full.jpg", id: "tokyo-26" },
+  { g: "beach", img: "c/fit/fit-34.jpg", full: "c/fit/fit-34-full.jpg", id: "tokyo" },
+  { g: "beach", img: "c/fit/fit-35.jpg", full: "c/fit/fit-35-full.jpg", id: "tokyo" },
+  { g: "beach", img: "c/fit/fit-36.jpg", full: "c/fit/fit-36-full.jpg", id: "racing-foam" },
+  { g: "bob", img: "c/fit/fit-37.jpg", full: "c/fit/fit-37-full.jpg", id: "virginia-x" },
   { img: "c/fit/fit-38.jpg", full: "c/fit/fit-38-full.jpg", id: "jewi-square" },
   { img: "c/fit/fit-39.jpg", full: "c/fit/fit-39-full.jpg", id: "gotham-square", preview: true },
   { img: "c/fit/fit-40.jpg", full: "c/fit/fit-40-full.jpg", id: "oslo-leonore", preview: true },
-  { img: "c/fit/fit-41.jpg", full: "c/fit/fit-41-full.jpg", id: "jewi-square" },
-  { img: "c/fit/fit-42.jpg", full: "c/fit/fit-42-full.jpg", id: "jewi-square" },
-  { img: "c/fit/fit-43.jpg", full: "c/fit/fit-43-full.jpg", id: "tron" },
-  { img: "c/fit/fit-44.jpg", full: "c/fit/fit-44-full.jpg", id: "oslo-leonore", preview: true },
-  { img: "c/fit/fit-45.jpg", full: "c/fit/fit-45-full.jpg", id: "jewi-square" },
+  { g: "paris", img: "c/fit/fit-41.jpg", full: "c/fit/fit-41-full.jpg", id: "jewi-square" },
+  { g: "paris", img: "c/fit/fit-42.jpg", full: "c/fit/fit-42-full.jpg", id: "jewi-square" },
+  { g: "spikes", img: "c/fit/fit-43.jpg", full: "c/fit/fit-43-full.jpg", id: "tron" },
+  { g: "paris", img: "c/fit/fit-44.jpg", full: "c/fit/fit-44-full.jpg", id: "oslo-leonore", preview: true },
+  { g: "paris", img: "c/fit/fit-45.jpg", full: "c/fit/fit-45-full.jpg", id: "jewi-square" },
   // 25 dic 2026 — secondo gruppo. fit-46: modello da identificare, senza tag; quando si sa, mettere id.
   { img: "c/fit/fit-46.jpg", full: "c/fit/fit-46-full.jpg", id: "" },
-  { img: "c/fit/fit-47.jpg", full: "c/fit/fit-47-full.jpg", id: "racing-foam" },
-  { img: "c/fit/fit-48.jpg", full: "c/fit/fit-48-full.jpg", id: "venice-x" },
-  { img: "c/fit/fit-49.jpg", full: "c/fit/fit-49-full.jpg", id: "venice-x" },
+  { g: "beach", img: "c/fit/fit-47.jpg", full: "c/fit/fit-47-full.jpg", id: "racing-foam" },
+  { g: "pool", img: "c/fit/fit-48.jpg", full: "c/fit/fit-48-full.jpg", id: "venice-x" },
+  { g: "pool", img: "c/fit/fit-49.jpg", full: "c/fit/fit-49-full.jpg", id: "venice-x" },
   { img: "c/fit/fit-50.jpg", full: "c/fit/fit-50-full.jpg", id: "tokyo-x" },
-  { img: "c/fit/fit-51.jpg", full: "c/fit/fit-51-full.jpg", id: "tokyo" },
-  { img: "c/fit/fit-52.jpg", full: "c/fit/fit-52-full.jpg", id: "tokyo-26" },
-  { img: "c/fit/fit-53.jpg", full: "c/fit/fit-53-full.jpg", id: "tokyo" },
-  { img: "c/fit/fit-54.jpg", full: "c/fit/fit-54-full.jpg", id: "tokyo" }
+  { g: "beach", img: "c/fit/fit-51.jpg", full: "c/fit/fit-51-full.jpg", id: "tokyo" },
+  { g: "beach", img: "c/fit/fit-52.jpg", full: "c/fit/fit-52-full.jpg", id: "tokyo-26" },
+  { g: "beach", img: "c/fit/fit-53.jpg", full: "c/fit/fit-53-full.jpg", id: "tokyo" },
+  { g: "beach", img: "c/fit/fit-54.jpg", full: "c/fit/fit-54-full.jpg", id: "tokyo" }
 ];
 FITS = FITS.filter(function(f){ return PREVIEW || !f.preview; });   // le foto con preview: true si vedono solo con ?preview=1
 FITS.forEach(function(f){ var p = f.id && product(f.id); if (p && !p.fit) p.fit = f.img; });
@@ -475,16 +475,19 @@ function renderFits(){
   var m = document.getElementById("fitsTitle"); if (m) m.setAttribute("data-text", m.textContent);
 }
 
-/* Foto fit mescolate a ogni visita, senza due foto dello stesso modello una accanto all'altra. */
+/* Foto fit mescolate a ogni visita. Stesso occhiale o stesso gruppo (g = stessa persona o stesso shooting) restano ad almeno 4 posti di distanza. */
 function mixFits(src){
-  var best = null;
-  for (var t = 0; t < 40; t++) {
-    var a = src.slice();
-    for (var k = a.length - 1; k > 0; k--) { var r = Math.floor(Math.random() * (k + 1)), x = a[k]; a[k] = a[r]; a[r] = x; }
-    var bad = 0; for (k = 0; k < a.length; k++) { var nx = a[(k + 1) % a.length]; if ((a[k].id || a[k].name) === (nx.id || nx.name)) bad++; }
-    if (!best || bad < best.bad) best = { a: a, bad: bad }; if (!bad) break;
+  var a = src.slice(), n = a.length, k, r, x;
+  for (k = n - 1; k > 0; k--) { r = Math.floor(Math.random() * (k + 1)); x = a[k]; a[k] = a[r]; a[r] = x; }
+  function same(p, q){ var m = p.id || p.name; return (m && m === (q.id || q.name)) || (p.g && p.g === q.g); }
+  function cost(){ var c = 0; for (var i = 0; i < n; i++) for (var d = 1; d <= 3 && d < n; d++) if (same(a[i], a[(i + d) % n])) c += d === 1 ? 20 : 4 - d; return c; }
+  var best = cost();
+  for (var t = 0; t < 6000 && best > 0; t++) {   // scambia due foto a caso e tiene lo scambio solo se l'ordine non peggiora
+    k = Math.floor(Math.random() * n); r = Math.floor(Math.random() * n);
+    x = a[k]; a[k] = a[r]; a[r] = x; var c = cost();
+    if (c <= best) best = c; else { x = a[k]; a[k] = a[r]; a[r] = x; }
   }
-  return best.a;
+  return a;
 }
 
 /* ---------- FILTRI CATALOGO ---------- */
