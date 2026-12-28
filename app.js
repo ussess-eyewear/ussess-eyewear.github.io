@@ -61,6 +61,10 @@ var PRODUCTS = [
   { id: "nogy-square", name: "Nogy Square", price: 39.00, colors: [
       { c: "Black / Smoke", img: "p/nogy-square-smoke.jpg?v=2", gallery: ["p/nogy-square-smoke.jpg?v=2", "p/nogy-square-smoke-45.jpg?v=2", "p/nogy-square-smoke-folded.jpg"], stock: 3, sw: ["#141414", "#3a3d40"] },
       { c: "Black / Brown", img: "p/nogy-square-brown.jpg", gallery: ["p/nogy-square-brown.jpg", "p/nogy-square-brown-45.jpg?v=2"], stock: 2, sw: ["#141414", "#8a5a34"] } ] },
+  // 28 dic 2026 — Overale Square (da Shopify): frontali e 3/4 di Shopify. Stock dall'inventario del 27/11.
+  { id: "overale-square", name: "Overale Square", price: 33.90, colors: [
+      { c: "Black / Brown", img: "p/overale-square-black.jpg", gallery: ["p/overale-square-black.jpg", "p/overale-square-black-45.jpg"], stock: 2, sw: ["#141414", "#a8823c"] },
+      { c: "Brown / Brown", img: "p/overale-square-brown.jpg", gallery: ["p/overale-square-brown.jpg", "p/overale-square-brown-45.jpg"], stock: 2, sw: ["#7a4f42", "#a8823c"] } ] },
   // 13 dic 2026 — modelli ripresi dal vecchio Shopify (solo i colori disponibili con foto frontale).
   { id: "belgrade", name: "Belgrade", price: 26.90, colors: [   // 19/12: foto rifatte in alta risoluzione, di nuovo online
       { c: "Black / Smoke", img: "p/belgrade-black.jpg", gallery: ["p/belgrade-black.jpg", "p/belgrade-black-45.jpg"], stock: 2, sw: ["#141414", "#3a3d40"] },
@@ -272,8 +276,8 @@ var FITS = [
   { g: "spikes", img: "c/fit/fit-43.jpg", full: "c/fit/fit-43-full.jpg", id: "tron" },
   { g: "paris", img: "c/fit/fit-44.jpg", full: "c/fit/fit-44-full.jpg", id: "oslo-leonore", preview: true },
   { g: "paris", img: "c/fit/fit-45.jpg", full: "c/fit/fit-45-full.jpg", id: "jewi-square" },
-  // 25 dic 2026 — secondo gruppo. fit-46: modello da identificare, senza tag; quando si sa, mettere id.
-  { img: "c/fit/fit-46.jpg", full: "c/fit/fit-46-full.jpg", id: "" },
+  // 25 dic 2026 — secondo gruppo. fit-46 riconosciuta il 28 dic: Overale Square Brown.
+  { img: "c/fit/fit-46.jpg", full: "c/fit/fit-46-full.jpg", id: "overale-square", name: "Overale Square Brown" },
   { g: "beach", img: "c/fit/fit-47.jpg", full: "c/fit/fit-47-full.jpg", id: "racing-foam" },
   { g: "pool", img: "c/fit/fit-48.jpg", full: "c/fit/fit-48-full.jpg", id: "venice-x" },
   { g: "pool", img: "c/fit/fit-49.jpg", full: "c/fit/fit-49-full.jpg", id: "venice-x" },
@@ -516,7 +520,7 @@ var CAT = {
   sport:  ["tokyo-26","tokyo","tokyo-x","oslo-runner","racing-foam","oregon-mountains","oregon-wood","zurich","spidey","wien","alien-berlin",
            "disco-cycle","london-rider","tron-26","gotham-square","goth-berlin","nose-26","tron","bones-2","berlin-mask","undulance","round-miami","moscow","nice-fw","nice-tr"],
   cateye: ["milan-xl","brixton-main","venice-x","virginia-x","virginia","oslo-leonore","gotham-slim"],
-  square: ["brixton-x","jewi-square","square-milan","nogy-square","square-miami","square-rider","bruxelles-base","virginia-square"],
+  square: ["overale-square","brixton-x","jewi-square","square-milan","nogy-square","square-miami","square-rider","bruxelles-base","virginia-square"],
   oval:   ["belgrade","round-coyote-90","main-oslo","antwerpen","tokyo-wide","main-milan","round-berlin"]
 };
 function catOf(id){ for (var k in CAT) if (CAT[k].indexOf(id) >= 0) return k; return ""; }
