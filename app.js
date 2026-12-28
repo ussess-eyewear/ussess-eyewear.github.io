@@ -41,6 +41,13 @@ var PRODUCTS = [
       { c: "Turquoise / Blue Mirror", img: "p/oslo-runner-blue.jpg", gallery: ["p/oslo-runner-blue.jpg", "p/oslo-runner-blue-45.jpg"], stock: 2, sw: ["#1fa6b0", "#8fd3ef"] },
       { c: "Red / Rainbow Mirror", img: "p/oslo-runner-red.jpg", gallery: ["p/oslo-runner-red.jpg", "p/oslo-runner-red-45.jpg"], stock: 2, sw: ["#c8161c", "#e0508a"] },
       { c: "Silver / Pink", img: "p/oslo-runner-silver.jpg", gallery: ["p/oslo-runner-silver.jpg", "p/oslo-runner-silver-45.jpg"], stock: 1, sw: ["#e6e6e3", "#f2c4cc"] } ] },
+  // 28 dic 2026 — London (su Shopify "London Glass"). Stock dall'inventario del 27/11. Cloud: solo 3/4. Skin (1 pezzo) non inserito.
+  { id: "london", name: "London", price: 29.90, colors: [
+      { c: "Maculate Light", img: "p/london-maculate-light.jpg", gallery: ["p/london-maculate-light.jpg", "p/london-maculate-light-45.jpg", "p/london-maculate-light-side.jpg"], stock: 2, sw: ["#6b3a14", "#7f8a7a"] },
+      { c: "Maculate", img: "p/london-maculate.jpg", gallery: ["p/london-maculate.jpg", "p/london-maculate-45.jpg"], stock: 1, sw: ["#3a1c10", "#a5663c"] },
+      { c: "Orange", img: "p/london-orange.jpg", gallery: ["p/london-orange.jpg", "p/london-orange-45.jpg"], stock: 2, sw: ["#f58432", "#fbd2c8"] },
+      { c: "Purple", img: "p/london-purple.jpg", gallery: ["p/london-purple.jpg", "p/london-purple-45.jpg"], stock: 2, sw: ["#dcbce8", "#d9a3b8"] },
+      { c: "Cloud", img: "p/london-cloud-45.jpg", stock: 2, sw: ["#d3e2f1", "#5fb0e0"] } ] },
   { id: "main-oslo", name: "Main Oslo", price: 32.90, colors: [
       { c: "Black / Smoke", img: "p/main-oslo-black.jpg", gallery: ["p/main-oslo-black.jpg", "p/main-oslo-black-45.jpg"], stock: 1, sw: ["#141414", "#3a3a3a"] },
       { c: "Brown", img: "p/main-oslo-brown.jpg", gallery: ["p/main-oslo-brown.jpg", "p/main-oslo-brown-45.jpg"], stock: 1, sw: ["#8a6040", "#7a4a24"] },
@@ -286,10 +293,11 @@ var FITS = [
   { g: "beach", img: "c/fit/fit-52.jpg", full: "c/fit/fit-52-full.jpg", id: "tokyo-26" },
   { g: "beach", img: "c/fit/fit-53.jpg", full: "c/fit/fit-53-full.jpg", id: "tokyo" },
   { g: "beach", img: "c/fit/fit-54.jpg", full: "c/fit/fit-54-full.jpg", id: "tokyo" },
-  // 28 dic 2026 — Main Oslo (online) e London Glass (senza scheda: quando c'è, mettere id). full = taglio 1:1 per la scheda prodotto.
+  // 28 dic 2026 — Main Oslo (online) e London, ex London Glass (online). full = taglio 1:1 per la scheda prodotto.
   { img: "c/fit/fit-55.jpg", full: "c/fit/fit-55-full.jpg", id: "main-oslo", name: "Main Oslo Black" },
   { img: "c/fit/fit-56.jpg", full: "c/fit/fit-56-full.jpg", id: "main-oslo", name: "Main Oslo Black / Yellow" },
-  { img: "c/fit/fit-57.jpg", full: "c/fit/fit-57-full.jpg", id: "", name: "London Glass Orange" }
+  { img: "c/fit/fit-57.jpg", full: "c/fit/fit-57-full.jpg", id: "london", name: "London Orange" },
+  { img: "c/fit/fit-58.jpg", full: "c/fit/fit-58-full.jpg", id: "london", name: "London Maculate" }
 ];
 FITS = FITS.filter(function(f){ return PREVIEW || !f.preview; });   // le foto con preview: true si vedono solo con ?preview=1
 FITS.forEach(function(f){ var p = f.id && product(f.id); if (p && !p.fit) p.fit = f.img; });
@@ -508,7 +516,7 @@ function famOf(p, v){
   if (!v.c) return TONE[p.id] || null;
   var n = v.c.split("/")[0].toLowerCase();
   if (/black/.test(n)) return "black"; if (/silver|grey|gray|gunmetal/.test(n)) return "silver";
-  if (/brown|tortoise|caramel|coffee|maculate|wood/.test(n)) return "brown"; if (/blue/.test(n)) return "blue";
+  if (/brown|tortoise|caramel|coffee|maculate|wood/.test(n)) return "brown"; if (/blue|cloud/.test(n)) return "blue";
   if (/green|olive|aqua/.test(n)) return "green"; if (/gold/.test(n)) return "gold"; if (/red/.test(n)) return "red";
   if (/orange/.test(n)) return "orange"; if (/pink|purple|lilac/.test(n)) return "pink"; if (/cream|sand|white|beige/.test(n)) return "cream";
   return null;
@@ -519,7 +527,7 @@ var CATS = [["sport","Sport"],["cateye","Cat-eye"],["square","Square"],["oval","
 var CAT = {
   sport:  ["tokyo-26","tokyo","tokyo-x","oslo-runner","racing-foam","oregon-mountains","oregon-wood","zurich","spidey","wien","alien-berlin",
            "disco-cycle","london-rider","tron-26","gotham-square","goth-berlin","nose-26","tron","bones-2","berlin-mask","undulance","round-miami","moscow","nice-fw","nice-tr"],
-  cateye: ["milan-xl","brixton-main","venice-x","virginia-x","virginia","oslo-leonore","gotham-slim"],
+  cateye: ["london","milan-xl","brixton-main","venice-x","virginia-x","virginia","oslo-leonore","gotham-slim"],
   square: ["overale-square","brixton-x","jewi-square","square-milan","nogy-square","square-miami","square-rider","bruxelles-base","virginia-square"],
   oval:   ["belgrade","round-coyote-90","main-oslo","antwerpen","tokyo-wide","main-milan","round-berlin"]
 };
@@ -1114,6 +1122,7 @@ var STAGS = {
   "jewi-square": "chunky square wrap future gm balenciaga",
   "square-milan": "chunky square wrap sport future balenciaga",
   "oslo-runner": "wrap sport cycling future y2k balenciaga",
+  "london": "cateye oval chunky y2k",
   "main-oslo": "oval y2k", "oslo-leonore": "oval chunky cateye gm",
   "gotham-slim": "cateye wrap future", "gotham-square": "wrap sport future chunky y2k balenciaga",
   "tron-26": "wrap sport future alien y2k balenciaga", "goth-berlin": "wrap sport future chunky goth balenciaga",
