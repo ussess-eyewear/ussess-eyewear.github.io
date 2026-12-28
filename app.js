@@ -41,7 +41,7 @@ var PRODUCTS = [
       { c: "Turquoise / Blue Mirror", img: "p/oslo-runner-blue.jpg", gallery: ["p/oslo-runner-blue.jpg", "p/oslo-runner-blue-45.jpg"], stock: 2, sw: ["#1fa6b0", "#8fd3ef"] },
       { c: "Red / Rainbow Mirror", img: "p/oslo-runner-red.jpg", gallery: ["p/oslo-runner-red.jpg", "p/oslo-runner-red-45.jpg"], stock: 2, sw: ["#c8161c", "#e0508a"] },
       { c: "Silver / Pink", img: "p/oslo-runner-silver.jpg", gallery: ["p/oslo-runner-silver.jpg", "p/oslo-runner-silver-45.jpg"], stock: 1, sw: ["#e6e6e3", "#f2c4cc"] } ] },
-  { id: "main-oslo", name: "Main Oslo", price: 32.90, preview: true, colors: [
+  { id: "main-oslo", name: "Main Oslo", price: 32.90, colors: [
       { c: "Black / Smoke", img: "p/main-oslo-black.jpg", gallery: ["p/main-oslo-black.jpg", "p/main-oslo-black-45.jpg"], stock: 1, sw: ["#141414", "#3a3a3a"] },
       { c: "Brown", img: "p/main-oslo-brown.jpg", gallery: ["p/main-oslo-brown.jpg", "p/main-oslo-brown-45.jpg"], stock: 1, sw: ["#8a6040", "#7a4a24"] },
       { c: "Black / Yellow", img: "p/main-oslo-yellow.jpg", gallery: ["p/main-oslo-yellow.jpg", "p/main-oslo-yellow-45.jpg"], stock: 2, sw: ["#141414", "#f0b020"] } ] },
@@ -281,7 +281,11 @@ var FITS = [
   { g: "beach", img: "c/fit/fit-51.jpg", full: "c/fit/fit-51-full.jpg", id: "tokyo" },
   { g: "beach", img: "c/fit/fit-52.jpg", full: "c/fit/fit-52-full.jpg", id: "tokyo-26" },
   { g: "beach", img: "c/fit/fit-53.jpg", full: "c/fit/fit-53-full.jpg", id: "tokyo" },
-  { g: "beach", img: "c/fit/fit-54.jpg", full: "c/fit/fit-54-full.jpg", id: "tokyo" }
+  { g: "beach", img: "c/fit/fit-54.jpg", full: "c/fit/fit-54-full.jpg", id: "tokyo" },
+  // 28 dic 2026 — Main Oslo (online) e London Glass (senza scheda: quando c'è, mettere id). full = taglio 1:1 per la scheda prodotto.
+  { img: "c/fit/fit-55.jpg", full: "c/fit/fit-55-full.jpg", id: "main-oslo", name: "Main Oslo Black" },
+  { img: "c/fit/fit-56.jpg", full: "c/fit/fit-56-full.jpg", id: "main-oslo", name: "Main Oslo Black / Yellow" },
+  { img: "c/fit/fit-57.jpg", full: "c/fit/fit-57-full.jpg", id: "", name: "London Glass Orange" }
 ];
 FITS = FITS.filter(function(f){ return PREVIEW || !f.preview; });   // le foto con preview: true si vedono solo con ?preview=1
 FITS.forEach(function(f){ var p = f.id && product(f.id); if (p && !p.fit) p.fit = f.img; });
