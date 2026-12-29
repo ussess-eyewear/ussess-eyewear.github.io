@@ -108,15 +108,15 @@ var PRODUCTS = [
       { c: "Silver / Silver Mirror", img: "p/gotham-square-silvermirror-45.jpg", stock: 3, sw: ["#d9dadc", "#c9ccd0"] },
       { c: "Silver / Smoke", img: "p/gotham-square-silverblack-45.jpg", stock: 2, sw: ["#d9dadc", "#3a3a3a"] } ] },
   { id: "tron-26", name: "Tron 26", price: 33.90, preview: true, colors: [
-      { c: "Black / Smoke", img: "p/tron-26-black.jpg", gallery: ["p/tron-26-black.jpg", "p/tron-26-black-45.jpg"], stock: 2, sw: ["#121212", "#3a3a3a"] },
-      { c: "Brown / Smoke", img: "p/tron-26-brown.jpg", gallery: ["p/tron-26-brown.jpg", "p/tron-26-brown-45.jpg"], stock: 2, sw: ["#4a3226", "#3a3a3a"] },
-      { c: "Orange / Smoke", img: "p/tron-26-orange.jpg", gallery: ["p/tron-26-orange.jpg", "p/tron-26-orange-45.jpg"], stock: 2, sw: ["#e0401e", "#3a3a3a"] },
-      { c: "Transparent / Smoke", img: "p/tron-26-clear.jpg", gallery: ["p/tron-26-clear.jpg", "p/tron-26-clear-45.jpg"], stock: 2, sw: ["#e6eaee", "#3a3a3a"] } ] },
+      { c: "Black / Smoke", img: "p/tron-26-black.jpg?v=2", gallery: ["p/tron-26-black.jpg?v=2", "p/tron-26-black-45.jpg"], stock: 2, sw: ["#121212", "#3a3a3a"] },
+      { c: "Brown / Smoke", img: "p/tron-26-brown.jpg?v=2", gallery: ["p/tron-26-brown.jpg?v=2", "p/tron-26-brown-45.jpg"], stock: 2, sw: ["#4a3226", "#3a3a3a"] },
+      { c: "Orange / Smoke", img: "p/tron-26-orange.jpg?v=2", gallery: ["p/tron-26-orange.jpg?v=2", "p/tron-26-orange-45.jpg"], stock: 2, sw: ["#e0401e", "#3a3a3a"] },
+      { c: "Transparent / Smoke", img: "p/tron-26-clear.jpg?v=2", gallery: ["p/tron-26-clear.jpg?v=2", "p/tron-26-clear-45.jpg"], stock: 2, sw: ["#e6eaee", "#3a3a3a"] } ] },
   { id: "goth-berlin", name: "Goth Berlin", price: 33.90, preview: true, colors: [
-      { c: "Black / Smoke", img: "p/goth-berlin-black.jpg", gallery: ["p/goth-berlin-black.jpg", "p/goth-berlin-black-45.jpg"], stock: 2, sw: ["#121212", "#3a3a3a"] },
-      { c: "Silver / Silver Mirror", img: "p/goth-berlin-silver.jpg", gallery: ["p/goth-berlin-silver.jpg", "p/goth-berlin-silver-45.jpg"], stock: 2, sw: ["#c9cbce", "#a9adb1"] },
-      { c: "Orange / Gold Mirror", img: "p/goth-berlin-orange.jpg", gallery: ["p/goth-berlin-orange.jpg", "p/goth-berlin-orange-45.jpg"], stock: 2, sw: ["#e0601e", "#d6c21e"] },
-      { c: "Red / Smoke", img: "p/goth-berlin-red.jpg", gallery: ["p/goth-berlin-red.jpg", "p/goth-berlin-red-45.jpg"], stock: 1, sw: ["#b3121c", "#3a3a3a"] } ] },
+      { c: "Black / Smoke", img: "p/goth-berlin-black.jpg?v=2", gallery: ["p/goth-berlin-black.jpg?v=2", "p/goth-berlin-black-45.jpg"], stock: 2, sw: ["#121212", "#3a3a3a"] },
+      { c: "Silver / Silver Mirror", img: "p/goth-berlin-silver.jpg?v=2", gallery: ["p/goth-berlin-silver.jpg?v=2", "p/goth-berlin-silver-45.jpg?v=2"], stock: 2, sw: ["#c9cbce", "#a9adb1"] },
+      { c: "Orange / Gold Mirror", img: "p/goth-berlin-orange.jpg?v=2", gallery: ["p/goth-berlin-orange.jpg?v=2", "p/goth-berlin-orange-45.jpg"], stock: 2, sw: ["#e0601e", "#d6c21e"] },
+      { c: "Red / Smoke", img: "p/goth-berlin-red.jpg?v=2", gallery: ["p/goth-berlin-red.jpg?v=2", "p/goth-berlin-red-45.jpg?v=2"], stock: 1, sw: ["#b3121c", "#3a3a3a"] } ] },
   { id: "nose-26", name: "Nose 26", price: 33.90, colors: [
       { c: "Black / Smoke", img: "p/nose-26-black.jpg", gallery: ["p/nose-26-black.jpg", "p/nose-26-black-45.jpg"], stock: 1, sw: ["#141414", "#4a4f56"] },
       { c: "Brown", img: "p/nose-26-brown.jpg", gallery: ["p/nose-26-brown.jpg", "p/nose-26-brown-45.jpg"], stock: 2, sw: ["#6b3f1f", "#8a5a2b"] } ] },
@@ -126,9 +126,9 @@ var PRODUCTS = [
       { c: "Black / Rainbow Mirror", img: "p/racing-foam-rainbow.jpg", gallery: ["p/racing-foam-rainbow.jpg", "p/racing-foam-rainbow-45.jpg"], stock: 1, sw: ["#141414", "#f07a5a"] },
       { c: "Lime / Rainbow Mirror", img: "p/racing-foam-lime.jpg", gallery: ["p/racing-foam-lime.jpg", "p/racing-foam-lime-45.jpg"], stock: 2, sw: ["#b5e61e", "#2aa0a0"] } ] },
   { id: "virginia-square", name: "Virginia Square", price: 45.90, preview: true, colors: [
-      { c: "Black / Smoke", img: "p/virginia-square-black.jpg", gallery: ["p/virginia-square-black.jpg", "p/virginia-square-black-45.jpg"], stock: 2, sw: ["#141414", "#3a3a3a"] },
-      { c: "Silver / Clear", img: "p/virginia-square-silver.jpg", gallery: ["p/virginia-square-silver.jpg", "p/virginia-square-silver-45.jpg"], stock: 2, sw: ["#c9cbce", "#e6ebd6"] },
-      { c: "Black / Amber", img: "p/virginia-square-amber.jpg", gallery: ["p/virginia-square-amber.jpg", "p/virginia-square-amber-45.jpg"], stock: 2, sw: ["#141414", "#b07a2a"] } ] },
+      { c: "Black / Smoke", img: "p/virginia-square-black.jpg?v=2", gallery: ["p/virginia-square-black.jpg?v=2", "p/virginia-square-black-45.jpg"], stock: 2, sw: ["#141414", "#3a3a3a"] },
+      { c: "Silver / Clear", img: "p/virginia-square-silver.jpg?v=2", gallery: ["p/virginia-square-silver.jpg?v=2", "p/virginia-square-silver-45.jpg"], stock: 2, sw: ["#c9cbce", "#e6ebd6"] },
+      { c: "Black / Amber", img: "p/virginia-square-amber.jpg?v=2", gallery: ["p/virginia-square-amber.jpg?v=2", "p/virginia-square-amber-45.jpg"], stock: 2, sw: ["#141414", "#b07a2a"] } ] },
   { id: "round-berlin",   name: "Round Berlin",   price: 39.90, colors: [
       { c: "Silver / Silver Mirror", img: "p/round-berlin-silver.jpg",       gallery: ["p/round-berlin-silver.jpg", "p/round-berlin-silver-45.jpg"],             stock: 1, sw: ["#c9cbcd", "#a9adb1"] },
       { c: "Red / Brown",            img: "p/round-berlin-red.jpg",          gallery: ["p/round-berlin-red.jpg", "p/round-berlin-red-45.jpg"],                   stock: 1, sw: ["#8e1c1c", "#d9a88e"] },
@@ -219,8 +219,17 @@ var PRODUCTS = [
       { c: "Grey",       img: "p/main-milan-grey.jpg", stock: 1, sw: ["#9b989a", "#d9d9d9"] },
       { c: "Aquamarine", img: "p/main-milan-aqua.jpg", stock: 1, sw: ["#b9d1c6", "#c9a79a"] } ] },
   { id: "tron",           name: "Tron",           price: 33.90, colors: [{ c: null, img: "p/cycle.jpg", stock: 1 }] },
-  { id: "disco-cycle",    name: "Disco Cycle",    price: 19.90, was: 24.90, colors: [{ c: null, img: "p/disco-cycle.jpg", stock: 1 }] },
-  { id: "london-rider",   name: "London Rider",   price: 29.90, colors: [{ c: null, img: "p/enzo-line.jpg", stock: 1 }] }
+  { id: "disco-cycle",    name: "Disco Cycle",    price: 19.90, was: 24.90, liveColors: [{ c: null, img: "p/disco-cycle.jpg", stock: 1 }], colors: [
+      { c: "Black", img: "p/disco-cycle-black-45.jpg", stock: 0, sw: ["#141414", "#3b4a4e"] },
+      { c: "Black / Silver Mirror", img: "p/disco-cycle-mirror-45.jpg", stock: 1, sw: ["#141414", "#b9bcc0"] },
+      { c: "Brown", img: "p/disco-cycle-brown-45.jpg", stock: 2, sw: ["#4a2e18", "#7a4a24"] },
+      { c: "Pink", img: "p/disco-cycle-pink-45.jpg", stock: 3, sw: ["#e8476a", "#f6b6c2"] },
+      { c: "Purple / Blue", img: "p/disco-cycle-cold-45.jpg", stock: 3, sw: ["#a03ab8", "#4f82e6"] } ] },
+  { id: "london-rider",   name: "London Rider",   price: 29.90, liveColors: [{ c: null, img: "p/enzo-line.jpg", stock: 1 }], colors: [
+      { c: "Black / Smoke", img: "p/london-rider-black-45.jpg", stock: 3, sw: ["#141414", "#3a3a3a"] },
+      { c: "Dark Brown / Orange", img: "p/london-rider-black-brown-45.jpg", stock: 1, sw: ["#2e1c16", "#b5662a"] },
+      { c: "Coffee / Pink", img: "p/london-rider-coffee-45.jpg", stock: 1, sw: ["#c2934f", "#eed3c6"] },
+      { c: "Bronze / Smoke", img: "p/london-rider-bronze-45.jpg", stock: 0, sw: ["#7d706b", "#3a3a3a"] } ] }
 ];
 // ANTEPRIMA: i modelli con preview: true (e le liveColors) si vedono solo aprendo il sito con ?preview=1 (resta attiva nella sessione; ?preview=0 la spegne).
 var PREVIEW = (function(){ try { var q = location.search;
