@@ -220,7 +220,7 @@ var PRODUCTS = [
       { c: "Aquamarine", img: "p/main-milan-aqua.jpg", stock: 1, sw: ["#b9d1c6", "#c9a79a"] } ] },
   { id: "tron",           name: "Tron",           price: 33.90, colors: [{ c: null, img: "p/tron-front.jpg", gallery: ["p/tron-front.jpg", "p/cycle.jpg"], stock: 1 }] },
   { id: "disco-cycle",    name: "Disco Cycle",    price: 19.90, was: 24.90, colors: [
-      { c: "Black", img: "p/disco-cycle-black-45.jpg", stock: 0, sw: ["#141414", "#3b4a4e"] },
+      { c: "Black", img: "p/disco-cycle-black.jpg", gallery: ["p/disco-cycle-black.jpg", "p/disco-cycle-black-45.jpg"], stock: 0, sw: ["#141414", "#3b4a4e"] },
       { c: "Black / Silver Mirror", img: "p/disco-cycle-mirror-45.jpg", stock: 1, sw: ["#141414", "#b9bcc0"] },
       { c: "Brown", img: "p/disco-cycle-brown-45.jpg", stock: 2, sw: ["#4a2e18", "#7a4a24"] },
       { c: "Pink", img: "p/disco-cycle-pink-45.jpg", stock: 3, sw: ["#e8476a", "#f6b6c2"] },
