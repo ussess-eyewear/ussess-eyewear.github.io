@@ -69,7 +69,7 @@ function load(){
   }
   try { var c = JSON.parse(sessionStorage.getItem(RK)); if (c && Date.now() - c.at < 12e4) return got = Promise.resolve(clean(c.l)); } catch(e){}
   return got = fetch(REV_URL).then(function(r){ return r.json(); }).then(function(j){
-    var l = clean(j.recensioni); try { sessionStorage.setItem(RK, JSON.stringify({ at: Date.now(), l: l })); } catch(e){} return l; });
+    var l = clean(j.recensioni); try { sessionStorage.setItem(RK, JSON.stringify({ at: Date.now(), l: l })); localStorage.setItem(RK, JSON.stringify(l)); } catch(e){} return l; });
 }
 var FOTO = {};
 function foto(id){ return FOTO[id] || (FOTO[id] = fetch(REV_URL + "?foto=" + encodeURIComponent(id)).then(function(r){ return r.json(); }).then(function(j){
@@ -78,7 +78,7 @@ function photos(root){ root.querySelectorAll("img[data-foto]").forEach(function(
 
 /* ---------- home ---------- */
 function home(l){
-  var a = $("fits"); if (!a) return;
+  var a = $("fits"); if (!a) return function(){};
   var s = document.createElement("section"), all = location.hash === "#recensioni"; s.className = "rv"; s.id = "recensioni";
   function draw(){
     s.innerHTML = l.length ? '<div class="rv-h"><div><h2 class="rv-dyn">' + t("h") + '</h2><div class="rv-avg">' + stars(mean(l)) + "<b>" + num(mean(l)) + "</b>" + count(l) + '</div></div><a class="rv-btn" href="' + writeURL() + '">' + t("write") + '</a></div><div class="rv-l' + (all ? " all" : "") + '" tabindex="0" aria-label="' + t("h") + '">' + (all ? l : l.slice(0, 3)).map(card).join("") + "</div>" + foot() +
@@ -90,7 +90,10 @@ function home(l){
   s.addEventListener("click", function(e){ if (e.target.closest(".rv-more button")) { all = !all; draw(); var b = s.querySelector(".rv-more button"); if (b) b.focus({ preventScroll: true }); if (!all) s.scrollIntoView(); } });
   function jump(){ if (location.hash === "#recensioni") { all = true; draw(); s.scrollIntoView(); } }
   jump(); addEventListener("hashchange", jump);
-  // foto dei clienti approvate per la galleria Fit
+  return function(x){ l = x; draw(); jump(); fits(l); };   // arrivano le recensioni aggiornate
+}
+// foto dei clienti approvate per la galleria Fit
+function fits(l){
   var fl = l.filter(function(r){ return r.fit && r.p; }).slice(0, 12);
   if (fl.length) Promise.all(fl.map(function(r){ return foto(r.id).then(function(u){ return { img: u, id: product(r.m) ? r.m : undefined }; }, function(){ return null; }); })).then(function(x){
     x = x.filter(Boolean); var st = $("fitStrip"); if (!x.length || !st) return;
@@ -176,7 +179,12 @@ document.addEventListener("DOMContentLoaded", function(){
   form();
   if (!REV_URL && !PREVIEW) return;   // non ancora attivo: il sito resta com'è
   policy(); var fill = menu();
-  if ($("fits") || $("pd")) load().catch(function(){ return []; }).then(function(l){ home(l); prod(l); if (fill) fill(); });
+  if ($("fits") || $("pd")) {
+    // la sezione compare subito, con le ultime recensioni viste; Google risponde in 1-3 secondi e la aggiorna
+    var old = []; if (REV_URL) try { old = clean(JSON.parse(localStorage.getItem(RK))).map(function(r){ return Object.assign({}, r, { p: false }); }); } catch(e){}
+    var set = home(old);
+    load().then(function(l){ set(l); prod(l); if (fill) fill(); }, function(){});
+  }
   else if (fill) { var b = document.querySelector(".site-header .ibtn"); if (b) b.addEventListener("click", fill); }
 });
 })();
