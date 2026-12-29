@@ -662,6 +662,7 @@ function heroVideo(){
 var PROMOS = [
   { h: "df5ff3a7e05645b1b09c239b20f2d345fdaf8592da44ac0829794c9ac1e02b8f", pct: 10, until: null },
   { h: "fef55b959709ae24fea17096e3f9dcee8d0ce31425e724016b16109740dca659", pct: 15, until: null },
+  { h: "afca5d22ebc7293582d02af437f99a1ad053a0b1b23cdd4c1fcb59422900c10f", pct: 10, until: null },   // ringraziamento recensioni, solo via email
   { h: "607c3a5337a650fa32f14c2f28cc41d930d5eb44609c05b8b57c368bd41ffa44", pct: 25, until: 1801436400000 }   // fino al 31/01/2027
 ];
 var PKEY = "ussess_promo_v1", memPromo = null;

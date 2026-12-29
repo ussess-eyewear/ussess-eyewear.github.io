@@ -1,0 +1,56 @@
+@charset "UTF-8";
+/* USSESS — recensioni (sezione in home, prodotto, menu, modulo) */
+.st{display:inline-flex; gap:2px; vertical-align:middle; position:relative;}
+.st svg{width:14px; height:14px; fill:currentColor; flex:none;} .st .o{opacity:.25;}
+.st > .st{position:absolute; left:0; top:0; overflow:hidden;}
+.vh{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
+.rv{border-top:1px solid var(--line); padding-block:44px 40px;}
+.rv-dyn{font-family:var(--dyn); font-weight:900; font-style:italic; font-stretch:125%; font-variation-settings:"wdth" 125; letter-spacing:-.035em; text-transform:uppercase; line-height:1; margin:0;}
+.rv h2{font-size:clamp(28px,5vw,46px);}
+.rv-h{display:flex; flex-wrap:wrap; gap:16px 28px; align-items:flex-end; justify-content:space-between; padding:0 var(--gut-r) 22px var(--gut-l);}
+.rv-avg{display:flex; gap:9px; align-items:center; margin:11px 0 0; color:var(--muted); font-size:14px;} .rv-avg b{color:var(--fg); font-size:16px;} .rv-avg .st{color:var(--fg);}
+.rv-btn{display:flex; align-items:center; justify-content:center; min-height:48px; padding:0 22px; border:1px solid var(--fg); background:none; color:var(--fg); font-size:14px; font-weight:600; cursor:pointer; transition:background .2s,color .2s;}
+.rv-btn:hover,.rv-btn.full{background:var(--fg); color:#0d0d0d;} .rv-btn.full:hover{background:#fff;} .rv-btn[disabled]{opacity:.5; cursor:default;}
+.rv-l{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; border-block:1px solid var(--line);} .rv-l::-webkit-scrollbar{display:none;}
+.rv-c{flex:0 0 82%; min-width:0; scroll-snap-align:start; padding:20px; border-right:1px solid var(--line); display:flex; flex-direction:column; gap:14px;}
+.rv-top{display:flex; gap:12px; align-items:center;} .rv-top img{width:64px; height:64px; object-fit:contain; background:#fff; flex:none;} .rv-top b{display:block; font-weight:600; margin-bottom:2px;} a.rv-top:hover b{text-decoration:underline; text-underline-offset:3px;}
+.rv-c p{margin:0; color:#dcdbd5; overflow-wrap:anywhere; white-space:pre-line;} .rv-ph{width:100%; aspect-ratio:4/3; object-fit:cover; background:#1b1b1b;}
+.rv-f{margin-top:auto; font-size:13px; color:var(--muted);} .rv-f span{color:var(--fg);}
+.rv-fl{display:inline-block; width:18px; height:13.5px; object-fit:cover; margin-right:8px; vertical-align:-2px;}
+.rv-more{display:flex; flex-direction:column; align-items:center; gap:8px; padding-top:24px; font-size:13px; color:var(--muted);}
+.rv-more button{width:48px; height:48px; border-radius:50%; border:1px solid #555; background:none; color:var(--fg); font-size:22px; line-height:1; cursor:pointer;}
+.rv-note{color:var(--muted); font-size:13px; margin:0; padding:14px var(--gut-r) 0 var(--gut-l);} .rv-note a{text-decoration:underline; text-underline-offset:3px;}
+.rv-zero{padding:0 var(--gut-r) 0 var(--gut-l);} .rv-zero p{margin:12px 0 18px; color:#dcdbd5;} .rv-zero .rv-btn{display:inline-flex;}
+@media (min-width:760px){ .rv-c{flex-basis:33.3334%; padding:26px 24px;} .rv-l.all{flex-wrap:wrap;} .rv-l.all .rv-c{border-bottom:1px solid var(--line); margin-bottom:-1px;} }
+@media (max-width:759px){ .rv-l.all{flex-direction:column;} .rv-l.all .rv-c{border-right:0; border-bottom:1px solid var(--line);} .rv-l.all .rv-c:last-child{border-bottom:0;} }
+/* riga sotto il prezzo */
+.pd-rate{display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:14px;} .pd-rate u{text-underline-offset:4px;}
+/* tendina nel menu */
+.drawer{overflow-y:auto;}
+.drawer .d-rev{border-bottom:1px solid var(--line);}
+.drawer .d-rev summary{list-style:none; cursor:pointer; font-size:22px; letter-spacing:1px; padding:16px 0; display:flex; align-items:center;} .drawer .d-rev summary::-webkit-details-marker{display:none;}
+.drawer .d-rev summary small{display:inline-flex; gap:5px; align-items:center; font-size:13px; letter-spacing:0; color:var(--muted); margin-left:10px;}
+.drawer .d-rev summary::after{content:""; margin-left:auto; width:9px; height:9px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg) translateY(-3px); transition:transform .2s;}
+.drawer .d-rev[open] summary::after{transform:rotate(-135deg) translateY(-3px);}
+.d-min{display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin-right:-22px; padding-right:22px;} .d-min::-webkit-scrollbar{display:none;}
+.d-min article{flex:0 0 200px; scroll-snap-align:start; background:#1f1f1f; padding:14px; font-size:13px;}
+.d-min p{margin:8px 0; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere;} .d-min small{font-size:13px; color:var(--muted);}
+.drawer .d-rev a{border:0; letter-spacing:0;} .drawer .d-rev a.rv-btn{font-size:14px; padding:0 14px; margin-top:12px; border:1px solid var(--fg);} .drawer .d-rev a.d-all{display:block; font-size:14px; padding:13px 0 18px; text-decoration:underline; text-underline-offset:4px;}
+.drawer .d-rev:not(:has(.d-all)) a.rv-btn{margin-bottom:18px;}
+/* modulo */
+.rf label,.rf legend{text-transform:none; letter-spacing:.2px; color:var(--fg);}
+.rv,#recensioni{scroll-margin-top:96px;}
+.rf{max-width:640px; margin:0 auto; padding:36px var(--gut-r) 70px var(--gut-l);} .rf h1{font-size:clamp(32px,8vw,54px);} .rf .in{color:#cfcec9; margin:12px 0 0;}
+.rf fieldset{border:0; margin:32px 0 0; padding:0; min-width:0;} .rf legend,.rf .rf-lb{font-weight:600; font-size:16px; padding:0; margin-bottom:12px; display:block;} .rf .rf-lb small{font-weight:400; font-size:13px; color:var(--muted);}
+.rf .f{margin-top:26px;} .rf .two{display:grid; gap:18px;} @media(min-width:700px){.rf .two{grid-template-columns:1fr 1fr; align-items:end;}}
+.rf input[type=text],.rf input[type=email],.rf input[type=search],.rf textarea,.rf select{width:100%; min-height:50px; background:#1a1a1a; border:1px solid #444; color:var(--fg); padding:13px; font:inherit; font-size:16px; border-radius:0; letter-spacing:0;}
+.rf-m{display:grid; grid-template-columns:repeat(3,1fr); gap:12px 8px; max-height:390px; overflow-y:auto; margin-top:10px; padding:3px; scrollbar-width:thin; scrollbar-color:#444 transparent;} @media(min-width:700px){.rf-m{grid-template-columns:repeat(4,1fr);}}
+.rf-m label{cursor:pointer; font-size:13px; text-align:center; line-height:1.3; position:relative;} .rf-m img,.rf-m .none{width:100%; aspect-ratio:1; object-fit:contain; background:#fff; margin-bottom:6px; opacity:.6; transition:opacity .2s;} .rf-m .none{display:grid; place-items:center; background:#1f1f1f; font-size:26px; opacity:1;}
+.rf-m input:checked + *{opacity:1; outline:2px solid var(--fg); outline-offset:1px;} .rf-m input:focus-visible + *{outline:2px solid #fff; outline-offset:1px;}
+.rf-s{display:flex; flex-direction:row-reverse; justify-content:flex-end;} .rf-s label{cursor:pointer; padding:4px 5px 4px 0; position:relative;} .rf-s svg{width:42px; height:42px; fill:#3a3a3a; display:block; transition:fill .15s;}
+.rf-s input:checked ~ label svg{fill:var(--fg);} @media(hover:hover){.rf-s label:hover svg,.rf-s label:hover ~ label svg{fill:var(--fg);}} .rf-s input:focus-visible + label{outline:2px solid #fff;}
+.rf-v{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;} .rf-v label{position:relative;} .rf-v span{display:grid; place-items:center; min-height:48px; border:1px solid #444; cursor:pointer; font-size:14px;} .rf-v input:checked + span{background:var(--fg); color:#0d0d0d;} .rf-v input:focus-visible + span{outline:2px solid #fff;}
+.rf-u{display:flex; align-items:center; gap:14px; border:1px dashed #555; padding:14px; cursor:pointer; min-height:56px; font-size:14px; position:relative;} .rf-u img{width:64px; height:64px; object-fit:cover;} .rf-u:focus-within{outline:2px solid #fff;}
+.rf-k{display:flex; gap:12px; margin-top:14px; font-size:14px; color:#cfcec9; cursor:pointer;} .rf-k input{width:22px; height:22px; flex:none; margin:0; accent-color:#e8e2d4;} .rf-k.big{margin:28px 0 8px;} .rf-k a,.rf .hint a{text-decoration:underline; text-underline-offset:3px;}
+.rf .hint{margin:9px 0 0; font-size:13px; color:var(--muted);} .rf .hint b{color:var(--fg);} .rf-e{color:#ff9d8a; min-height:1.5em; margin:8px 0;} .rf .rv-btn{width:100%;}
+.rf-t{position:absolute; left:-9999px;}
