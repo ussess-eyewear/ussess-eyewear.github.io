@@ -102,11 +102,11 @@ var PRODUCTS = [
       { c: "Black / Smoke", img: "p/gotham-slim-black.jpg", gallery: ["p/gotham-slim-black.jpg", "p/gotham-slim-black-45.jpg"], stock: 1, sw: ["#141414", "#3a3a3a"] },
       { c: "Silver / Silver Mirror", img: "p/gotham-slim-silver.jpg", gallery: ["p/gotham-slim-silver.jpg", "p/gotham-slim-silver-45.jpg"], stock: 2, sw: ["#bdbfc2", "#c9ccd0"] },
       { c: "Bronze / Silver Mirror", img: "p/gotham-slim-bronze.jpg", gallery: ["p/gotham-slim-bronze.jpg", "p/gotham-slim-bronze-45.jpg"], stock: 3, sw: ["#6e6560", "#c9ccd0"] } ] },
-  { id: "gotham-square", name: "Gotham Square", price: 39.90, preview: true, colors: [
-      { c: "Black / Smoke", img: "p/gotham-square-black-45.jpg", stock: 3, sw: ["#141414", "#3a3a3a"] },
+  { id: "gotham-square", name: "Gotham Square", price: 39.90, colors: [
+      { c: "Black / Smoke", img: "p/gotham-square-black.jpg", gallery: ["p/gotham-square-black.jpg", "p/gotham-square-black-45.jpg"], stock: 3, sw: ["#141414", "#3a3a3a"] },
       { c: "Black / Silver Mirror", img: "p/gotham-square-blackmirror-45.jpg", stock: 1, sw: ["#141414", "#c9ccd0"] },
-      { c: "Silver / Silver Mirror", img: "p/gotham-square-silvermirror-45.jpg", stock: 3, sw: ["#d9dadc", "#c9ccd0"] },
-      { c: "Silver / Smoke", img: "p/gotham-square-silverblack-45.jpg", stock: 2, sw: ["#d9dadc", "#3a3a3a"] } ] },
+      { c: "Silver / Silver Mirror", img: "p/gotham-square-silvermirror.jpg", gallery: ["p/gotham-square-silvermirror.jpg", "p/gotham-square-silvermirror-45.jpg"], stock: 3, sw: ["#d9dadc", "#c9ccd0"] },
+      { c: "Silver / Smoke", img: "p/gotham-square-silverblack.jpg", gallery: ["p/gotham-square-silverblack.jpg", "p/gotham-square-silverblack-45.jpg"], stock: 2, sw: ["#d9dadc", "#3a3a3a"] } ] },
   { id: "tron-26", name: "Tron 26", price: 33.90, colors: [
       { c: "Black / Smoke", img: "p/tron-26-black.jpg?v=2", gallery: ["p/tron-26-black.jpg?v=2", "p/tron-26-black-45.jpg"], stock: 2, sw: ["#121212", "#3a3a3a"] },
       { c: "Brown / Smoke", img: "p/tron-26-brown.jpg?v=2", gallery: ["p/tron-26-brown.jpg?v=2", "p/tron-26-brown-45.jpg"], stock: 2, sw: ["#4a3226", "#3a3a3a"] },
@@ -285,7 +285,7 @@ var FITS = [
   { g: "beach", img: "c/fit/fit-36.jpg", full: "c/fit/fit-36-full.jpg", id: "racing-foam" },
   { g: "bob", img: "c/fit/fit-37.jpg", full: "c/fit/fit-37-full.jpg", id: "virginia-x" },
   { img: "c/fit/fit-38.jpg", full: "c/fit/fit-38-full.jpg", id: "jewi-square" },
-  { img: "c/fit/fit-39.jpg", full: "c/fit/fit-39-full.jpg", id: "gotham-square", preview: true },
+  { img: "c/fit/fit-39.jpg", full: "c/fit/fit-39-full.jpg", id: "gotham-square" },
   { img: "c/fit/fit-40.jpg", full: "c/fit/fit-40-full.jpg", id: "oslo-leonore" },
   { g: "paris", img: "c/fit/fit-41.jpg", full: "c/fit/fit-41-full.jpg", id: "jewi-square" },
   { g: "paris", img: "c/fit/fit-42.jpg", full: "c/fit/fit-42-full.jpg", id: "jewi-square" },
