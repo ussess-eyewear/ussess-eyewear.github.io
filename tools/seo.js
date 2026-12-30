@@ -22,8 +22,8 @@ if (!PRODUCTS.length) throw new Error("Nessun prodotto trovato");
 
 /* vecchi nomi Shopify -> modello di oggi (solo corrispondenze certe) */
 const ALIAS = { "square-jewi": "jewi-square", "tron-25": "tron-26", "nouse-25": "nose-26", "nose-25": "nose-26", "tallin-volt": "tokyo", "tokyo-volt": "tokyo", "tokyo-25": "tokyo-26",
-  "nice-tr-copia": "nice-fw", "oregon-mountains-wood-grains": "oregon-wood", "ow-square-miami": "square-miami" };
-const PAGES = { "collections/all": "", "collections/best-sellers": "", "collections/frontpage": "", "collections/2026": "", "collections/cyber-punk": "", "pages/product": "", "pages/chi-siamo": "", "password": "",
+  "nice-tr-copia": "nice-fw", "oregon-mountains-wood-grains": "oregon-wood", "ow-square-miami": "square-miami", "london-glass": "london", "square-gotham": "gotham-square" };
+const PAGES = { "collections/all": "", "collections/best-sellers": "", "collections/frontpage": "", "collections/2026": "", "collections/cyber-punk": "", "collections/futures": "", "pages/product": "", "pages/chi-siamo": "", "password": "",
   "pages/contact": "contatti.html", "policies/terms-of-service": "policy.html", "policies/refund-policy": "policy.html", "policies/shipping-policy": "policy.html", "policies/privacy-policy": "policy.html" };
 
 const GEN = ["products", "en", "collections", "pages", "policies", "password"];
