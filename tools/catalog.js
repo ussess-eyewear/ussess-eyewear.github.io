@@ -23,7 +23,7 @@ PRODUCTS.filter(p => !p.preview && p.price != null).forEach(p => {
       p.id + "_" + ci, p.id, title, desc,
       v.stock > 0 ? "in stock" : "out of stock", "new",
       (was ? p.was : p.price).toFixed(2) + " EUR", was ? p.price.toFixed(2) + " EUR" : "",
-      SITE + "product.html?id=" + encodeURIComponent(p.id) + "&c=" + ci,
+      SITE + "products/" + encodeURIComponent(p.id) + "/?c=" + ci,
       SITE + v.img, gal, "USSESS", v.c || "", "178"
     ].map(q).join(","));
   });

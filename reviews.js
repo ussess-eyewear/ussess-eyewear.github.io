@@ -103,8 +103,8 @@ function fits(l){
 /* ---------- pagina prodotto: sotto il prezzo e in fondo ---------- */
 function prod(l){
   var root = $("pd"); if (!root) return;
-  var id = new URLSearchParams(location.search).get("id"); l = l.filter(function(r){ return r.m === id; }); if (!l.length) return;
-  function rate(){ var pr = root.querySelector(".pd-price"); if (pr && !root.querySelector(".pd-rate")) pr.insertAdjacentHTML("afterend", '<a class="pd-rate" href="#recensioni">' + stars(mean(l)) + "<u>" + count(l) + "</u></a>"); }
+  var id = window.PRODUCT_ID || new URLSearchParams(location.search).get("id"); l = l.filter(function(r){ return r.m === id; }); if (!l.length) return;
+  function rate(){ var pr = root.querySelector(".pd-price"); if (pr && !root.querySelector(".pd-rate")) pr.insertAdjacentHTML("afterend", '<a class="pd-rate" href="' + location.pathname + location.search + '#recensioni">' + stars(mean(l)) + "<u>" + count(l) + "</u></a>"); }
   rate(); new MutationObserver(rate).observe(root, { childList: true });   // cambiando colore la scheda si ridisegna
   var s = document.createElement("section"); s.className = "rv"; s.id = "recensioni";
   s.innerHTML = '<div class="rv-h"><h2 class="rv-dyn">' + t("who") + '</h2><a class="rv-btn" href="' + writeURL(id) + '">' + t("write") + '</a></div><div class="rv-l" tabindex="0" aria-label="' + t("h") + '">' + l.map(card).join("") + "</div>" + foot();

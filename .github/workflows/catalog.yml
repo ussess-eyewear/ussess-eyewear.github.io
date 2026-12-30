@@ -1,12 +1,13 @@
-# Rigenera catalog.csv (catalogo Meta) quando cambiano i prodotti in app.js.
+# Rigenera catalog.csv (catalogo Meta), le pagine prodotto e la sitemap per Google quando cambiano prodotti o testi.
 name: Catalogo Meta
 on:
   push:
     branches: [main]
-    paths: [app.js, tools/catalog.js]
+    paths: [app.js, i18n.js, product.html, tools/catalog.js, tools/seo.js]
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 jobs:
   catalog:
     runs-on: ubuntu-latest
@@ -15,9 +16,16 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: node tools/catalog.js
-      - name: Salva catalog.csv se è cambiato
+      - run: node tools/seo.js
+      - name: Salva i file generati se sono cambiati
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add catalog.csv
-          git diff --cached --quiet || (git commit -m "Catalogo Meta aggiornato" && git push)
+          git add -A catalog.csv sitemap.xml products en collections pages policies password
+          if ! git diff --cached --quiet; then
+            git commit -m "Catalogo Meta e pagine Google aggiornati"
+            git push
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          fi

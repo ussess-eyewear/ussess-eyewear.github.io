@@ -926,7 +926,8 @@ var TAGS = {
   "17": [{ id: "virginia-x",   ci: 0, x: 82, y: 82 }]
 };
 var LB_IDS = ["brixton-main", "square-milan", "venice-x", "wien", "virginia-x"];
-function pdURL(id, ci){ return "product.html?id=" + encodeURIComponent(id) + (ci ? "&c=" + ci : ""); }
+// Ogni modello online ha la sua pagina /products/<id>/ (generata da tools/seo.js); product.html?id= resta valido per i vecchi link e per l'anteprima.
+function pdURL(id, ci){ var p = product(id); return p && !p.preview ? "products/" + encodeURIComponent(p.id) + "/" + (ci ? "?c=" + ci : "") : "product.html?id=" + encodeURIComponent(id) + (ci ? "&c=" + ci : ""); }
 var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 7.5-6.2 1.6L10 19z"/></svg>';
 function tagFigures(root){
   (root || document).querySelectorAll("img[src*='pitstop-']").forEach(function(img){
@@ -1015,10 +1016,11 @@ function specHTML(id){
 }
 function renderProduct(){
   var root = document.getElementById("pd"); if (!root) return;
-  var q = new URLSearchParams(location.search), p = product(q.get("id"));
+  var q = new URLSearchParams(location.search), p = product(window.PRODUCT_ID || q.get("id"));
   if (!p) { root.innerHTML = '<p class="pd-miss">' + T("pd.missing") + ' <a href="index.html#shop">Shop</a></p>'; return; }
   var ci = Math.min(Math.max(+q.get("c") || 0, 0), p.colors.length - 1);
-  document.title = p.name + " · USSESS";
+  document.title = p.name + " — " + T("title.product") + " | USSESS";
+  if (!window.PRODUCT_ID && !p.preview) { var cl = document.createElement("link"); cl.rel = "canonical"; cl.href = "https://ussess.com/products/" + p.id + "/"; document.head.appendChild(cl); }
   track("ViewContent", { content_ids: [cid(p, ci)], content_type: "product", content_name: itemName(p, ci), value: p.price });
   var seen = [];
   Object.keys(TAGS).forEach(function(k){ TAGS[k].forEach(function(t){ if (t.id === p.id && seen.indexOf(k) < 0) seen.push(k); }); });

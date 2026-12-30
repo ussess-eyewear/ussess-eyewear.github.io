@@ -32,7 +32,7 @@ var STR = {
     "ck.text": "Usiamo cookie e tecnologie simili per personalizzare la tua esperienza, mostrarti annunci e fare analisi. Per questi scopi li usiamo solo con il tuo consenso.", "ck.yes": "Accetta", "ck.no": "Rifiuta", "ck.more": "Per ulteriori info visita la nostra informativa privacy.", "ck.manage": "Gestisci i cookie",
     "contact.title": "Contatti", "contact.sub": "Per ordini, resi o collaborazioni.", "contact.copy": "Copia", "contact.copied": "Copiato", "contact.open": "Apri",
     "contact.reply": "Rispondiamo entro 2 giorni lavorativi.",
-    "title.home": "USSESS Eyewear", "title.cart": "Carrello · USSESS", "title.contact": "Contatti · USSESS", "title.policy": "Resi e policy · USSESS"
+    "title.home": "USSESS Eyewear — Occhiali da sole", "title.product": "Occhiali da sole", "title.cart": "Carrello · USSESS", "title.contact": "Contatti · USSESS", "title.policy": "Resi e policy · USSESS"
   },
   en: {
     "promo.text": "−10% on your first order · code WELCOME10", "promo.copy": "Tap to copy", "promo.copied": "Code WELCOME10 copied",
@@ -56,7 +56,7 @@ var STR = {
     "ck.text": "We use cookies and similar technologies to personalise your experience, show you ads and run analytics. We only use them for these purposes with your consent.", "ck.yes": "Accept", "ck.no": "Decline", "ck.more": "For more info, see our privacy policy.", "ck.manage": "Manage cookies",
     "contact.title": "Contact", "contact.sub": "For orders, returns or collaborations.", "contact.copy": "Copy", "contact.copied": "Copied", "contact.open": "Open",
     "contact.reply": "We reply within 2 working days.",
-    "title.home": "USSESS Eyewear", "title.cart": "Cart · USSESS", "title.contact": "Contact · USSESS", "title.policy": "Returns & policy · USSESS"
+    "title.home": "USSESS Eyewear — Sunglasses", "title.product": "Sunglasses", "title.cart": "Cart · USSESS", "title.contact": "Contact · USSESS", "title.policy": "Returns & policy · USSESS"
   },
   nl: {
     "promo.text": "−10% op je eerste bestelling · code WELCOME10", "promo.copy": "Tik om te kopiëren", "promo.copied": "Code WELCOME10 gekopieerd",
@@ -80,7 +80,7 @@ var STR = {
     "ck.text": "We gebruiken cookies en vergelijkbare technologieën om je ervaring te personaliseren, advertenties te tonen en analyses uit te voeren. Voor deze doelen gebruiken we ze alleen met je toestemming.", "ck.yes": "Accepteren", "ck.no": "Weigeren", "ck.more": "Meer info in ons privacybeleid.", "ck.manage": "Cookies beheren",
     "contact.title": "Contact", "contact.sub": "Voor bestellingen, retouren of samenwerkingen.", "contact.copy": "Kopiëren", "contact.copied": "Gekopieerd", "contact.open": "Openen",
     "contact.reply": "We antwoorden binnen 2 werkdagen.",
-    "title.home": "USSESS Eyewear", "title.cart": "Winkelmand · USSESS", "title.contact": "Contact · USSESS", "title.policy": "Retour & voorwaarden · USSESS"
+    "title.home": "USSESS Eyewear — Zonnebrillen", "title.product": "Zonnebril", "title.cart": "Winkelmand · USSESS", "title.contact": "Contact · USSESS", "title.policy": "Retour & voorwaarden · USSESS"
   },
   fr: {
     "promo.text": "−10 % sur ta première commande · code WELCOME10", "promo.copy": "Touche pour copier", "promo.copied": "Code WELCOME10 copié",
@@ -104,7 +104,7 @@ var STR = {
     "ck.text": "Nous utilisons des cookies et des technologies similaires pour personnaliser votre expérience, vous montrer des publicités et réaliser des analyses. Nous ne les utilisons à ces fins qu'avec votre consentement.", "ck.yes": "Accepter", "ck.no": "Refuser", "ck.more": "Pour en savoir plus, consultez notre politique de confidentialité.", "ck.manage": "Gérer les cookies",
     "contact.title": "Contact", "contact.sub": "Pour les commandes, retours ou collaborations.", "contact.copy": "Copier", "contact.copied": "Copié", "contact.open": "Ouvrir",
     "contact.reply": "Nous répondons sous 2 jours ouvrables.",
-    "title.home": "USSESS Eyewear", "title.cart": "Panier · USSESS", "title.contact": "Contact · USSESS", "title.policy": "Retours & conditions · USSESS"
+    "title.home": "USSESS Eyewear — Lunettes de soleil", "title.product": "Lunettes de soleil", "title.cart": "Panier · USSESS", "title.contact": "Contact · USSESS", "title.policy": "Retours & conditions · USSESS"
   }
 };
 
@@ -308,7 +308,7 @@ var I18N_MAP = [
 ];
 function applyI18n(){
   document.documentElement.lang = LANG;
-  var page = (location.pathname.split("/").pop() || "index.html").replace(".html", "") || "index";
+  var page = window.PRODUCT_ID ? "product" : (location.pathname.split("/").pop() || "index.html").replace(".html", "") || "index";
   var titles = { index: "title.home", cart: "title.cart", contatti: "title.contact", policy: "title.policy", pitstop: "title.pitstop" };
   if (titles[page]) document.title = T(titles[page]);
   document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = T(el.getAttribute("data-t")); });
