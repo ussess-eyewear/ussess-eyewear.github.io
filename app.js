@@ -1019,7 +1019,7 @@ function renderProduct(){
   var q = new URLSearchParams(location.search), p = product(window.PRODUCT_ID || q.get("id"));
   if (!p) { root.innerHTML = '<p class="pd-miss">' + T("pd.missing") + ' <a href="index.html#shop">Shop</a></p>'; return; }
   var ci = Math.min(Math.max(+q.get("c") || 0, 0), p.colors.length - 1);
-  document.title = p.name + " — " + T("title.product") + " | USSESS";
+  document.title = (window.PRODUCT_TITLES && window.PRODUCT_TITLES[LANG]) || (p.name + " — " + T("title.product") + " | USSESS");
   if (!window.PRODUCT_ID && !p.preview) { var cl = document.createElement("link"); cl.rel = "canonical"; cl.href = "https://ussess.com/products/" + p.id + "/"; document.head.appendChild(cl); }
   track("ViewContent", { content_ids: [cid(p, ci)], content_type: "product", content_name: itemName(p, ci), value: p.price });
   var seen = [];
