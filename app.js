@@ -207,9 +207,9 @@ var PRODUCTS = [
       { c: "Black", img: "p/bruxelles-base-black.jpg", gallery: ["p/bruxelles-base-black.jpg", "p/bruxelles-base-black-45.jpg"], stock: 3, sw: ["#141414", "#3a3a3a"] },
       { c: "Gold / Brown", img: "p/bruxelles-base-gold.jpg", gallery: ["p/bruxelles-base-gold.jpg", "p/bruxelles-base-gold-45.jpg"], stock: 2, sw: ["#d9cfae", "#7a4a24"] } ] },
   { id: "virginia",       name: "Virginia",       price: 33.90, fit: "p/virginia-fit.jpg", colors: [
-      { c: "Gold / Brown",    img: "p/virginia-gold.jpg",     stock: 1, sw: ["#c8a96b", "#7a4f2a"] },
-      { c: "Black / Green",   img: "p/virginia-black.jpg",    stock: 1, sw: ["#1a1a1a", "#3f5a45"] },
-      { c: "Gunmetal / Grey", img: "p/virginia-gunmetal.jpg", stock: 1, sw: ["#5d5f63", "#2e2f32"] } ] },
+      { c: "Gold / Brown",    img: "p/virginia-gold.jpg", gallery: ["p/virginia-gold.jpg", "p/virginia-gold-45.jpg"],     stock: 1, sw: ["#c8a96b", "#7a4f2a"] },
+      { c: "Black / Green",   img: "p/virginia-black.jpg", gallery: ["p/virginia-black.jpg", "p/virginia-black-45.jpg"],    stock: 1, sw: ["#1a1a1a", "#3f5a45"] },
+      { c: "Gunmetal / Grey", img: "p/virginia-gunmetal.jpg", gallery: ["p/virginia-gunmetal.jpg", "p/virginia-gunmetal-45.jpg"], stock: 1, sw: ["#5d5f63", "#2e2f32"] } ] },
   { id: "square-rider",   name: "Square Rider",   price: 33.90, colors: [
       { c: "Black", img: "p/square-rider-black.jpg", gallery: ["p/square-rider-black.jpg", "p/square-rider-black-45.jpg"], stock: 0, sw: ["#121212", "#3a3a3a"] },
       { c: "Caramel", img: "p/square-rider-caramel.jpg", gallery: ["p/square-rider-caramel.jpg", "p/square-rider-caramel-45.jpg"], stock: 3, sw: ["#8b4a24", "#4a5a48"] },
